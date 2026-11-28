@@ -31,7 +31,7 @@ Use the Linear tools per [`../../references/linear-mcp.md`](../../references/lin
 3. **Discover** what the item needs: team, available statuses, label groups, templates. Only labels and statuses that already exist may be used.
 
 4. **Draft the whole item** and show it before any write:
-   - Title, following the naming pattern for its category.
+   - Title, following the pattern for its entity and category: a project from the project patterns, an issue from the issue patterns only ([Titles](../../references/conventions.md#titles-projects-and-issues)).
    - Description, following the shape for its kind — projects use [`../../templates/project-description.md`](../../templates/project-description.md), discoveries [`../../templates/discovery-description.md`](../../templates/discovery-description.md), unless the workspace declares its own.
    - Labels, drawn only from the groups the workspace declares or discovery found — each only where the input actually determines its value.
    - Starting status, and a template if one matches the work.

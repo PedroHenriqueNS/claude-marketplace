@@ -31,13 +31,19 @@ A workspace file is Markdown, read by a human and by these skills. Sections it m
 |---|---|
 | Team and identity | Which team is the default, and whether more than one is in play. |
 | Project vs issue | The rule for choosing between them, and which way to lean when ambiguous. |
-| Naming patterns | How project and issue titles are formed — including any per-category pattern (client work, internal, discovery). |
+| Naming patterns | How titles are formed, in two separate lists: project patterns per category (client work, internal, discovery), and issue patterns, a Default plus optional per-context entries (client work, repo chores…). See [Titles](#titles-projects-and-issues). |
 | Description shapes | The sections a project, discovery, or issue description carries. |
 | Workflow statuses | The status ladder in order, and what the non-obvious ones *mean* (a status name rarely explains itself). |
 | Label taxonomy | The label groups on issues and on projects, their values, and when each applies. |
 | Templates | Which Linear templates exist and which kind of work each is for. |
 | Views | Saved views worth reading when answering "what's next". |
 | Working style | Cycles and estimates on or off; how much structure the user wants. |
+
+## Titles: projects and issues
+
+A project's title comes from the **project** pattern for its category. An issue's title comes only from the **issue** patterns: the entry for its context (the category of the project it belongs to, or the kind of work), else the issue Default, else the generic default below. A project-level line never titles an issue, even when the issue sits under a project of that category.
+
+A workspace file in the older flat form (one list with an `Issues:` line) reads the same way: the `Issues:` line is the issue Default, a line for a project category (client work, internal, discovery) is a project pattern, and a line for a kind of execution work (repo chores, assisted repo work) is an issue pattern for that context. When a flat line could be either, ask once and offer to move it under the right heading.
 
 ## Generic defaults — when no workspace file exists
 
