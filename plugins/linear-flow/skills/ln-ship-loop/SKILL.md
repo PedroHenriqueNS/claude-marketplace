@@ -30,7 +30,7 @@ Use the Linear tools per [`../../references/linear-mcp.md`](../../references/lin
 
 2. **Find the issue**, in this order: an identifier in the branch name, commit messages, or PR title; then a text search of open issues against the branch's subject. Show the match and confirm it before using it. **Two plausible matches is a question, not a ranking** — ask.
 
-3. **Nothing tracked yet?** Offer to create it, shaped by the **workspace's own project-vs-issue rule** — do not assume. A branch usually points at an execution item, but a workspace may require this work to live under a project, or as one. Draft from the commits and PR, show it, create on approval; if the rule makes it project-shaped, say so and use [`ln-project-lifecycle`](../ln-project-lifecycle/SKILL.md)'s description shape.
+3. **Nothing tracked yet?** Offer to create it, shaped by the **workspace's own project-vs-issue rule** — do not assume. A branch usually points at an execution item, but a workspace may require this work to live under a project, or as one. Draft from the commits and PR (an issue titled from the issue patterns only, [Titles](../../references/conventions.md#titles-projects-and-issues)), show it, create on approval; if the rule makes it project-shaped, say so and use [`ln-project-lifecycle`](../ln-project-lifecycle/SKILL.md)'s description shape.
 
 4. **Ask what the PR is to the issue** — resolves it, contributes to it, or is merely related to it — then attach it as a link **titled with that answer**. Attach only the link; do not paste the diff or a generated summary into the description. The three answers, their wording, and the project case: [`../../references/pr-relations.md`](../../references/pr-relations.md).
 

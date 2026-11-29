@@ -16,10 +16,17 @@ When ambiguous: <which way to lean, or "ask">.
 
 ## Naming patterns
 
+### Projects
+
 - Client work: `<pattern>`
 - Internal feature or initiative: `<pattern>`
 - Discovery: `<pattern>`
-- Issues: `<pattern, or "concise and direct, no fixed form">`
+
+### Issues
+
+- Default: `<pattern, or "concise and direct, no fixed form">`
+- Client work: `<pattern>` — optional; any context left out uses Default.
+- `<other context, such as repo chores>`: `<pattern>` — optional.
 
 ## Description shapes
 

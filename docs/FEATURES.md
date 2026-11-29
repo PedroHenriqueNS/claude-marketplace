@@ -1,6 +1,6 @@
 # Features
 
-A "feature" in this repo is a **plugin**. Each ships a marketplace catalog entry plus one or more skills. Twelve plugins ship 63 skills between them: three are at `0.1.0`, `nestjs-api-architect` is at `0.1.1`, `to-prd`, `azure-devops-card`, `skill-auditor` and `marketing-skills` are at `0.2.0`, `project-initializer` and `linear-flow` are at `0.3.0`, `prompt-creator` is at `0.3.1`, and `agent-operating-model` is at `0.5.0`. The marketplace itself (the catalog that makes them installable) is the thirteenth, cross-cutting feature.
+A "feature" in this repo is a **plugin**. Each ships a marketplace catalog entry plus one or more skills. Twelve plugins ship 63 skills between them: three are at `0.1.0`, `nestjs-api-architect` is at `0.1.1`, `to-prd`, `azure-devops-card`, `skill-auditor` and `marketing-skills` are at `0.2.0`, `project-initializer` is at `0.3.0`, `prompt-creator` and `linear-flow` are at `0.3.1`, and `agent-operating-model` is at `0.5.0`. The marketplace itself (the catalog that makes them installable) is the thirteenth, cross-cutting feature.
 
 ## The marketplace catalog
 
@@ -89,7 +89,7 @@ A "feature" in this repo is a **plugin**. Each ships a marketplace catalog entry
 - **Config contract:** ships generic — no team key, client name, or label string anywhere in it. Workspace knowledge splits in two: *discoverable* values (teams, statuses, labels, templates) are read live from the Linear tools at use time, never hardcoded; *judgment* rules (project-vs-issue, naming patterns, description shapes, status meanings) resolve from `~/.claude/linear-conventions.md` if it exists, else the bundled `references/conventions.md`, else the user is asked. That split is what makes the plugin shippable to anyone.
 - **Implementation:** `plugins/linear-flow/skills/ln-{triage,whats-next,ship-loop,project-lifecycle,issue-lifecycle}/SKILL.md` + `evals/evals.json` each; plugin-root `evals/` with four negative cases for `claude plugin eval` (the bare phrases "close these", "relabel these", "groom the backlog" and "track this" in GitHub or local-file contexts must fire no `ln-*` skill); plugin-root `references/{conventions,linear-mcp,pr-relations}.md` and `templates/{workspace-conventions,project-description,discovery-description}.md` shared across skills; skill-local `ln-issue-lifecycle/references/bulk-grooming.md`.
 - **Requires:** a Linear MCP server configured in the session. The only plugin here with a runtime dependency — see [STACK.md](./STACK.md).
-- **Status:** shipped at `0.3.0`, which anchors the four trigger phrases above to Linear in the `ln-issue-lifecycle` and `ln-triage` descriptions. `0.2.0` gained the PR relation gate.
+- **Status:** shipped at `0.3.1`, whose workspace template and conventions reference split naming patterns into project and issue lists, so an issue is titled from the issue patterns only (#12). `0.3.0` anchors the four trigger phrases above to Linear in the `ln-issue-lifecycle` and `ln-triage` descriptions. `0.2.0` gained the PR relation gate.
 
 ## agent-operating-model
 

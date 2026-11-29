@@ -29,7 +29,7 @@ An identifier the user gave (`ABC-123`) is authoritative — fetch it and show t
 
 ## Creating
 
-Search first — an existing issue should be updated, not duplicated. Then draft in full and show it: title per the workspace pattern, a practical description that invents nothing, labels the input actually determines, and a starting status. Create on approval, then report identifier and URL.
+Search first — an existing issue should be updated, not duplicated. Then draft in full and show it: title from the workspace's issue patterns only ([Titles](../../references/conventions.md#titles-projects-and-issues)), a practical description that invents nothing, labels the input actually determines, and a starting status. Create on approval, then report identifier and URL.
 
 ## Editing
 
