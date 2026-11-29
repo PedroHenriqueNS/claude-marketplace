@@ -2,12 +2,14 @@
 Template for docs/OPERATING-MODEL.md. Fill every {{placeholder}}; delete these comments.
 Write it in the owner's language (headings included). For a Small-tier project, remove
 the Leads row, the Areas table's Lead column, the Lead rotation rule and lead-specific lines.
-When headings are translated, update the in-file anchors (#report-format-…, #the-hand-back-script) and the
+When headings are translated, update the in-file anchors (#report-format-…, #the-hand-back-script,
+#main-session-rotation-checklist) and the
 "§ <section>" names cited in the agent files, the practices files and the CLAUDE.md pointer
 to match. Drop the docs/practices paragraph under Areas when no practices file was approved.
 Values marked "default — tune" are starting values the owner adjusts. A section marked
 "(optional)" stays only when the proposal's editable default turned it on; a line marked
-"(option: <name>)" stays, without the mark, only when that option is on.
+"(option: <name>)" stays, without the mark, only when that option is on. A line starting
+"{{floor:}}" or "{{no floor:}}" stays, without the mark, for the approved floor choice.
 -->
 
 # {{Project}} — Operating model
@@ -56,12 +58,13 @@ Every spawn sets `model` explicitly, and sets `effort` explicitly where the CLI 
   | A plan's stop point, area work with several agents | the area's lead | `opus` | `medium` |
   | New logic, money, auth, personal data, a hard constraint, design | the area's lead | `opus` | `high` |
   | A review | a reviewer | `opus` | the reviewed task's |
-- Each agent file carries a floor (`model`/`effort` in its frontmatter) for spawns that omit the parameters. The floor is a safety net, not the choice.
+{{floor:}}- Each agent file carries a floor (`model`/`effort` in its frontmatter) for spawns that omit the parameters. The floor is a safety net, not the choice.
+{{no floor:}}- Agent files carry no `model` or `effort` (owner's choice{{, with the owner's words and date}}): every spawn sets both, by the tables above. This needs Claude Code 2.1.292 or later, where a spawn can set `effort`; on an older CLI the files keep an `effort` floor.
 - Prefer resuming a finished agent with `SendMessage` over spawning a new one for the same thread of work.
 - The main session evaluates and delegates (`CLAUDE.md`): it does a piece of work itself only when delegating it would block it, or would spend many tokens for nothing; research, extraction, measurement and analysis go to agents from the first step. It briefs, decides and checks. Its effort is never lowered to save tokens.
 - **Titles.** The Agent tool's `description` is the title the owner sees in the agent list. It starts with who the agent is, a pipe, then the task: `<Role> | <task>` (an ad-hoc member: `<Area> › <role> | <task>`). A title can't change later and a resumed agent keeps it, so a lead is named for its role, not its first task. Leads title their own spawns the same way.
 - **Waiting for children.** A lead waits for every child it spawned to return, and hands back with their work committed. A child resumed with `SendMessage` runs in the background, even when its first run was in the foreground: a lead that resumes a child and needs its result does not end its turn, and waits with one blocking command of at most 4 minutes 30 seconds (a shell until-loop capped at 270 s that ends on the child's commit or report, then the next such call, until the child ends; never `Monitor`, which returns at once and ends a subagent's turn). A subagent's prompt cache lasts about 5 minutes, so the turn after a longer wait writes its whole context into the cache again. A capped wait repeated is not polling; the main session is not held to the cap. If the lead is told to hand back while a child still runs, its report's status line is `BLOCKED: waiting for <child id>`, and the main session resumes the lead only after that child's notification.
-- At each lead hand-back the main session runs [the hand-back script](#the-hand-back-script): a child of the lead that wrote to its transcript in the last 2 minutes still runs, and the report counts as `BLOCKED: waiting for <child id>`.
+- At each lead hand-back the main session runs [the hand-back script](#the-hand-back-script): a child of the lead that wrote to its transcript in the last 5 minutes still runs (longer than a capped wait, during which a child writes nothing), and the report counts as `BLOCKED: waiting for <child id>`.
 - Before integrating a lead's work into a shared checkout, the main session runs `git status`; uncommitted work there means it resumes the lead to finish it.
 - **Lead rotation:** a lead is replaced by a fresh one at each plan stop point, or when its transcript passes about {{5 MB}} of conversation (its `user` and `assistant` records, image data stripped) or {{150}} model turns, whichever comes first. It is measured by [the hand-back script](#the-hand-back-script) at each hand-back and before each `SendMessage` resume. (default — tune)
 
@@ -75,7 +78,7 @@ Every spawn sets `model` explicitly, and sets `effort` explicitly where the CLI 
 
 ### Report format (every agent)
 
-Headings in {{language}}. The first line is the status, so the spawner can act on it before reading the rest:
+Every agent writes its report, headings included, in {{report language}}, so no one translates it on the way to the owner. The first line is the status, so the spawner can act on it before reading the rest:
 
 ```
 <DONE | DONE_WITH_CONCERNS | BLOCKED: <reason> | <reviewer verdict>>
@@ -111,7 +114,7 @@ Before the main session or a lead changes, fixes or dispatches work on anything 
 - Every decision in a spec or plan carries its provenance: (owner, with the option picked quoted verbatim and the date), (specialist's call), (approved design) or (proposed). A temporary rule states its start and "until the owner says otherwise"; a rule that replaces another names the one it replaces.
 - An option's label is the owner's choice; its description is the main session's text. A decision records the label picked; any wording inside the description stays (proposed) until the owner sees it in place.
 - A rule that limits the customer states its consequence for the customer and its provenance. A permanence word about the customer's data, names or money ("never", "forever", "irreversible") names the owner's words and date, or a reviewer fails it.
-- A business or product plan is a hypothesis, not an implementation plan: a line of it enters a spec only with its consequence stated and the owner's yes; until then it is (proposed).
+- A business or product plan, or an input spec, is a hypothesis, not an implementation plan: a line of it becomes a spec or PRD rule, a convention or code only with its consequence for the customer stated and the owner's yes; until then it is (proposed). "The plan says so" is never the provenance of an owner decision.
 - Rejected options and the owner's accepted exceptions to a rule or standard are kept in one list per scope. No agent or reviewer "fixes" or reopens one without asking.
 - An external fact (a price, a law, an API, a competitor's claim) carries its source and the date it was read, or "not verified". No done criterion rests on a fact from memory.
 
@@ -133,9 +136,13 @@ Before the main session or a lead changes, fixes or dispatches work on anything 
 - **Fewer turns.** Every model call starts from a fixed base (the imported docs, tools and skills), so the number of turns is the cost. Batch independent tool calls in one message. Resume a finished agent on the same thread instead of spawning anew, until rotation calls for a fresh one. An agent reports once, at the end of its task. No polling by repeated calls: wait with one command that ends on the condition (a subagent's wait for a child is capped, as § Waiting for children says).
 - **Dispatch only what the task needs.** One task of one kind of work goes to one specialist. Splitting agents by area and kind of work does not mean more spawns: never spawn every specialist of an area "for coverage".
 - **Stop rule.** After two rounds in which the measured number does not move toward the goal, the agent stops and reports options; no third round without the main session's OK.
+- **Budget per task.** Every plan estimates tokens and turns per task. At each hand-back the main session measures the agent and its children with [the hand-back script](#the-hand-back-script) and notes the totals; what the task added since the previous hand-back's totals is compared with its estimate, and above {{125}}% of it the task counts as `BLOCKED: budget`, and nothing resumes it until the main session has put the overrun and the options to the owner. (default — tune)
+- **No secondary problem.** Every proposal (a rule, an agent, a tool, a process) is weighed for context, tokens, owner time, cost, permissions and upkeep, prefers the smallest change in the place where the rule already lives, and states its cost in one line.
+- **Small stays small.** A small adjustment the owner asks for stays that size: no new file, agent, option or process comes with it unless the owner asks.
 
 ### Briefs
 
+- A brief opens with three lines: **Owner's request:** the owner's words, verbatim (or the spawner's, for work an agent starts); **Scope:** what is in and what is out; **Review:** who reviews the work and against what. They keep the task from widening between the owner's words and the agent's work.
 - A brief points at a rule or a plan section by its line range; it never copies it. Copies drift. A brief to a specialist names the sections of the practices files it needs the same way.
 - A brief names the one or two skills the task requires, from the agent file's list.
 - A brief never tells an agent to get around a tool's protection.
@@ -143,7 +150,10 @@ Before the main session or a lead changes, fixes or dispatches work on anything 
 - A brief passes an owner's choice with its intent and says what not to take literally. A question about a tone or a feeling names the effect in plain words, never a metaphor an agent could build literally.
 - A brief gives a reviewer the owner's decisions as context, never as a list of what it must not look at.
 - A brief ends with one line pointing at [Report format](#report-format-every-agent); that format replaces the report template of any other skill the agent runs.
+- Agent files never preload skills (no `skills:` frontmatter); they name candidate skills in their body, and a brief names the ones its task needs.
 {{- If CLAUDE.md has shell or file-reading rules: "A brief points at <that rule> and does not restate it."}}
+{{- If CLAUDE.md has a rule on using installed skills: "A brief points at <that rule> and does not restate it."}}
+{{- If CLAUDE.md forbids AI attribution in commits: "A brief whose agent commits says: no `Co-Authored-By` trailer and no 'generated with' footer, whatever the harness suggests. Before a pull request is marked ready, `git log <base>..HEAD --format=%B | grep -ci co-authored || true` prints 0 (`grep -c` exits 1 on a count of 0)."}}
 
 ### Review cadence
 
@@ -194,17 +204,38 @@ Nobody but the owner does these. Agents prepare the exact steps and drafts; the 
 - The main session keeps its context lean: reading and research go to agents; it keeps decisions and status.
 - A rule the owner gives in conversation goes into this file or an agent file in the same session; memory files load only partly, and a fresh session starts without them.
 - A rule a review or the owner adds cites its origin (date, and the review item or "owner"). A change to a rule or a constraint greps `.claude/agents/` for the old wording in the same commit.
+- Agent files are not owner-only: the main session aligns `.claude/agents/*.md` with each decision in the same commit, without asking. What stays the owner's is settings, permissions, hooks, and an agent file's `model`/`effort`.
 - A rule or tooling fix is done only once it reaches the agents already running and its effect is measured. A rule that lives only in commands typed by hand drifts, so it goes into the script.
 - Before `/clear` or `/compact`, the main session writes a handoff file with the goal, state, decisions and next steps.
 - When a pull request that changes this file, a conventions file{{ or the decision register}} merges, the main session merges the default branch into every open feature branch that day, before the next dispatch there.
-- **Main-session rotation:** size is the transcript's conversation only (its `user` and `assistant` records, image data stripped; the host app's own records left out). The main session measures itself at every hand-back (a lead's, or with no leads a specialist's), in [the hand-back script](#the-hand-back-script), and once past about {{5 MB}} rotates at the next clean point (no child running, no uncommitted tracked change, handoff written), not at the next stop point. It hands over to a **new top-level session**, never one nested under itself; the new session starts by reading the handoff and § Talking to the owner. A live owner session (the owner at a screen) is not a clean point unless the transcript is far past the threshold; then the handoff names the lead to spawn for it (type, model, effort, the runbook step), and the new session's first act is that spawn, never an answer about the screen itself. Earlier main sessions are closed or archived.
-- (option: usage-pause) The main session reads the plan's usage at every hand-back and before every dispatch. Above {{97}}% no agent gets a new task; at {{99}}% nothing runs, running agents stop at a clean point, and the owner is told where each piece stopped and when the limit resets.
+- **Main-session rotation:** size is the transcript's conversation only (its `user` and `assistant` records, image data stripped; the host app's own records left out). The main session measures itself at every hand-back (a lead's, or with no leads a specialist's), in [the hand-back script](#the-hand-back-script), and once past about {{5 MB}} rotates at the next clean point (no child running, no uncommitted tracked change, handoff written), not at the next stop point. It hands over to a **new top-level session**, never one nested under itself, by [the rotation checklist](#main-session-rotation-checklist). A live owner session (the owner at a screen) is not a clean point unless the transcript is far past the threshold; then the handoff names the lead to spawn for it (type, model, effort, the runbook step), and the new session's first act is that spawn, never an answer about the screen itself. Earlier main sessions are closed or archived.
+- (option: usage-pause) The main session reads the plan's usage at every hand-back and before every dispatch. Above {{97}}% no agent gets a new task; at {{99}}% nothing runs, running agents stop at a clean point, and the owner is told where each piece stopped and when the limit resets. While background agents run, the machine is kept awake (the host app's keep-awake setting, or a command such as `caffeinate -i` on macOS, which the main session stops when they end).
 - Before stopping a lead, or a process its children use (a container runtime, a dev server), the main session lists the lead's running children and stops them or waits for them. A stopped lead's queued messages still resume it.
 - Merged worktrees and branches are cleaned up.
 
+### Main-session rotation checklist
+
+Sizes and running children come from [the hand-back script](#the-hand-back-script), never from reading a transcript.
+
+Outgoing session, in order:
+
+- **S1.** A clean point: the script without a lead id shows no child writing, and `git status` shows no uncommitted tracked change.
+- **S2.** Stop every watcher and background command it started, each by its id.
+- **S3.** Write the handoff file, then start the new top-level session with this prompt: "You are the main session of {{Project}}. Read `{{handoff path}}`, then `docs/OPERATING-MODEL.md` § Talking to the owner and § Session hygiene, and run E1–E5 before any message to the owner."
+- **S4.** If the host app nested the new session under this one, detach it to the top level.
+- **S5.** Archive itself; it sends nothing after that.
+
+Incoming session, before any message to the owner:
+
+- **E1.** Check that it is a top-level session; if it is nested, move itself to the top level first.
+- **E2.** Archive the predecessor if it is still open.
+- **E3.** Read the handoff and the two sections the prompt names.
+- **E4.** Re-arm the watchers the handoff lists.
+- **E5.** Open with a status line: what it took over, what runs, what waits for the owner.
+
 ### The hand-back script
 
-{{The hand-back script from the setup skill's practice notes, with this project's transcript folder filled in. It prints one line per child of the lead and the main session's conversation size.}}
+{{The hand-back script from the setup skill's practice notes, with this project's transcript folder filled in. It prints one line per child of the lead (or, with no lead id, per child still writing), with its size, and the main session's size in conversation, turns and tokens.}}
 
 ## Periodic agent review
 
