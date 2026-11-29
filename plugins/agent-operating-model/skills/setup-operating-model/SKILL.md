@@ -16,7 +16,7 @@ description: >-
 
 # Set up an agent operating model
 
-Generate a project's agent operating model: a main session acting as CEO, leads per area, specialists, a fixed report format, per-task model and effort rules with a floor in every agent file, a review cadence, and per-area practices for how agents work on each kind of thing. Read, ask little, propose once, write after one "yes".
+Generate a project's agent operating model: a main session acting as CEO, leads per area, specialists, a fixed report format, per-task model and effort rules with a floor in every agent file by default, a review cadence, and per-area practices for how agents work on each kind of thing. Read, ask little, propose once, write after one "yes".
 
 ## Step 1 — Read the project
 
@@ -28,8 +28,10 @@ Count recent commits (for example `git log --since="8 weeks ago" --oneline`) to 
 
 From the `CLAUDE.md` files, note what the environment already decides and inherit it instead of inventing it:
 
-- **Language.** The owner's language sets the language of reports, questions and headings, and the agent file names: Portuguese → `lider-<area>.md` / `especialista-<tarefa>.md`; any other → `lead-<area>.md` / `specialist-<task>.md`.
-- **Shell and context tooling rules.** If a `CLAUDE.md` already has rules for shell commands or for reading files, the protocol points at them; never copy them. If none exist, write nothing about it.
+- **Language.** The owner's language sets the language of questions, headings and the agent file names: Portuguese → `lider-<area>.md` / `especialista-<tarefa>.md`; any other → `lead-<area>.md` / `specialist-<task>.md`. It is also the report language's default, kept apart from the language the instruction files are written in.
+- **Shell, context tooling and skills rules.** If a `CLAUDE.md` already has rules for shell commands, for reading files or for using installed skills, the protocol points at them; never copy them. If none exist, write nothing about it.
+- **Commit attribution.** If a `CLAUDE.md` forbids AI attribution in commits, keep the protocol's no-attribution brief line.
+- **Floor choice.** If the environment records the owner's choice of no `model`/`effort` floor in agent files, that is the floor default in Step 4, with its path.
 - **Owner working style.** Use the environment's own and never override it. Offer the items of [references/owner-working-style.md](references/owner-working-style.md) that it does not settle in Step 4, each off until the owner turns it on.
 
 ## Step 2 — Size the model
@@ -37,6 +39,8 @@ From the `CLAUDE.md` files, note what the environment already decides and inheri
 Count justified areas and pick the tier from the table in [references/sizing-signals.md](references/sizing-signals.md): Small (1–2, no leads), Medium (3–5), Large (6+). Code volume only breaks a tie at a boundary. Every area and every agent must trace to a signal; drop anything that doesn't. **Each lead owns exactly one area and each specialist does one kind of work:** never merge areas into one lead or kinds of work into one specialist. An area the owner names in answer to question 2 counts, with ``Signal: `owner answer, question 2` `` (or its ROADMAP path).
 
 Map the justified areas to their practices files (`docs/practices/<area>.md`: how agents work on screens, APIs, deploys, security, legal texts, marketing, product) with the table in [references/practices.md](references/practices.md).
+
+Map candidate skills to each agent from the session's skill list, and validate each one: a skill the session lists as bundled with Claude Code counts as present (it has no file on disk); any other has its `SKILL.md` on disk (`~/.claude/skills/`, `.claude/skills/`, or a plugin under `~/.claude/plugins/cache/` or `~/.claude/plugins/synced/`) and its description fits the agent's work. A missing or unfit skill is flagged on the agent's line, never silently dropped.
 
 ## Step 3 — Ask at most three questions
 
@@ -60,12 +64,14 @@ Areas
 - <area> — <one line>. Signal: `<path>`
 
 Agents
-- <file name> (<lead|specialist|reviewer>, model <alias> / effort <level>) — <one line>. Signal: `<path>`
+- <file name> (<lead|specialist|reviewer>, model <alias> / effort <level>) — <one line>. Skills: <a, b | none; a flagged one: "c (not on disk)" or "d (does not fit)">. Signal: `<path>`
 
 Editable defaults
+- Floor in agent files: <floor (each file sets model/effort, as on the Agents lines) | no floor (the dispatcher sets both on every spawn; your choice found in `<path>`)>
+- Report language: <the owner's language> — every agent reports in it from the start; instruction files stay in <their language>
 - Worktrees: one per task branch, created by the dispatcher (change to read-only if your tooling refuses `git` there)
 - Decision register: <on (Medium and Large) | off (Small)> — docs/decisions/, an index loaded every session and one file per area, read on demand; turn it off if you don't want it
-- Usage pause (option `usage-pause` of the protocol): off until you turn it on (pause dispatches near the plan's usage limit)
+- Usage pause (option `usage-pause` of the protocol): off until you turn it on (pause dispatches near the plan's usage limit, keep the machine awake while agents run)
 - Periodic agent review: off until you say yes; <weekly | from commit rhythm> when on
 - Security posture: <pre-launch (guards only for production, real users' data, money or a hard constraint) | in production | off>
 - Owner working style (items the environment does not settle), each off until you turn it on: <numbered item names from references/owner-working-style.md>
@@ -84,10 +90,10 @@ For a `CLAUDE.md` that already exists, show the section's diff right after the b
 
 ## Step 5 — Write, after one "yes"
 
-- `docs/OPERATING-MODEL.md` from [templates/operating-model.md](templates/operating-model.md); drop the lead layer and its sections for Small tier (keep § The hand-back script; the dispatch table's lead rows read "a specialist"), and fill the security posture and owner working style parts from the approved defaults. Its § The hand-back script gets the script from [references/practice-notes.md](references/practice-notes.md) § The hand-back script, with the project's transcript folder filled in. With the register off, drop § The decision register and its mentions.
+- `docs/OPERATING-MODEL.md` from [templates/operating-model.md](templates/operating-model.md); drop the lead layer and its sections for Small tier (keep § The hand-back script and the rotation checklist; the dispatch table's lead rows read "a specialist"), and fill the floor, report language, security posture and owner working style parts from the approved defaults. Its § The hand-back script gets the script from [references/practice-notes.md](references/practice-notes.md) § The hand-back script, with the project's transcript folder filled in. With the register off, drop § The decision register and its mentions.
 - With the register on: `docs/decisions/` from [templates/decisions/](templates/decisions/) — `INDEX.md` with one row per justified area, `resources.md` with a row per resource the repo or the owner's answers name, and each area file and `history.md` with only a heading and the entry format.
 - One `docs/practices/<area>.md` per approved practices file, from [templates/practices/](templates/practices/), keeping only the options turned on ([references/practices.md](references/practices.md) § Writing them).
-- One `.claude/agents/` file per approved agent, from [templates/lead.md](templates/lead.md) or [templates/specialist.md](templates/specialist.md), each listing its area's practices files under **Read first**. Every `description` is one line of at most about 160 characters, since the Agent tool lists every description on every turn. Every file sets its `model` and `effort` floor. Reviewers and auditors also set `disallowedTools: Edit, Write, NotebookEdit`.
+- One `.claude/agents/` file per approved agent, from [templates/lead.md](templates/lead.md) or [templates/specialist.md](templates/specialist.md), each listing its area's practices files under **Read first** and its validated skills under **Skills and tools** (never in a `skills:` frontmatter). Every `description` is one line of at most about 160 characters, since the Agent tool lists every description on every turn. With the floor on, every file sets its `model` and `effort` floor; with no floor, the files carry neither. Reviewers and auditors also set `disallowedTools: Edit, Write, NotebookEdit`.
 - The pointer section from [templates/claude-md-section.md](templates/claude-md-section.md), always in `CLAUDE.md` (even when it only imports `AGENTS.md`); create `CLAUDE.md` with only that section if it is missing. With the register on it imports `@docs/decisions/INDEX.md`, the index only, never an area file.
 - **Never overwrite an existing file** without showing its diff and getting an OK for that file (the `CLAUDE.md` diff shown in the proposal counts).
 - Name models by alias only (`opus`, `sonnet`, `haiku`), never by full model ID.

@@ -105,4 +105,6 @@ A recorded `history_file` also carries the recorder's environment (sandbox paths
 
 **Resolution:** each pattern takes either form, `(?:adjust[\s\S]{0,600}|(?:^|\n)[ \t]*\+[^\n]*)(<change>)`. Re-run on 2026-11-25 (`--runs 1`): 1.00 with the plugin, 0.17 without.
 
-**Apply:** a grader for "the answer proposes change X" matches every form the answer can take (a heading, a bullet, a diff `+` line), and is proved against a real trace that should pass and a counterexample that should fail before it is committed.
+**Again on 2026-11-28 (`0.5.0`):** `adjusts-brief-opener` failed 3 of 3 runs whose answers did propose the brief's opener, once in a bulleted list of the rewritten protocol's sections and once paraphrased ("open with your request"); its pattern now also takes any bullet line and that paraphrase, proved on the three kept traces and on a copy with the proposal removed.
+
+**Apply:** a grader for "the answer proposes change X" matches every form the answer can take (a heading, a bullet, a diff `+` line, a plain paraphrase), and is proved against a real trace that should pass and a counterexample that should fail before it is committed.

@@ -27,4 +27,4 @@ Every generated agent file also sets a floor in its frontmatter, so a spawn that
 - `haiku` is never a floor. A dispatcher may pick it explicitly, only for a checkable lookup or for running a gate and summarizing it.
 - Name models by alias (`opus`, `sonnet`, `haiku`), never by full ID, so the files don't go stale at each release.
 - When unsure whether a specialist is logic or mechanical, use the logic floor.
-- On a re-run, an existing protocol that records the owner's choice of no floor in agent files wins: see [update-mode.md](update-mode.md) § Writing rules.
+- The floor is an editable default of the proposal: floor, or no floor (agent files carry no `model`/`effort` and the dispatcher sets both on every spawn). An owner's earlier choice of no floor, found in the environment's `CLAUDE.md` files, is the proposed default on a first run. On a re-run, an existing protocol that records that choice wins: see [update-mode.md](update-mode.md) § Writing rules.

@@ -8,11 +8,11 @@ Claude Code documents that a child resumed with `SendMessage` runs in the backgr
 
 ## Main-session rotation in a desktop app
 
-Some apps start a new session from a card that can end up nested under the session that created it. The protocol says the next main session is a new top-level session; in such an app, the incoming session checks where it sits and moves itself to the top level before taking over. The incoming half carries the rotation: it reads the handoff, confirms the outgoing session is closed or archived, and only then talks to the owner.
+Some apps start a new session from a card that can end up nested under the session that created it. The protocol's rotation checklist covers it from both sides (S4 detaches the new session, E1 checks where it sits); the incoming half carries the rotation, since the outgoing session cannot see where the app placed the new one.
 
 ## The hand-back script
 
-The protocol's § Session hygiene holds this script (Step 5 writes it there, with the project's folder filled in): the main session runs it at every lead hand-back. It depends on Claude Code's transcript layout (`~/.claude/projects/<project-dir>/<session>.jsonl`, the session's subagents under `<session>/subagents/` with a `.meta.json` naming `parentAgentId`), checked in one project; re-check it after a Claude Code update. `<project-dir>` is the folder Claude Code uses for the repo there (its absolute path with `/` replaced by `-`). Size counts only the `user` and `assistant` records, image data stripped: the app's own records add megabytes to every session whatever its length. A child that wrote in the last 2 minutes still runs.
+The protocol's § Session hygiene holds this script (Step 5 writes it there, with the project's folder filled in): the main session runs it at every lead hand-back. It depends on Claude Code's transcript layout (`~/.claude/projects/<project-dir>/<session>.jsonl`, the session's subagents under `<session>/subagents/` with a `.meta.json` naming `parentAgentId`), checked in one project; re-check it after a Claude Code update. `<project-dir>` is the folder Claude Code uses for the repo there (its absolute path with `/` replaced by `-`). Size counts only the `user` and `assistant` records, image data stripped: the app's own records add megabytes to every session whatever its length. Tokens are each turn's input (cache reads included) plus its output, counted once per turn: the unit a plan's budget per task is estimated in. A child that wrote in the last 5 minutes still runs (longer than the 270 s capped wait, during which a waiting agent writes nothing); with no lead id the script lists only such children, the check of the rotation checklist's S1.
 
 ```sh
 python3 - <project-dir> <session> [<lead-agent-id>] <<'EOF'
@@ -21,20 +21,20 @@ LIMIT=5e6  # rotation threshold in bytes of conversation (default — tune)
 base=os.path.expanduser(f'~/.claude/projects/{sys.argv[1]}/{sys.argv[2]}')
 lead=sys.argv[3] if len(sys.argv)>3 else None
 def size(p):
-    b=0;ids=set()
+    b=0;use={}
     for l in open(p):
         try: d=json.loads(l)
         except ValueError: continue
         if d.get('type') in ('user','assistant'): b+=len(re.sub(r'"data":"[A-Za-z0-9+/=]{200,}"','',l).encode())
         m=d.get('message') or {}
-        if m.get('role')=='assistant' and m.get('id'): ids.add(m['id'])
-    return f'{b/1e6:.1f} MB of conversation, {len(ids)} turns'+(' -> rotate at the next clean point' if b>LIMIT else '')
-if lead:
-    for m in glob.glob(f'{base}/subagents/*.meta.json'):
-        if json.load(open(m)).get('parentAgentId')!=lead: continue
-        age=time.time()-os.path.getmtime(m.replace('.meta.json','.jsonl'))
-        print(('WRITING ' if age<120 else 'idle ')+os.path.basename(m)[6:-10], int(age),'s')
-    print('lead:', size(f'{base}/subagents/agent-{lead}.jsonl'))
+        if m.get('role')=='assistant' and m.get('id'): use[m['id']]=m.get('usage') or {}
+    t=sum(u.get(k) or 0 for u in use.values() for k in ('input_tokens','cache_creation_input_tokens','cache_read_input_tokens','output_tokens'))
+    return f'{b/1e6:.1f} MB of conversation, {len(use)} turns, {t/1e3:.0f}k tokens'+(' -> rotate at the next clean point' if b>LIMIT else '')
+for m in glob.glob(f'{base}/subagents/*.meta.json'):
+    if lead and json.load(open(m)).get('parentAgentId')!=lead: continue
+    j=m.replace('.meta.json','.jsonl'); age=time.time()-os.path.getmtime(j)
+    if lead or age<300: print(('WRITING ' if age<300 else 'idle ')+os.path.basename(m)[6:-10], int(age),'s,', size(j))
+if lead: print('lead:', size(f'{base}/subagents/agent-{lead}.jsonl'))
 print('main session:', size(f'{base}.jsonl'))
 EOF
 ```
