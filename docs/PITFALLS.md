@@ -156,3 +156,13 @@ A recorded `history_file` also carries the recorder's environment (sandbox paths
 **Resolution:** the 3.9 job uses `ubuntu-24.04`, and the matrix sets `fail-fast: false`.
 
 **Apply:** pin the runner for an old language version, and check that version against the release the job really uses. Set `fail-fast: false` when each job's result matters.
+
+## 2026-11-30 — A TLS protection worked on every local Python, but not on 3.9 with OpenSSL 3
+
+**Symptom:** on Linux CI, Python 3.9.25 accepted a TLS connection cut without its closing message as a complete page, so a missing tag could be reported as "not found". Local tests and three security reviews, which used 3.14 (OpenSSL) and macOS's 3.9.6 (LibreSSL), missed it.
+
+**Cause:** Python 3.9 turns on `OP_IGNORE_UNEXPECTED_EOF` when built with OpenSSL 3, which makes `suppress_ragged_eofs=False` useless. The TLS tests also replaced `tls_context()` with their own context, so they couldn't have tested a fix in it.
+
+**Resolution:** `tls_context()` turns the option off. The tests use the real `tls_context()`, starting with the option on wherever the TLS library has it. Two other tests expected behavior that changed in Python 3.15 (`<!-->` comments and its limit on `100 Continue` replies). They now check the result that matters.
+
+**Apply:** a security default depends on both the Python version and its TLS library, so set it explicitly. Test the real settings, not a copy built in the test. If a result can vary between versions, test the guarantee, not one version's exact output.

@@ -297,6 +297,9 @@ def dial(family, sockaddr, timeout):
 def tls_context():
     context = ssl.create_default_context()
     context.minimum_version = ssl.TLSVersion.TLSv1_2  # some older builds still default to TLS 1.0
+    if hasattr(ssl, "OP_IGNORE_UNEXPECTED_EOF"):
+        # Python 3.9 on OpenSSL 3 turns this on, so a cut connection would look like a normal end.
+        context.options &= ~ssl.OP_IGNORE_UNEXPECTED_EOF
     return context
 
 

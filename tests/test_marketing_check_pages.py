@@ -34,6 +34,8 @@ cp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cp)
 
 REAL_DIAL = cp.dial
+REAL_TLS_CONTEXT = cp.tls_context
+IGNORE_EOF = getattr(ssl, "OP_IGNORE_UNEXPECTED_EOF", 0)  # 0 where the TLS library has no such option
 REAL_SOURCE_ADDRESS = getattr(cp, "source_address", None)
 PUBLIC = "93.184.216.34"
 OTHER_PUBLIC = "93.184.216.35"
@@ -422,7 +424,10 @@ class Limits(NetworkCase):
                 sent.clear()
                 self.server.routes[("site.test", "/")] = lambda handler, piece=piece: flood(handler, piece)
                 page = self.check()[0]
-                self.assertEqual((page["outcome"], page["reason"]), ("not_checked", "size_limit"))
+                # Python 3.15 itself refuses more than 100 interim responses, before our limit is reached.
+                reasons = ("size_limit",) if piece[:2] == b"1;" else ("size_limit", "invalid_response")
+                self.assertEqual(page["outcome"], "not_checked")
+                self.assertIn(page["reason"], reasons)
                 self.assertLess(sum(sent), 40 * 1024 * 1024)
 
     def test_gzip_bomb_is_cut(self):
@@ -846,7 +851,7 @@ class Html(NetworkCase):
              "not_found_in_received_response"),
             ('<meta name="robots" content="max-image-preview: none">', {}, "not_found_in_received_response"),
             ('<script>"noindex"</script><meta name="robots" content="all">', {}, "not_found_in_received_response"),
-            ('<!--><meta name="robots" content="none">-->', {}, "mentioned_but_not_parsed"),
+            ('<!-- <meta name="robots" content="none"> -->', {}, "mentioned_but_not_parsed"),
             ("<p>", {"X_Robots_Tag": "noindex"}, "all_crawlers"),
             ("<p>", {"X_Robots_Tag": ["nofollow", "googlebot: nofollow, noindex"]}, "some_crawlers"),
             ("<p>", {"X_Robots_Tag": "unavailable_after: 25 Jun 2030 15:00:00 PST, noindex"}, "all_crawlers"),
@@ -1264,12 +1269,26 @@ class Tls(NetworkCase):
         self.server.socket = server_side.wrap_socket(self.server.socket, server_side=True)
         self.page("<p>ok")
 
+    def trusted_context(self):
+        """The checker's own settings plus the test certificate, starting from Python 3.9's defaults on OpenSSL 3."""
+        default = ssl.create_default_context
+
+        def older_default():
+            context = default()
+            context.options |= IGNORE_EOF
+            return context
+
+        with mock.patch.object(ssl, "create_default_context", older_default):
+            context = REAL_TLS_CONTEXT()
+        context.load_verify_locations(self.cert)
+        return context
+
     def test_untrusted_certificate_is_refused(self):
         self.assertEqual(self.check("https://site.test/")[0]["reason"], "tls_error")
         self.assertEqual(self.server.seen, [])
 
     def test_certificate_must_match_the_host_name_not_the_address(self):
-        trusted = ssl.create_default_context(cafile=self.cert)
+        trusted = self.trusted_context()
         with mock.patch.object(cp, "tls_context", lambda: trusted):
             self.assertEqual(self.check("https://site.test/")[0]["status"], 200)
             self.assertEqual(self.check("https://other.test/")[0]["reason"], "tls_error")
@@ -1277,9 +1296,10 @@ class Tls(NetworkCase):
     def test_default_context_verifies(self):
         context = cp.tls_context()
         self.assertEqual((context.verify_mode, context.check_hostname), (ssl.CERT_REQUIRED, True))
-        older = mock.Mock(minimum_version=None)
+        older = mock.Mock(minimum_version=None, options=IGNORE_EOF | 4)
         with mock.patch.object(ssl, "create_default_context", lambda: older):
-            self.assertEqual(cp.tls_context().minimum_version, ssl.TLSVersion.TLSv1_2)
+            context = cp.tls_context()
+        self.assertEqual((context.minimum_version, context.options), (ssl.TLSVersion.TLSv1_2, 4))
 
     def cut(self, path, body):
         def answer(handler):
@@ -1288,7 +1308,7 @@ class Tls(NetworkCase):
         self.server.routes[("site.test", path)] = answer
 
     def test_connection_cut_without_a_tls_goodbye_is_not_a_complete_body(self):
-        trusted = ssl.create_default_context(cafile=self.cert)
+        trusted = self.trusted_context()
         with mock.patch.object(cp, "tls_context", lambda: trusted):
             self.cut("/", b'<meta name="robots" content="noindex"><p>start')
             page = self.check("https://site.test/")[0]
@@ -1303,7 +1323,7 @@ class Tls(NetworkCase):
             handler.wfile.write(b"HTTP/1.1 200 OK\r\nContent-Type: application/pdf\r\n")
             socket.socket.shutdown(handler.connection, socket.SHUT_RDWR)
 
-        trusted = ssl.create_default_context(cafile=self.cert)
+        trusted = self.trusted_context()
         self.server.routes[("site.test", "/")] = answer
         with mock.patch.object(cp, "tls_context", lambda: trusted):
             self.assertEqual(self.check("https://site.test/")[0]["reason"], "invalid_response")
