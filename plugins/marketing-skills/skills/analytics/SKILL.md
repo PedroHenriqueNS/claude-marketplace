@@ -150,7 +150,7 @@ checkout_payment_completed
 2. Install gtag.js or GTM
 3. Enable enhanced measurement
 4. Configure custom events
-5. Mark conversions in Admin
+5. Mark key events in Admin
 
 ### Event Example
 
@@ -251,7 +251,7 @@ GA4's default channels include **AI Assistant**, based on a list of known referr
 ## Privacy and Compliance
 
 ### Considerations
-- Cookie consent required in EU/UK/CA
+- Consent rules vary by place and purpose. The EU and UK generally need opt-in, with narrow exceptions. California has opt-out rights for sale or sharing, including Global Privacy Control, but selling data of known under-16s needs opt-in. Canadian federal guidance can accept opt-out consent for some behavioral ads, with conditions. Check current law; if unsure, wait for opt-in
 - No PII in analytics properties
 - Data retention settings
 - User deletion capabilities

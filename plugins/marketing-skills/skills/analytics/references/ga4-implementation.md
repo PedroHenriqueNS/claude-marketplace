@@ -149,7 +149,7 @@ dataLayer.push({
 ### Creating Conversions
 
 1. **Collect the event** - Ensure event is firing in GA4
-2. **Mark as conversion** - Admin > Events > Mark as conversion
+2. **Mark as key event** - Admin > Data display > Events, then click the star next to the event
 3. **Set counting method**:
    - Once per session (leads, signups)
    - Every event (purchases)
@@ -165,7 +165,7 @@ gtag('event', 'purchase', {
 });
 ```
 
-Or set default value in GA4 Admin when marking conversion.
+Or set default value in GA4 Admin when marking the key event.
 
 ---
 
@@ -259,7 +259,7 @@ Reports > Real-time
 - Data still processing (24-48 hrs)
 
 **Conversions not recording:**
-- Event not marked as conversion
+- Event not marked as a key event
 - Event name doesn't match
 - Counting method (once vs. every)
 

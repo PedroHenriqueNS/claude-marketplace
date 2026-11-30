@@ -16,7 +16,7 @@ If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or 
 
 Directory submissions are the **foundation layer** of distribution — never the whole strategy. They do three things well:
 
-1. **Pass dofollow backlinks** from high domain-rating sites into your marketing pages. This raises your DR, which makes your entire site easier to rank for competitive keywords.
+1. **Earn listings buyers use.** Links may help, but never submit just for links or DR. Google's [link spam policy](https://developers.google.com/search/docs/essentials/spam-policies) covers low-quality directory links made to manipulate rankings.
 2. **Create discovery surface area** — people browsing AI/SaaS directories are in-market buyers, not random traffic.
 3. **Get cited by AI engines** — ChatGPT, Claude, Perplexity, and Google AI Overviews all pull heavily from high-DR directories when answering "what's the best [category]?" queries. AI-referred traffic converts **6–27× higher** than traditional search traffic.
 
@@ -298,7 +298,7 @@ Build-in-public threads on architecture, revenue, decisions. Technical deep-dive
 
 ### Dev.to + Hashnode
 
-Every substantial technical post = dofollow backlink + dev audience reach. Cross-post with canonical URL back to main blog.
+Publish substantial technical posts for dev readers, not links. Cross-post with canonical URL back to main blog.
 
 ---
 
@@ -324,7 +324,7 @@ Track weekly. If a number isn't moving, investigate — don't just submit more d
 ## What NOT to Do
 
 1. **Don't pay for directory submission services** ($60–$200 packages). The whole point is these are free. It's an afternoon of copy-paste.
-2. **Don't submit to spam directories** (DR under 10, no traffic, no editorial quality). They dilute your backlink profile and Google's spam detection can penalize you. High DR with almost no organic traffic is a warning sign.
+2. **Don't submit to spam directories** (no traffic or editorial quality), whatever their DR. High DR with almost no organic traffic is a warning sign.
 3. **Don't submit with the wrong positioning.** Re-read the positioning table per tier. Generic descriptions waste the listing.
 4. **Don't treat directories as your entire GTM.** Content + community + reviews are what actually convert.
 5. **Don't skip reviews on G2/Capterra.** Zero-review listings are dead. Run the 10-in-30 protocol or don't submit.
