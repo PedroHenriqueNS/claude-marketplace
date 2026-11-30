@@ -19,7 +19,7 @@
     {
       "id": 2,
       "prompt": "Should we block AI crawlers like GPTBot and PerplexityBot in our robots.txt? We're worried about content theft.",
-      "expected_output": "Should address the AI bot access question directly. Should explain the tradeoff: blocking AI bots prevents training on your content but also prevents AI platforms from citing and recommending you. Should reference the specific bots and their purposes (GPTBot, Google-Extended, PerplexityBot, ClaudeBot, etc.). Should provide the recommended robots.txt configuration. Should explain that blocking may hurt AI visibility more than it protects content. Should provide a nuanced recommendation based on business goals.",
+      "expected_output": "Should address the AI bot access question directly. Should explain the tradeoff: blocking search crawlers can reduce citations, while training crawlers can be blocked separately. Should reference the specific bots and their purposes (OAI-SearchBot, PerplexityBot and Claude-SearchBot for search; GPTBot, ClaudeBot and Google-Extended for training or grounding). Should provide the recommended robots.txt configuration. Should explain that blocking search crawlers may hurt AI visibility. Should provide a nuanced recommendation based on business goals.",
       "assertions": [
         "Addresses the blocking tradeoff directly",
         "Explains impact on AI visibility vs content protection",

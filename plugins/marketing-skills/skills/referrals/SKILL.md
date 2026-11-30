@@ -231,17 +231,17 @@ They get [their reward] too.
 
 ## Tool Integrations
 
-For implementation, see the tools registry. Key tools for referral programs:
+Key tools for referral programs:
 
-| Tool | Best For | Guide |
-|------|----------|-------|
-| **Rewardful** | Stripe-native affiliate programs | rewardful.md |
-| **Tolt** | SaaS affiliate programs | tolt.md |
-| **Mention Me** | Enterprise referral programs | mention-me.md |
-| **Dub.co** | Link tracking and attribution | dub-co.md |
-| **Stripe** | Payment processing (for commission tracking) | stripe.md |
-| **Introw** | Channel partner programs with tiers, deal registration, QBRs | introw.md |
-| **PartnerStack** | Enterprise partner and affiliate programs | partnerstack.md |
+| Tool | Best For |
+|------|----------|
+| **Rewardful** | Stripe-native affiliate programs |
+| **Tolt** | SaaS affiliate programs |
+| **Mention Me** | Enterprise referral programs |
+| **Dub.co** | Link tracking and attribution |
+| **Stripe** | Payment processing (for commission tracking) |
+| **Introw** | Channel partner programs with tiers, deal registration, QBRs |
+| **PartnerStack** | Enterprise partner and affiliate programs |
 
 ---
 

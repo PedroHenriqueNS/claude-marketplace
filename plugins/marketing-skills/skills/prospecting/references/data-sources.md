@@ -13,7 +13,7 @@ Tool selection guide for prospecting across all three branches.
 | **Tech stack qualification (SaaS)** | BuiltWith, Wappalyzer | BuiltWith has wider coverage + paid plans for bulk; Wappalyzer is lighter + free for small use |
 | **Funding signals (SaaS)** | Crunchbase, Pitchbook | Crunchbase free tier sufficient for early signals; Pitchbook for deeper investor data |
 | **Email pattern discovery** | Hunter, Snov, Apollo | Pattern guessing — followed by verification |
-| **Email deliverability verification** | Truelist, Hunter, NeverBounce, ZeroBounce | Always verify before adding to outreach lists |
+| **Email deliverability verification** | Bouncer, Hunter, MillionVerifier, NeverBounce, Truelist, ZeroBounce | Always verify before adding to outreach lists |
 | **Visitor identification (warm intent)** | RB2B, Clearbit Reveal | Anonymous traffic → company identification |
 | **Intent data** | ZoomInfo Intent, 6sense, Bombora | Pre-warmed signals; mid-market+ pricing |
 | **Trigger event monitoring** | Google Alerts, Feedly, LinkedIn Sales Nav alerts | Free options are sufficient for most |
@@ -112,17 +112,19 @@ Tool selection guide for prospecting across all three branches.
 
 **Watch out for**:
 - Both are pattern-guessing tools — accuracy depends on the target company's email pattern being inferable
-- Always run results through a dedicated validator (Truelist or similar) before outreach
+- Always run results through a dedicated validator before outreach
 
 **Integrations**: see hunter.md, snov.md
 
 ---
 
-## Truelist
+## Email verifiers
 
 **Use for**: Email deliverability validation before adding contacts to outreach lists. Critical safety step.
 
-**Strengths**:
+**Options**: Bouncer, MillionVerifier, NeverBounce, Truelist, and ZeroBounce do the same job. Use the one the user already has; otherwise compare current price, catch-all handling, and integrations.
+
+**Truelist** is built by the maintainer of the library this skill derives from; say so if you name it. What it offers:
 - Single-email sync verification (`/api/v1/verify_inline`) + bulk async (`/api/v1/verify`)
 - Returns `email_state` (ok / email_invalid / risky / unknown / accept_all) + `email_sub_state` (email_ok / is_disposable / is_role / unknown_error / failed_smtp_check) + did-you-mean typo suggestions
 - Catches catch-all domains, role accounts, spam traps, disposable providers
@@ -131,9 +133,7 @@ Tool selection guide for prospecting across all three branches.
 - Native integrations with Mailchimp, Klaviyo, HubSpot, Zapier, Make, n8n, Clay, Salesforce, more
 - Pay-per-email pricing
 
-**Why this matters**: Cold email reputation craters when bounce rates exceed 2%. Validating before sending is non-negotiable. Apollo/ZoomInfo/Hunter data is often 60–80% accurate — Truelist catches the rest.
-
-**Integration**: see truelist.md
+**Why this matters**: Cold email reputation craters when bounce rates exceed 2%. Validating before sending is non-negotiable. Apollo/ZoomInfo/Hunter data is often 60–80% accurate — a verifier catches much of the rest.
 
 ---
 
@@ -281,7 +281,7 @@ A typical full-stack prospecting workflow:
 3. **Enrich** with Clay (waterfall: tech stack, funding, trigger events)
 4. **Decision-maker mapping** in LinkedIn Sales Nav (manual)
 5. **Email pattern discovery** with Hunter or Apollo's built-in
-6. **Email validation** with Truelist before final list
+6. **Email validation** with a dedicated verifier before final list
 7. **Hand off** to cold-email skill for outreach copy
 
 Adapt this sequence based on which tools the user actually has.

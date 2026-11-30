@@ -314,20 +314,20 @@ Format each as a standalone document the user can implement directly. Include pl
 
 ## Tool Integrations
 
-For implementation, see the tools registry. Key RevOps tools:
+Key RevOps tools:
 
-| Tool | What It Does | Guide |
-|------|-------------|-------|
-| **HubSpot** | CRM, marketing automation, lead scoring, workflows | hubspot.md |
-| **Salesforce** | Enterprise CRM, pipeline management, reporting | salesforce.md |
-| **Calendly** | Meeting scheduling, round-robin routing | calendly.md |
-| **SavvyCal** | Scheduling with priority-based availability | savvycal.md |
-| **Clearbit** | Real-time lead enrichment and scoring | clearbit.md |
-| **Apollo** | Contact data, enrichment, and outbound sequences | apollo.md |
-| **ActiveCampaign** | Marketing automation for SMBs, lead scoring | activecampaign.md |
-| **Zapier** | Cross-tool automation and workflow glue | zapier.md |
-| **Introw** | Partner-sourced pipeline, commissions, deal registration, QBRs | introw.md |
-| **Crossbeam** | Partner account overlaps and co-sell identification | crossbeam.md |
+| Tool | What It Does |
+|------|-------------|
+| **HubSpot** | CRM, marketing automation, lead scoring, workflows |
+| **Salesforce** | Enterprise CRM, pipeline management, reporting |
+| **Calendly** | Meeting scheduling, round-robin routing |
+| **SavvyCal** | Scheduling with priority-based availability |
+| **Clearbit** | Real-time lead enrichment and scoring |
+| **Apollo** | Contact data, enrichment, and outbound sequences |
+| **ActiveCampaign** | Marketing automation for SMBs, lead scoring |
+| **Zapier** | Cross-tool automation and workflow glue |
+| **Introw** | Partner-sourced pipeline, commissions, deal registration, QBRs |
+| **Crossbeam** | Partner account overlaps and co-sell identification |
 
 ---
 
