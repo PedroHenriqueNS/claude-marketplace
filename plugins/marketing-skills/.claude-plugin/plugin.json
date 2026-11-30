@@ -1,7 +1,7 @@
 {
   "name": "marketing-skills",
-  "version": "0.5.0",
-  "description": "41 cross-referencing marketing skills — SEO, AI search (AEO/GEO), CRO, analytics, schema, copywriting, ads, email, social, PR, pricing, and more. Derived from coreyhaines31/marketingskills (see NOTICE).",
+  "version": "0.6.0",
+  "description": "47 cross-referencing marketing skills — SEO, AI search (AEO/GEO), link building, app stores (ASO), CRO, analytics, attribution, conversion tracking, schema, copywriting, ads, email, SMS, social, influencers, PR, pricing, and more. Derived from coreyhaines31/marketingskills (see NOTICE).",
   "author": { "name": "PedroHenriqueNS" },
   "keywords": ["marketing", "seo", "ai-seo", "cro", "analytics", "copywriting", "ads", "email", "social", "pricing", "growth"]
 }

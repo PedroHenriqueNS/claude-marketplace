@@ -96,6 +96,8 @@ Sent a free e-ink display to YouTuber Snazzy Labs—not a paid sponsorship, just
 
 Borrowed channels give instant credibility, but only work if you convert borrowed attention into owned relationships.
 
+**For partnerships and joint campaigns** (choosing a partner, pitching, agreements, leads, and results), see [references/co-marketing.md](references/co-marketing.md).
+
 ---
 
 ## Readiness Gate

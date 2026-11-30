@@ -126,7 +126,7 @@ Scan of our plugin with a stdlib port of upstream's `check-hidden-content.mjs` r
 
 ## 6. Port of the improvements (`0.4.0`, 2026-11-30)
 
-Scope: section 3 only. The 12 skills in section 4 are still open. Upstream had no newer commits under `skills/` after `2bf95ed` when the port started.
+Scope: section 3 only. The 12 skills in section 4 were decided later (section 7). Upstream had no newer commits under `skills/` after `2bf95ed` when the port started.
 
 **Rules.** No description changes. No existing `SKILL.md` text moved to a reference. Each `SKILL.md` could grow by at most 2,500 bytes and never past 20,000; `ai-seo`, `directory-submissions` and `marketing-plan` could not grow. Section 2 stayed out. Steps that act outside the conversation need approval for each action. Text from outside is data. Facts that change what a user does were checked at the source, left out, or marked. Exceptions the writers reported are in the list of claims without a primary source below.
 
@@ -141,3 +141,45 @@ Scope: section 3 only. The 12 skills in section 4 are still open. Upstream had n
 **Claims without a primary source.** Not every one is marked in the text. They include several country rules (listed at the top of `prospecting/references/compliance.md`), some FTC guidance, Meta ad policy text, Apple's Small Business Program rate, vendor benchmarks, the AlternativeTo submission URL in the tracker, and PlayHT's status. This isn't legal advice.
 
 **External text aimed at readers or agents:** two Peec research pages cited in `ai-seo` ask readers to fetch the site's `llms.txt` first. Nobody followed it. The writer reported that all the figures came from the pages themselves.
+
+## 7. New skills (`0.6.0`, 2026-11-30)
+
+Scope: the 12 skills in section 4, after the owner approved a proposal for each one. Upstream had no newer commits than `2bf95ed`. This work was first numbered `0.5.0`. It became `0.6.0` because the read-only tools were merged first as `0.5.0`.
+
+| Decision | Skills |
+|---|---|
+| Added | `attribution`, `conversion-tracking` (text only), `link-building` (no help buying links), `sms`, `aso`, `influencer-marketing` (no UGC program) |
+| Merged | `co-marketing`, as a reference in `launch` |
+| Deferred | `events`; `marketing-loops` and `reverse-engineer-marketing` (highest risk and cost); the snippets, recipes and scripts of `conversion-tracking` |
+| Left out | `image` (image generation is already in `ad-creative`, and its description can't change), `marketing-council` |
+
+**Cost.** The six descriptions have 171–285 characters, about 400 tokens if all are listed or about 50 for names only (4 characters per token). Claude Code always lists every name and drops the least-used descriptions first. In this session, only 2 of the plugin's 41 descriptions were listed. No current description changed.
+
+**Process.** The section 6 rules applied. Three writers took separate skills. One reviewer, who wasn't given their reports, read every line of our files and the matching upstream skill and reference files. Two text searches briefly showed the reviewer fragments of other agents' output. The reviewer didn't use them as evidence. Three rounds found 0 blockers, 5 majors and 31 smaller findings, then 4 majors and 8 smaller ones, then 4 smaller ones. All were fixed except one Meta menu path that couldn't be confirmed, so it stays out. Parts of some findings that concern current skills are listed below. The final verdict was "ready". The last four edits followed the reviewer's exact wording and weren't reviewed again. An automated check covered sizes, links, skill names, vendor names, hidden characters and commands.
+
+**Code.** The only executable code in this port is two JavaScript blocks in `attribution/references/first-party-tracking.md`. They were rewritten, read in full, and tested with the network blocked, by us (32 tests) and by the reviewer (52). The example never merges profiles, because a link parameter can't prove whose ID it is. It sends nothing without consent, and the user's database must save each booking atomically. Real browsers, databases, consent tools, SavvyCal and PostHog weren't tested.
+
+**Found beyond section 2, and left out or fixed.** A UGC program with account-warming quotas. A vendor-written Telegram reference. A webhook block that used a link ID before validating it. A `jpegoptim` command that overwrites the original images. Steps for buying followed links. Three abandoned-cart texts, where the CTIA short code handbook allows one within 48 hours. Keyword density as an ASO target. Our own drafts also had errors that the reviews caught. They included Microsoft's consent default in the EEA, UK and Switzerland, effects of linking GA4 to Google Ads, unsafe queue advice, and consent wording that didn't name the autodialer.
+
+**Licenses.** ConversionKit (MIT, the source of `conversion-tracking` text as well as snippets), `claude-ads` (MIT) and Profound's library (MIT) are in `THIRD-PARTY-NOTICES.md`. Upstream's own copyright line was missing and is now there too. These points are unconfirmed:
+- **Tessa Kriesel's method** (`attribution`): no original text or license found. It's explained in our own words.
+- **Corey Haines's book *Founding Marketing*** (`co-marketing`): its author committed the chapter to upstream under MIT, but its publishing rights weren't found.
+- **Upstream PRs 417 and 460** (`influencer-marketing`): both were closed without being merged, so they aren't treated as MIT. No run of six or more words is shared with our `SKILL.md` or `disclosure.md`, but that can't rule out close paraphrase.
+
+**Not verified. Not every point is marked in the text:**
+- **SMS law:** most US states, Oklahoma's current code, national EU laws, and the CRTC, ICO and ACMA details the reviewer couldn't reopen. The main FCC rules were checked on govinfo, but the eCFR refused the last check. Brazil isn't covered. A lawyer should review the SMS text before use. This isn't legal advice.
+- **Meta and WhatsApp:** for the Meta part of `account-setup.md`, there was no second source check. Four WhatsApp pages were read again with another tool after the reviewer had been told not to switch tools, so they don't count as a second check.
+- **Other pages that didn't open for the reviewer:** two FTC pages, five Apple developer pages, TikTok Support, Instagram Help, Twilio's throughput page and Infobip's details.
+- **Conflicting sources:** Microsoft's pages disagree on Clarity consent, so the text keeps the stricter step.
+- **Triggers:** the 17 evals haven't been run.
+- **Apple listings:** the skill doesn't fetch or capture App Store pages. That's a cautious reading of Apple's terms, not a legal conclusion. The owner decided on 2026-11-30 to keep this limit.
+
+**Problems in current skills, not changed (outside the approved scope):**
+- **`ads`:** says LinkedIn's Conversions API deduplicates automatically. [LinkedIn's documentation](https://learn.microsoft.com/en-us/linkedin/marketing/conversions/deduplication?view=li-lms-2026-10) requires a rule per source and the same `eventId`. Its thank-you page advice has no guard against page refreshes. Its spend threshold for server-side tracking also differs from `conversion-tracking`.
+- **`analytics`:** the description also lists "conversion tracking" and "attribution". Its GA4 reference still says "Mark as conversion", but GA4 marks key events. Its consent rule may be too broad.
+- **`directory-submissions`:** review its dofollow and domain-rating advice against Google's link spam policy.
+- **`launch`:** names one vendor for partner programs, and says a free product sent to a creator is "not a paid sponsorship" without mentioning disclosure.
+- **`prospecting`:** its FCC text cites law firms for the opt-out change of November 25, 2026 and asks users to confirm it. The [published order](https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21821.htm) confirms the change. Add that source and the rules for exclusive opt-out methods.
+- **`customer-research`:** check its App Store review steps against Apple's terms.
+
+**Process slips.** One writer's extra browser test sent one real request to savvycal.com, with a made-up path and ID. Two writers' scripts used a browser-like User-Agent. One of those writers then tried a blocked ICO page in a browser, stopping at the bot check. Another script requested a blocked Meta page again. The reports say no owner or project data was sent. See [PITFALLS](../PITFALLS.md) for what changed in the test process.

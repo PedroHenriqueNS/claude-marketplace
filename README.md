@@ -13,7 +13,7 @@ A personal [Claude Code plugin marketplace](https://code.claude.com/docs/en/plug
 | [`azure-devops-card`](plugins/azure-devops-card) | Draft Azure DevOps work-item titles & descriptions (pt-BR). |
 | [`skill-auditor`](plugins/skill-auditor) | Audit/improve your Claude skills against best practices. |
 | [`tsconfig-upgrade`](plugins/tsconfig-upgrade) | Safely upgrade `tsconfig.json`, pre-flighting breaking changes. |
-| [`marketing-skills`](plugins/marketing-skills) | 41 cross-referencing marketing skills (SEO, CRO, analytics, copy, ads…), plus a read-only page checker and calculators. Derived from a third-party repo — see [NOTICE](NOTICE). |
+| [`marketing-skills`](plugins/marketing-skills) | 47 cross-referencing marketing skills (SEO, CRO, analytics, copy, ads, SMS…), plus a read-only page checker and calculators. Derived from a third-party repo — see [NOTICE](NOTICE). |
 | [`nestjs-api-architect`](plugins/nestjs-api-architect) | Build, maintain & scaffold NestJS APIs as a DDD layered system (modules, use-cases, migrations). |
 | [`test-optimizer`](plugins/test-optimizer) | Diagnose & fix runaway test-run memory/OOM in Jest (NestJS), Vitest (React), Playwright. |
 | [`context-handoff`](plugins/context-handoff) | Write a cold-start `HANDOFF.md` before `/clear`/`/compact` so a fresh session resumes in ~30s. |

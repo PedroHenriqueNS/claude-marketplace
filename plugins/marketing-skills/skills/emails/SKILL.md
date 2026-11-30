@@ -322,4 +322,5 @@ Key email tools:
 - **copywriting**: For landing pages emails link to
 - **ab-testing**: For testing email elements
 - **popups**: For email capture popups
+- **sms**: For SMS and WhatsApp messages alongside email
 - **revops**: For lifecycle stages that trigger email sequences

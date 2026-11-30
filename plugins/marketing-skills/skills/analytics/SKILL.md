@@ -327,3 +327,5 @@ Key analytics tools:
 - **seo-audit**: For organic traffic analysis
 - **cro**: For conversion optimization (uses this data)
 - **revops**: For pipeline metrics, CRM tracking, and revenue attribution
+- **conversion-tracking**: For missing, doubled, or wrong ad conversions, and proof that they arrive
+- **attribution**: For which channels drive revenue and why reports disagree

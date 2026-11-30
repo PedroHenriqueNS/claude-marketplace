@@ -166,3 +166,19 @@ A recorded `history_file` also carries the recorder's environment (sandbox paths
 **Resolution:** `tls_context()` turns the option off. The tests use the real `tls_context()`, starting with the option on wherever the TLS library has it. Once the option was off, CI showed that 3.9 on OpenSSL 3 reports the cut as a plain `SSLError` with the reason `UNEXPECTED_EOF_WHILE_READING`, not as `SSLEOFError`. The checker now accepts both, and a test simulates each one on every version. Two other tests expected behavior that changed in Python 3.15 (`<!-->` comments and its limit on `100 Continue` replies). They now check the result that matters.
 
 **Apply:** a security default depends on both the Python version and its TLS library, so set it explicitly. Test the real settings, not a copy built in the test. If a result can vary between versions, test the guarantee, not one version's exact output.
+
+## 2026-11-30 — context-mode reads the main checkout, not the worktree
+
+**Symptom:** in a worktree session, `ctx_execute` couldn't find files that were in the worktree. It runs in the main checkout, so a relative path can silently read another branch.
+
+**Resolution:** the main checkout was clean and at the same commit, so earlier comparisons still held. Later scripts used absolute paths.
+
+**Apply:** in a worktree, use absolute paths in context-mode code. Check `pwd` and `git rev-parse HEAD` there before you trust a comparison.
+
+## 2026-11-30 — A browser test of link code reached a real website
+
+**Symptom:** a test of code that changes booking links expected to cancel the click. The click wasn't canceled, so the browser requested a page from the real booking site.
+
+**Resolution:** the request used a made-up path and ID. Later browser tests replaced the site's address with a local server, and the code tests ran in Node with the network blocked.
+
+**Apply:** before testing link or tag code in a browser, replace every outside address with a local one. Don't count on canceling the click.
