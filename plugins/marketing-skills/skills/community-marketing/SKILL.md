@@ -160,6 +160,7 @@ Always be specific. Generic advice ("be consistent," "provide value") is not use
 ## Related Skills
 
 - **referrals**: For structured referral and ambassador incentive programs
+- **influencer-marketing**: For paid creators and ambassadors
 - **churn-prevention**: For retention strategies that complement community engagement
 - **social**: For content creation across social platforms
 - **customer-research**: For understanding your community members' needs and language

@@ -124,3 +124,19 @@ A recorded `history_file` also carries the recorder's environment (sandbox paths
 **Resolution:** the line was rewritten with the escape built from its character code (`chr(92) + 'u003c'`), and its bytes were checked. The browser test now builds its data by following the reference's own rule.
 
 **Apply:** after writing an escape sequence into a file, check its bytes. Test a security rule by following the written instruction, not only the code it describes.
+
+## 2026-11-30 — context-mode reads the main checkout, not the worktree
+
+**Symptom:** in a worktree session, `ctx_execute` couldn't find files that were in the worktree. It runs in the main checkout, so a relative path can silently read another branch.
+
+**Resolution:** the main checkout was clean and at the same commit, so earlier comparisons still held. Later scripts used absolute paths.
+
+**Apply:** in a worktree, use absolute paths in context-mode code. Check `pwd` and `git rev-parse HEAD` there before you trust a comparison.
+
+## 2026-11-30 — A browser test of link code reached a real website
+
+**Symptom:** a test of code that changes booking links expected to cancel the click. The click wasn't canceled, so the browser requested a page from the real booking site.
+
+**Resolution:** the request used a made-up path and ID. Later browser tests replaced the site's address with a local server, and the code tests ran in Node with the network blocked.
+
+**Apply:** before testing link or tag code in a browser, replace every outside address with a local one. Don't count on canceling the click.

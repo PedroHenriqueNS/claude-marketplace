@@ -4,6 +4,13 @@ Third-party attribution
 The `marketing-skills` plugin (plugins/marketing-skills/) is DERIVED from:
 
     https://github.com/coreyhaines31/marketingskills
+    (MIT, Copyright (c) 2025 Corey Haines; license text in
+    plugins/marketing-skills/THIRD-PARTY-NOTICES.md)
+
+The original copy came from commit 8bfcdff. Later improvements, six skills
+(`attribution`, `conversion-tracking`, `link-building`, `sms`, `aso`,
+`influencer-marketing`), and co-marketing guidance in `launch` were adapted
+from commit 2bf95ed.
 
 The skill content was recreated from that repository with Claude Code
 best-practices edits applied (removed non-standard frontmatter, persona

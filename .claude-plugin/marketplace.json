@@ -1,6 +1,6 @@
 {
   "name": "pedrohenriquens",
-  "description": "PedroHenriqueNS's personal Claude Code plugin marketplace — living-docs scaffolding, PRD authoring, skill auditing, tsconfig upgrades, Azure DevOps cards, a NestJS DDD API architect, test-suite memory optimization, cold-start context handoffs, prompt rewriting, Linear workflow automation, and 41 marketing skills.",
+  "description": "PedroHenriqueNS's personal Claude Code plugin marketplace — living-docs scaffolding, PRD authoring, skill auditing, tsconfig upgrades, Azure DevOps cards, a NestJS DDD API architect, test-suite memory optimization, cold-start context handoffs, prompt rewriting, Linear workflow automation, and 47 marketing skills.",
   "owner": {
     "name": "PedroHenriqueNS"
   },
@@ -43,8 +43,8 @@
     {
       "name": "marketing-skills",
       "source": "./plugins/marketing-skills",
-      "version": "0.4.0",
-      "description": "41 cross-referencing marketing skills — SEO, AI search (AEO/GEO), CRO, analytics, schema, copywriting, ads, email, social, PR, pricing, and more. Derived from coreyhaines31/marketingskills (see NOTICE).",
+      "version": "0.5.0",
+      "description": "47 cross-referencing marketing skills — SEO, AI search (AEO/GEO), link building, app stores (ASO), CRO, analytics, attribution, conversion tracking, schema, copywriting, ads, email, SMS, social, influencers, PR, pricing, and more. Derived from coreyhaines31/marketingskills (see NOTICE).",
       "author": { "name": "PedroHenriqueNS" }
     },
     {

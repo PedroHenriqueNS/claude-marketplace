@@ -1,6 +1,6 @@
 # marketing-skills
 
-A Claude Code plugin bundling **41 cross-referencing marketing skills** — they call each other (an SEO audit points to `ai-seo` and `schema`; `ai-seo` points to `competitors` and `copywriting`; and so on), so they ship together as one versioned unit.
+A Claude Code plugin bundling **47 cross-referencing marketing skills** — they call each other (an SEO audit points to `ai-seo` and `schema`; `ai-seo` points to `competitors` and `copywriting`; and so on), so they ship together as one versioned unit.
 
 Recreated from [github.com/coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) with Claude Code [best practices](https://code.claude.com/docs/en/best-practices) applied to every skill.
 
@@ -10,13 +10,13 @@ This plugin lives under `~/.claude/skills/`, so Claude Code loads it automatical
 
 ## Skills
 
-- **Acquisition / SEO:** `seo-audit`, `ai-seo`, `programmatic-seo`, `site-architecture`, `schema`, `content-strategy`, `competitors`
+- **Acquisition / SEO:** `seo-audit`, `ai-seo`, `programmatic-seo`, `site-architecture`, `schema`, `content-strategy`, `competitors`, `link-building`, `aso`
 - **Conversion:** `cro`, `copywriting`, `copy-editing`, `offers`, `pricing`, `paywalls`, `popups`, `signup`, `onboarding`, `lead-magnets`
-- **Channels:** `ads`, `ad-creative`, `emails`, `cold-email`, `social`, `video`, `public-relations`, `community-marketing`, `referrals`, `directory-submissions`
+- **Channels:** `ads`, `ad-creative`, `emails`, `cold-email`, `social`, `video`, `public-relations`, `community-marketing`, `referrals`, `directory-submissions`, `influencer-marketing`, `sms`, `launch`
 - **Sales / RevOps:** `prospecting`, `competitor-profiling`, `sales-enablement`, `revops`
-- **Measurement & planning:** `analytics`, `ab-testing`, `customer-research`, `marketing-plan`, `marketing-ideas`, `marketing-psychology`, `churn-prevention`, `product-marketing`, `free-tools`
+- **Measurement & planning:** `analytics`, `attribution`, `conversion-tracking`, `ab-testing`, `customer-research`, `marketing-plan`, `marketing-ideas`, `marketing-psychology`, `churn-prevention`, `product-marketing`, `free-tools`
 
-Each skill is a `skills/<name>/` directory with a `SKILL.md` plus `references/` and (mostly) `evals/`.
+Each skill is a `skills/<name>/` directory with a `SKILL.md` plus `references/`. Most older ones also have a legacy `evals/` folder. Trigger evals for `claude plugin eval` are in the plugin's own `evals/` folder.
 
 ## What changed vs. the source
 

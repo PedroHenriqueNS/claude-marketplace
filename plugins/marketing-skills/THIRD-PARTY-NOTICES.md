@@ -1,12 +1,13 @@
 # Third-party notices
 
-Some `marketing-skills` references adapt material from the MIT-licensed projects below. Each adapted file also credits its source. The license text after the table applies to each project, with that project's copyright line. Licenses were read in each repository on 2026-11-30.
+This plugin is derived from [marketingskills](https://github.com/coreyhaines31/marketingskills) (MIT, Copyright (c) 2025 Corey Haines). Some skills also adapt material from the MIT-licensed projects below. Each file adapted from one of those projects also credits it. The license text after the table applies to marketingskills and to each project in the table, with that project's copyright line. Licenses were read in each repository on 2026-11-30.
 
 | Project | Copyright | Used in |
 |---|---|---|
-| [claude-ads](https://github.com/AgriciDaniel/claude-ads) | Copyright (c) 2026 Daniel Agrici (AgriciDaniel) | `ads` |
+| [claude-ads](https://github.com/AgriciDaniel/claude-ads) | Copyright (c) 2026 Daniel Agrici (AgriciDaniel) | `ads`, `conversion-tracking` |
+| [conversion-tracking](https://github.com/ConversionKit/conversion-tracking) (ConversionKit) | Copyright (c) 2026 Converly (converly.io) | `conversion-tracking` |
 | [ai-app-playbook](https://github.com/blakeandersonw/ai-app-playbook) | Copyright (c) 2026 Blake Anderson | `paywalls` |
-| [skills-marketing-library](https://github.com/retieedra-profound/skills-marketing-library) (Profound and Wispr Flow skills) | Copyright (c) 2026 Profound | `ai-seo`, `copy-editing`, `copywriting`, `product-marketing` |
+| [skills-marketing-library](https://github.com/retieedra-profound/skills-marketing-library) (Profound and Wispr Flow skills) | Copyright (c) 2026 Profound | `ai-seo`, `copy-editing`, `copywriting`, `influencer-marketing`, `product-marketing` |
 | [ai-visibility-skills](https://github.com/Knowatoa/ai-visibility-skills) | Copyright (c) 2026 Wafris LLC (d/b/a Knowatoa) | `public-relations` |
 | [social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) | Copyright (c) 2026 ScrapeCreators | `social` |
 | [codex-first-customer-finder-skill](https://github.com/Kappaemme-git/codex-first-customer-finder-skill) | Copyright (c) 2026 Francesco Mistero | `prospecting` |

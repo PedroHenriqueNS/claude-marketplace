@@ -271,3 +271,4 @@ Key tools for referral programs:
 - **emails**: For referral nurture campaigns
 - **marketing-psychology**: For understanding referral motivation
 - **analytics**: For tracking referral attribution
+- **influencer-marketing**: For paid creator deals, briefs, and disclosure
