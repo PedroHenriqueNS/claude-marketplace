@@ -181,10 +181,7 @@ Key: send the same events from both pixel (browser) AND CAPI (server), with a sh
 
 ### Aggregated Event Measurement
 
-Required for iOS 14+ tracking. In Events Manager > Aggregated Event Measurement:
-1. Verify your domain
-2. Configure and prioritize your top 8 events in order of business importance
-3. Purchase should typically be #1, Lead #2
+For web events, Meta dropped the setup where you ranked 8 events per domain. Sources date the change between 2023 and 2025, and accounts and iOS app campaigns can differ. If Events Manager still shows a prioritization step, follow it; if not, there is nothing to configure. Verifying your domain is still recommended.
 
 ---
 

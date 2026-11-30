@@ -118,7 +118,7 @@ For detailed specs and format variations, see [references/platform-specs.md](ref
 For image and video ad creative, use generative AI tools and code-based video rendering. See [references/generative-tools.md](references/generative-tools.md) for the complete guide covering:
 
 - **Image generation** — Nano Banana Pro (Gemini), Flux, Ideogram for static ad images
-- **Video generation** — Veo, Kling, Runway, Sora, Seedance, Higgsfield for video ads
+- **Video generation** — Veo, Kling, Runway, Seedance, Higgsfield for video ads
 - **Voice & audio** — ElevenLabs, OpenAI TTS, Cartesia for voiceovers, cloning, multilingual
 - **Code-based video** — Remotion for templated, data-driven video at scale
 - **Platform image specs** — Correct dimensions for every ad placement
@@ -326,26 +326,22 @@ For large-scale creative production (Anthropic's growth team generates 100+ vari
 
 ## Tool Integrations
 
-For pulling performance data and managing campaigns, see the tools registry.
+For pulling performance data and managing campaigns, use the platform's MCP server or API when one is connected, or a CSV export from its reporting UI:
 
-| Platform | Pull Performance Data | Manage Campaigns | Guide |
-|----------|:---------------------:|:----------------:|-------|
-| **Google Ads** | `google-ads campaigns list`, `google-ads reports get` | `google-ads campaigns create` | google-ads.md |
-| **Meta Ads** | `meta-ads insights get` | `meta-ads campaigns list` | meta-ads.md |
-| **LinkedIn Ads** | `linkedin-ads analytics get` | `linkedin-ads campaigns list` | linkedin-ads.md |
-| **TikTok Ads** | `tiktok-ads reports get` | `tiktok-ads campaigns list` | tiktok-ads.md |
+| Platform | Pull Performance Data | Manage Campaigns |
+|----------|:---------------------:|:----------------:|
+| **Google Ads** | Campaign list, ad performance reports | Create campaigns |
+| **Meta Ads** | Ad insights | List campaigns |
+| **LinkedIn Ads** | Ad analytics | List campaigns |
+| **TikTok Ads** | Ad reports | List campaigns |
 
 ### Workflow: Pull Data, Analyze, Generate
 
-```bash
-# 1. Pull recent ad performance
-node tools/clis/google-ads.js reports get --type ad_performance --date-range last_30_days
-
-# 2. Analyze output (identify top/bottom performers)
-# 3. Feed winning patterns into this skill
-# 4. Generate new variations
-# 5. Upload to platform
-```
+1. Pull recent ad performance (ad level, last 30 days)
+2. Analyze the output (identify top/bottom performers)
+3. Feed winning patterns into this skill
+4. Generate new variations
+5. Upload to the platform
 
 ---
 

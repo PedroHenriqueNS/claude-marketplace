@@ -82,6 +82,7 @@ checkout_payment_completed
 - Include context in properties, not event name
 - Avoid spaces and special characters
 - Document decisions
+- Keep provider-defined names when using automatic or recommended events (e.g. GA4 `click`, `view_search_results`, `purchase`). Map internal business names explicitly; naming a custom event does not make the provider collect it automatically.
 
 ---
 
@@ -285,15 +286,15 @@ dataLayer.push({
 
 ## Tool Integrations
 
-For implementation, see the tools registry. Key analytics tools:
+Key analytics tools:
 
-| Tool | Best For | MCP | Guide |
-|------|----------|:---:|-------|
-| **GA4** | Web analytics, Google ecosystem | ✓ | ga4.md |
-| **Mixpanel** | Product analytics, event tracking | - | mixpanel.md |
-| **Amplitude** | Product analytics, cohort analysis | - | amplitude.md |
-| **PostHog** | Open-source analytics, session replay | - | posthog.md |
-| **Segment** | Customer data platform, routing | - | segment.md |
+| Tool | Best For | MCP |
+|------|----------|:---:|
+| **GA4** | Web analytics, Google ecosystem | ✓ |
+| **Mixpanel** | Product analytics, event tracking | - |
+| **Amplitude** | Product analytics, cohort analysis | - |
+| **PostHog** | Open-source analytics, session replay | - |
+| **Segment** | Customer data platform, routing | - |
 
 ---
 

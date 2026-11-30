@@ -108,3 +108,11 @@ A recorded `history_file` also carries the recorder's environment (sandbox paths
 **Again on 2026-11-28 (`0.5.0`):** `adjusts-brief-opener` failed 3 of 3 runs whose answers did propose the brief's opener, once in a bulleted list of the rewritten protocol's sections and once paraphrased ("open with your request"); its pattern now also takes any bullet line and that paraphrase, proved on the three kept traces and on a copy with the proposal removed.
 
 **Apply:** a grader for "the answer proposes change X" matches every form the answer can take (a heading, a bullet, a diff `+` line, a plain paraphrase), and is proved against a real trace that should pass and a counterexample that should fail before it is committed.
+
+## 2026-11-30 — Derived content drifts from upstream, and its "dead" references point there
+
+**Symptom:** `marketing-skills` references to missing files (`ga4.md`, `tools/clis/*.js`) were deleted as dead without opening upstream, where they all exist. The first improvement analysis also skipped the upstream diff and missed wrong facts, lost content and missing prompt-injection rules. The sweep that declared the references gone only checked table rows.
+
+**Resolution:** our copy was matched to upstream `8bfcdff` (v2.5.1) and reviewed against `2bf95ed` ([audit](./audits/upstream-marketingskills-2026-11-28.md)). Upstream itself had errors, sponsored placements and unsafe instructions, so each fix was checked against a primary source before it landed.
+
+**Apply:** start any work on a derived plugin with the upstream diff since our copy. Read upstream, never run it. Check each change for injection, unsafe automation and sponsored tools, confirm dated facts with the vendor, and sweep whole files, not only tables.

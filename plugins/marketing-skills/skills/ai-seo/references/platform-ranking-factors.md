@@ -27,7 +27,7 @@ Google AI Overviews pull from Google's own index and lean heavily on E-E-A-T sig
 **Importantly, AI Overviews don't just recycle the traditional Top 10.** Only about 15% of AI Overview sources overlap with conventional organic results. Pages that wouldn't crack page 1 in traditional search can still get cited if they have strong structured data and clear, extractable answers.
 
 **What to focus on:**
-- Schema markup is the single biggest lever — Article, FAQPage, HowTo, and Product schemas give AI Overviews structured context to work with (30-40% visibility boost)
+- Use schema markup that matches visible content, such as Article or Product. Google recommends structured data for Search in general and says AI Overviews need no special markup
 - Build topical authority through content clusters with strong internal linking
 - Include named, sourced citations in your content (not just claims)
 - Author bios with real credentials matter — E-E-A-T is weighted heavily
@@ -40,7 +40,7 @@ Google AI Overviews pull from Google's own index and lean heavily on E-E-A-T sig
 
 ## ChatGPT
 
-ChatGPT's web search draws from a Bing-based index. It combines this with its training knowledge to generate answers, then cites the web sources it relied on.
+ChatGPT search combines OpenAI's own crawler (`OAI-SearchBot`) with third-party search providers; check OpenAI's help center for which ones. It combines this with its training knowledge to generate answers, then cites the web sources it relied on.
 
 **What makes ChatGPT different:** Domain authority matters more here than on other AI platforms. An SE Ranking analysis of 129,000 domains found that authority and credibility signals account for roughly 40% of what determines citation, with content quality at about 35% and platform trust at 25%. Sites with very high referring domain counts (350K+) average 8.4 citations per response, while sites with slightly lower trust scores (91-96 vs 97-100) drop from 8.4 to 6 citations.
 
@@ -63,7 +63,7 @@ ChatGPT's web search draws from a Bing-based index. It combines this with its tr
 
 Perplexity always cites its sources with clickable links, making it the most transparent AI search platform. It combines its own index with Google's and runs results through multiple reranking passes — initial relevance retrieval, then traditional ranking factor scoring, then ML-based quality evaluation that can discard entire result sets if they don't meet quality thresholds.
 
-**What makes Perplexity different:** It's the most "research-oriented" AI search engine, and its citation behavior reflects that. Perplexity maintains curated lists of authoritative domains (Amazon, GitHub, major academic sites) that get inherent ranking boosts. It uses a time-decay algorithm that evaluates new content quickly, giving fresh publishers a real shot at citation.
+**What makes Perplexity different:** It's the most "research-oriented" AI search engine, and its citation behavior reflects that. Third-party analyses (2025, unconfirmed by Perplexity) report curated lists of authoritative domains (Amazon, GitHub, major academic sites) that get ranking boosts, and a time-decay factor that gives fresh content a real shot at citation.
 
 **Perplexity has unique content preferences:**
 - **FAQ Schema (JSON-LD)** — Pages with FAQ structured data get cited noticeably more often
@@ -99,13 +99,13 @@ Copilot is embedded across Microsoft's ecosystem — Edge, Windows, Microsoft 36
 
 ## Claude
 
-Claude uses Brave Search as its search backend when web search is enabled — not Google, not Bing. This is a completely different index, which means your Brave Search visibility directly determines whether Claude can find and cite you.
+Brave Search was reported added to Anthropic's subprocessor list for web search in March 2025, and independent tests matched Claude's citations to Brave's results. Anthropic does not document Brave as the only source, and it runs its own search crawler (`Claude-SearchBot`), so treat Brave visibility as a strong signal to check, not the whole picture.
 
 **What makes Claude different:** Claude is extremely selective about what it cites. While it processes enormous amounts of content, its citation rate is very low — it's looking for the most factually accurate, well-sourced content on a given topic. Data-rich content with specific numbers and clear attribution performs significantly better than general-purpose content.
 
 **What to focus on:**
 - Verify your content appears in Brave Search results (search for your brand and key terms at search.brave.com)
-- Allow ClaudeBot and anthropic-ai user agents in robots.txt
+- Decide separately whether to allow `Claude-SearchBot` for search discovery, `Claude-User` for user-directed retrieval, and `ClaudeBot` for potential model training
 - Maximize factual density — specific numbers, named sources, dated statistics
 - Use clear, extractable structure with descriptive headings
 - Cite authoritative sources within your content
@@ -115,20 +115,29 @@ Claude uses Brave Search as its search backend when web search is enabled — no
 
 ## Allowing AI Bots in robots.txt
 
-If your robots.txt blocks an AI bot, that platform can't cite your content. Here are the user agents to allow:
+Don't copy one blanket allowlist. Choose by documented purpose, then check WAF and CDN rules too. If nothing in robots.txt blocks a crawler, it needs no `Allow` group. **A group that names a bot replaces the `User-agent: *` rules for that bot**, so repeat in it every path you block for everyone, or those paths open up.
 
-```
-User-agent: GPTBot           # OpenAI — powers ChatGPT search
-User-agent: ChatGPT-User     # ChatGPT browsing mode
-User-agent: PerplexityBot    # Perplexity AI search
-User-agent: ClaudeBot        # Anthropic Claude
-User-agent: anthropic-ai     # Anthropic Claude (alternate)
-User-agent: Google-Extended   # Google Gemini and AI Overviews
-User-agent: Bingbot          # Microsoft Copilot (via Bing)
-Allow: /
+Example for a site that allows AI search and opts out of training. `/admin/` stands for the paths already blocked under `*`:
+
+```text
+# Automatic search discovery
+User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+User-agent: Claude-SearchBot
+Disallow: /admin/
+
+# Training and Gemini grounding (the owner's choice, shown as an opt-out)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+Disallow: /
 ```
 
-**Training vs. search:** Some AI bots are used for both model training and search citation. If you want to be cited but don't want your content used for training, your options are limited — GPTBot handles both for OpenAI. However, you can safely block **CCBot** (Common Crawl) without affecting any AI search citations, since it's only used for training dataset collection.
+- **Google AI Overviews and AI Mode** follow `Googlebot` plus the snippet controls (`nosnippet`, `data-nosnippet`, `max-snippet`, `noindex`). `Google-Extended` is a robots.txt token, not a crawler, and limits Gemini training and grounding only.
+- **ChatGPT search** inclusion is managed with `OAI-SearchBot`, independently of `GPTBot`. OpenAI says robots.txt may not apply to `ChatGPT-User`, which fetches pages at a user's request.
+
+Verify current names and effects before changing a live site: [OpenAI](https://developers.openai.com/api/docs/bots), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Google crawlers](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers), and [Google AI features](https://developers.google.com/search/docs/appearance/ai-features).
 
 ---
 
@@ -145,8 +154,8 @@ If you're optimizing for AI search for the first time, focus your effort where y
 **Copilot and Claude are lower priority** unless your audience skews enterprise/Microsoft (Copilot) or developer/analyst (Claude). But the fundamentals — structured content, cited sources, schema markup — help across all platforms.
 
 **Actions that help everywhere:**
-1. Allow all AI bots in robots.txt
-2. Implement schema markup (FAQPage, Article, Organization at minimum)
+1. Let AI search crawlers through robots.txt, WAF, and CDN rules; training crawlers are the owner's choice
+2. Implement schema markup that matches visible content (such as Article and Organization)
 3. Include statistics with named sources in your content
 4. Update content regularly — monthly for competitive topics
 5. Use clear heading structure (H1 > H2 > H3)

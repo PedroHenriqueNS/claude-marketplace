@@ -158,11 +158,11 @@ Use for "Best [X]", "Top [X]", "[Number] ways to [X]" queries.
 
 ## Generative Engine Optimization (GEO) Patterns
 
-These patterns optimize content for citation by AI assistants like ChatGPT, Claude, Perplexity, and Gemini.
+These patterns optimize content for citation by AI assistants like ChatGPT, Claude, Perplexity, and Gemini. The examples show the shape only: their numbers, quotes, and sources are illustrative, not citable facts. Replace them with real, dated sources.
 
 ### Statistic Citation Block
 
-Statistics increase AI citation rates by 15-30%. Always include sources.
+Adding statistics raised visibility about 31% in the Princeton GEO study (KDD 2024). Always include sources.
 
 ```markdown
 [Claim statement]. According to [Source/Organization], [specific statistic with number and timeframe]. [Context for why this matters].

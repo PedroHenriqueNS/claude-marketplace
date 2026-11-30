@@ -283,16 +283,16 @@ What to measure and benchmarks
 
 ## Tool Integrations
 
-For implementation, see the tools registry. Key email tools:
+Key email tools:
 
-| Tool | Best For | MCP | Guide |
-|------|----------|:---:|-------|
-| **Customer.io** | Behavior-based automation | - | customer-io.md |
-| **Mailchimp** | SMB email marketing | ✓ | mailchimp.md |
-| **Nitrosend** | AI-native email (sequences via prompts) | ✓ | nitrosend.md |
-| **Resend** | Developer-friendly transactional | ✓ | resend.md |
-| **SendGrid** | Transactional email at scale | - | sendgrid.md |
-| **Kit** | Creator/newsletter focused | - | kit.md |
+| Tool | Best For | MCP |
+|------|----------|:---:|
+| **Customer.io** | Behavior-based automation | - |
+| **Mailchimp** | SMB email marketing | ✓ |
+| **Nitrosend** | AI-native email (sequences via prompts) | ✓ |
+| **Resend** | Developer-friendly transactional | ✓ |
+| **SendGrid** | Transactional email at scale | - |
+| **Kit** | Creator/newsletter focused | - |
 
 ---
 

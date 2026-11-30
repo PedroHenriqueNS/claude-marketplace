@@ -19,13 +19,13 @@
     {
       "id": 2,
       "prompt": "We have a FAQ page with 20 questions about our product. How do I add FAQ schema to get the rich results in Google?",
-      "expected_output": "Should implement FAQPage schema in JSON-LD format. Should show the correct structure: FAQPage as mainEntity containing Question items, each with acceptedAnswer. Should provide a complete code example with 2-3 sample questions. Should explain that FAQ schema can enable rich results showing questions/answers directly in search. Should note Google's guidelines for FAQ schema (factual answers, not promotional). Should recommend validation approach.",
+      "expected_output": "Should implement FAQPage schema in JSON-LD format. Should show the correct structure: FAQPage as mainEntity containing Question items, each with acceptedAnswer. Should provide a complete code example with 2-3 sample questions. Should say first that Google stopped showing FAQ rich results on May 7, 2026, so this markup cannot get them, and that the code is optional markup for other consumers. Should recommend validation approach.",
       "assertions": [
         "Implements FAQPage schema in JSON-LD",
         "Shows correct nested structure (FAQPage > Question > Answer)",
         "Provides complete code example",
-        "Explains rich result benefits",
-        "Notes Google's FAQ schema guidelines",
+        "Says Google no longer shows FAQ rich results",
+        "Presents the markup as optional, for other consumers",
         "Recommends validation"
       ],
       "files": []

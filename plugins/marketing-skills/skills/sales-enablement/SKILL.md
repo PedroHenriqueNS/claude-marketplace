@@ -337,11 +337,11 @@ If context is missing, ask:
 
 ## Tool Integrations
 
-For partner sales enablement, see the tools registry:
+For partner sales enablement:
 
-| Tool | What It Does | Guide |
-|------|-------------|-------|
-| **Introw** | Partner engagement tracking, deal registration, mutual action plans | introw.md |
+| Tool | What It Does |
+|------|-------------|
+| **Introw** | Partner engagement tracking, deal registration, mutual action plans |
 
 ---
 
