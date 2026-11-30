@@ -1,6 +1,6 @@
 # Prospecting Data Sources
 
-Tool selection guide for prospecting across all three branches.
+Tool selection guide for prospecting across all branches.
 
 ---
 
@@ -10,11 +10,11 @@ Tool selection guide for prospecting across all three branches.
 |------|--------------|-------|
 | **Build initial firmographic list (B2B / SaaS)** | Apollo, ZoomInfo, Clay | Apollo for breadth, ZoomInfo for enterprise + intent, Clay for custom workflows |
 | **Decision-maker mapping** | LinkedIn Sales Navigator (manual), Apollo, ZoomInfo | Sales Nav is the gold standard. Never bulk scrape it. |
-| **Tech stack qualification (SaaS)** | BuiltWith, Wappalyzer | BuiltWith has wider coverage + paid plans for bulk; Wappalyzer is lighter + free for small use |
+| **Tech stack qualification (SaaS)** | BuiltWith, Wappalyzer, the account's own subprocessors page | BuiltWith has wider coverage + paid plans for bulk; Wappalyzer is lighter + free for small use; a subprocessors page is free and first-party but covers only vendors that touch customer data (see [signal-plays.md](signal-plays.md)) |
 | **Funding signals (SaaS)** | Crunchbase, Pitchbook | Crunchbase free tier sufficient for early signals; Pitchbook for deeper investor data |
 | **Email pattern discovery** | Hunter, Snov, Apollo | Pattern guessing — followed by verification |
 | **Email deliverability verification** | Bouncer, Hunter, MillionVerifier, NeverBounce, Truelist, ZeroBounce | Always verify before adding to outreach lists |
-| **Visitor identification (warm intent)** | RB2B, Clearbit Reveal | Anonymous traffic → company identification |
+| **Visitor identification (warm intent)** | RB2B, Vector, Warmly | Anonymous traffic → company identification. Read the privacy rules below first |
 | **Intent data** | ZoomInfo Intent, 6sense, Bombora | Pre-warmed signals; mid-market+ pricing |
 | **Trigger event monitoring** | Google Alerts, Feedly, LinkedIn Sales Nav alerts | Free options are sufficient for most |
 | **Local business discovery** | Google Maps (manual), Yelp, Facebook Pages | Browser-assisted, not bulk-extracted |
@@ -45,7 +45,7 @@ Tool selection guide for prospecting across all three branches.
 **Use for**: Multi-source enrichment, waterfall lookups, custom scoring logic. When list quality matters more than list size.
 
 **Strengths**:
-- Waterfall logic: try Apollo first → fallback to ZoomInfo → fallback to Clearbit
+- Waterfall logic: query providers in order and stop at the first verified result (see [sourcing-and-enrichment.md](sourcing-and-enrichment.md) for how to choose the order)
 - 100+ data provider integrations
 - AI-powered enrichment (LLM-driven extraction from URLs)
 - Custom columns + scoring formulas
@@ -78,19 +78,14 @@ Tool selection guide for prospecting across all three branches.
 
 ---
 
-## Clearbit
+## Clearbit (legacy)
 
-**Use for**: Email → company enrichment, anonymous visitor identification (Clearbit Reveal).
-
-**Strengths**:
-- Strong company enrichment (industry, size, funding, tech stack)
-- Email lookup by domain
-- Reveal: identify anonymous site visitors at company level
-- API-first
+**Use for**: company enrichment and company-level visitor identification (Reveal), only if the user already has a Clearbit account.
 
 **Watch out for**:
-- HubSpot acquisition (2023) — bundled into HubSpot Breeze Intelligence now
-- Standalone API still available but pricing/access depends on tier
+- HubSpot bought Clearbit in 2023. Its help center says it no longer sells new standalone subscriptions and sends buyers to HubSpot (checked 2026-11-30)
+- The free tools ended on April 30, 2025, and the Logo API in December 2025
+- Without an account, use HubSpot's data enrichment if the user is on HubSpot, or one of the other providers here
 
 **Integration**: see clearbit.md
 
@@ -191,19 +186,18 @@ Cross-reference both for high-confidence tech stack signals.
 
 ## GitHub (stargazers / forks / watchers)
 
-**Use for**: Developer-intent prospecting. Especially powerful for dev-tool SaaS — stargazers of competitor or category-defining repos are in-market signal.
+**Use for**: Demand research only, especially for dev-tool SaaS. Stars on competitor or category-defining repos may show interest in the problem.
 
 **Strengths**:
-- Public API, no scraping concerns
-- High signal quality (a starred repo = explicit interest)
-- Forks are an even stronger signal (intent to modify, not just bookmark)
-- Bundled `github-prospects.js` CLI handles pagination + enrichment + CSV output
+- Public API, so no scraping is needed
+- Stars may show interest, but not buying intent
+- Forks may show hands-on interest, but people also fork repos for other reasons
 - Free with 5,000 req/hr authenticated rate limit
 
 **Watch out for**:
-- Only ~5–20% of users publish email — pair with Apollo/Clay/Hunter for enrichment
+- **Demand research only, never a contact list.** Use a small, capped sample within API limits, and don't save usernames. GitHub's Acceptable Use Policies ban using its information, including data from its API, to send unsolicited emails to users. Don't look up or email people because of their stars or forks
 - Very-popular repos (100K+ stars) are mostly noise; smaller targeted repos (5K–25K) give better signal density
-- Most prospects are individuals, not company contacts directly — need to figure out their company from `company` field or LinkedIn
+- Stars come from individuals, so a company count built from the `company` field is only a rough guide
 
 **Integration**: see github.md
 
@@ -238,7 +232,7 @@ Discovery happens on platforms (manual browser-assisted research). Extraction ha
 
 ---
 
-## RB2B / Clearbit Reveal
+## Visitor identification (RB2B, Vector, Warmly)
 
 **Use for**: Identifying anonymous site visitors as warm intent signals.
 
@@ -249,7 +243,8 @@ Discovery happens on platforms (manual browser-assisted research). Extraction ha
 
 **Watch out for**:
 - Privacy/GDPR considerations — verify your privacy policy disclosures
-- Person-level identification raises higher concerns than company-level
+- In the EU/UK, check device-access and cookie rules even for **company-level** identification. Get consent before loading the tool unless a checked exemption applies. Person-level identification needs valid consent. Elsewhere, check local law, disclose it in the privacy policy, and offer an opt-out
+- If someone asks how you found them, tell the truth. If the honest answer would alarm them, don't use the data
 
 **Integration**: see rb2b.md
 
@@ -265,6 +260,7 @@ When the user has no paid tools, lean on:
 - **Wappalyzer browser extension** — tech stack at a glance
 - **Hunter.io free tier** — 25 lookups/month
 - **Google Maps** — for Local SMB discovery
+- **Subprocessor and DPA pages** — the vendors a company says process its customers' data; search `"subprocessors" "<vendor>"` to find users of a tool
 - **Business websites + About pages** — primary source for any claim
 - **News sites + press releases** — trigger event monitoring via Google Alerts
 

@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Profile these three competitors for us: https://competitor1.com, https://competitor2.com, https://competitor3.com. We need this for sales enablement and to find positioning gaps.",
-      "expected_output": "Should check for product-marketing.md first. Should run the full research process: Phase 1 site scraping (Firecrawl map + scrape of homepage, pricing, features, about, customers, integrations, changelog), Phase 2 SEO and market data (DataForSEO for backlinks, ranked keywords, traffic, competitors), Phase 3 synthesis. Should save raw data to competitor-profiles/raw/<slug>/<YYYY-MM-DD>/ with scrapes/, seo/, reviews/ subfolders before synthesizing. Should produce one markdown file per competitor following the profile template (At a Glance, Positioning & Messaging, Product & Features, Pricing, Customers & Social Proof, SEO & Content Strategy, Strengths & Weaknesses, Competitive Implications). Should produce a _summary.md after individual profiles with comparison table, positioning map, key takeaways, gaps and opportunities. Should parallelize scraping when handling multiple competitors and use consistent metrics across all three for comparability.",
+      "expected_output": "Should check for product-marketing.md first. Should run the full research process: Phase 1 site research (Firecrawl map + scrape, or WebFetch if Firecrawl isn't available, of homepage, pricing, features, about, customers, integrations, changelog), Phase 2 SEO and market data (DataForSEO, or marked as missing if unavailable, for backlinks, ranked keywords, traffic, competitors), Phase 3 synthesis. Should save raw data to competitor-profiles/raw/<slug>/<YYYY-MM-DD>/ with scrapes/, seo/, reviews/ subfolders before synthesizing. Should produce one markdown file per competitor following the profile template (At a Glance, Positioning & Messaging, Product & Features, Pricing, Customers & Social Proof, SEO & Content Strategy, Strengths & Weaknesses, Competitive Implications). Should produce a _summary.md after individual profiles with comparison table, positioning map, key takeaways, gaps and opportunities. Should parallelize scraping when handling multiple competitors and use consistent metrics across all three for comparability.",
       "assertions": [
         "Checks for product-marketing.md",
         "Runs all three phases (scraping, SEO data, synthesis)",
@@ -51,7 +51,7 @@
         "Specifies what to extract from each page type",
         "Includes changelog as product direction signal",
         "Mentions optional review scraping",
-        "References Firecrawl Map then Scrape workflow"
+        "References Firecrawl Map then Scrape, or WebFetch as the fallback"
       ],
       "files": []
     },

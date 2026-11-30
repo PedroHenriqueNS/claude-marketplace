@@ -307,7 +307,10 @@ The most effective cancel flows use segmentation to show different offers to dif
 
 ## Compliance Notes
 
-### FTC Click-to-Cancel Rule (US)
+### Subscription Cancellation (US)
+
+The FTC's 2024 Click-to-Cancel rule is not in force: the Eighth Circuit vacated it in July 2025. The FTC asked for comments on a new rule in March 2026, and no final replacement was found on 2026-11-30 ([Gibson Dunn](https://gibsondunn.com/ftc-restarts-negative-option-rulemaking-after-eighth-circuit-vacatur-enforcement-under-rosca-continues/), [Jones Day](https://www.jonesday.com/en/insights/2026/05/ftc-revives-clicktocancel-rule-new-risks-for-subscription-businesses)). ROSCA still requires a simple way to stop recurring charges, and state laws can be stricter. Have counsel check the current rules for your market. Keep these practices either way:
+
 - Cancellation must be as easy as signup
 - Cannot require a phone call to cancel if signup was online
 - Cannot add excessive steps to discourage cancellation

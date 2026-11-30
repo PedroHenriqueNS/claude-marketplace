@@ -4,12 +4,12 @@
     {
       "id": 1,
       "prompt": "Write a cold email to VP of Marketing at mid-size B2B SaaS companies. We sell a content analytics platform that shows which blog posts actually drive pipeline. Our main proof point: customers see 3x increase in content-attributed revenue within 90 days.",
-      "expected_output": "Should check for product-marketing.md first. Should write like a peer, not a vendor. Should use one of the structure frameworks (observation→problem→proof→ask or similar). Subject line should be 2-4 words, lowercase, internal-looking. Every sentence should earn its place. Personalization should connect to the prospect's problem, not just their name. Should use the 3x revenue proof point as social proof, not a feature claim. CTA should be low-friction (not 'book a demo'). Should provide 2-3 variations. Should include a quality check against the guidelines.",
+      "expected_output": "Should check for product-marketing.md first. Should write like a peer, not a vendor. Should use one of the structure frameworks (observation→problem→proof→ask or similar). Subject line should be short, plain, specific, and honest. Every sentence should earn its place. Personalization should connect to the prospect's problem, not just their name. Should use the 3x revenue proof point as social proof, not a feature claim. CTA should be low-friction (not 'book a demo'). Should provide 2-3 variations. Should include a quality check against the guidelines.",
       "assertions": [
         "Checks for product-marketing.md",
         "Writes like a peer, not a vendor",
         "Uses a structure framework from the skill",
-        "Subject line is short, lowercase, internal-looking",
+        "Subject line is short, plain, and honest, and doesn't look internal",
         "Every sentence earns its place (concise)",
         "Personalization connects to prospect's problem",
         "Uses proof point as social proof",
@@ -21,12 +21,12 @@
     {
       "id": 2,
       "prompt": "Help me write a cold email to CTOs at enterprise companies. I sell cybersecurity training. My current email has a 2% open rate and 0% reply rate.",
-      "expected_output": "Should diagnose the current email's likely problems based on 2% open rate (subject line issue) and 0% reply rate (body/relevance issue). Should apply voice calibration for CTO audience (respect their time, technical credibility, executive-level language). Should provide a completely new email following structure frameworks. Subject line should be 2-4 words, look internal. Should adapt tone for enterprise CTOs — more formal than startup audience but still peer-like. Should provide the email plus analysis of why each element works.",
+      "expected_output": "Should diagnose the current email's likely problems without blaming the subject line from opens alone, since opens are unreliable: check deliverability, targeting, and the offer first. Should apply voice calibration for CTO audience (respect their time, technical credibility, executive-level language). Should provide a completely new email following structure frameworks. Subject line should be short, plain, specific, and honest: it matches the email and doesn't look like an internal message. Should adapt tone for enterprise CTOs — more formal than startup audience but still peer-like. Should provide the email plus analysis of why each element works.",
       "assertions": [
         "Diagnoses problems from the performance data",
-        "Identifies subject line as likely open rate issue",
+        "Checks deliverability, targeting, and offer, without blaming the subject from opens alone",
         "Applies voice calibration for CTO audience",
-        "Subject line is short, lowercase, internal-looking",
+        "Subject line is short, plain, and honest, and doesn't look internal",
         "Adapts tone for enterprise audience",
         "Uses structure framework from the skill",
         "Explains why each element works"
@@ -68,11 +68,11 @@
     {
       "id": 5,
       "prompt": "What are the best subject lines for cold emails? I want to maximize open rates.",
-      "expected_output": "Should apply the subject line guidelines: short (2-4 words), lowercase or sentence case, internal-looking (should look like it came from a colleague, not a vendor). Should provide examples following these principles. Should explain why these work (bypass promotional filters, trigger curiosity, don't look like marketing). Should warn against common bad subject lines (ALL CAPS, emojis, clickbait, long subjects). Should note that subject line gets them to open but body gets them to reply.",
+      "expected_output": "Should apply the subject line guidelines: short, plain, specific, and honest, in lowercase or sentence case. Should not suggest an internal message, an existing relationship, or a reply. Should provide examples following these principles. Should explain that opens are unreliable, so optimize for positive replies, and warn against deceptive subject lines. Should warn against common bad subject lines (ALL CAPS, emojis, clickbait, long subjects). Should note that subject line gets them to open but body gets them to reply.",
       "assertions": [
-        "Applies subject line guidelines (2-4 words, lowercase, internal-looking)",
+        "Applies subject line guidelines (short, plain, specific, honest)",
         "Provides specific examples",
-        "Explains why the format works",
+        "Explains that opens are unreliable and warns against deceptive subjects",
         "Warns against common bad subject line patterns",
         "Notes distinction between open rate and reply rate"
       ],

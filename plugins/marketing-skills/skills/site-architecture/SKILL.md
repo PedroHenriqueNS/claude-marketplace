@@ -34,6 +34,7 @@ Gather this context (ask if not provided):
 - How many pages exist or are planned?
 - What are the most important pages? (by traffic, conversions, or business value)
 - Any planned sections or expansions?
+- What platform is it on, and could that change? Before choosing a platform, adding a section on another system, or migrating, read [references/platforms-and-migration.md](references/platforms-and-migration.md).
 
 ---
 
@@ -351,3 +352,4 @@ Mermaid diagram showing page relationships and navigation zones. Use `graph TD` 
 - **cro**: For optimizing individual pages for conversion
 - **schema**: For implementing breadcrumb and site navigation structured data
 - **competitors**: For comparison page frameworks and URL patterns
+- **launch**: For planning the go-live after a build or migration

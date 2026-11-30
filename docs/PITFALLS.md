@@ -116,3 +116,11 @@ A recorded `history_file` also carries the recorder's environment (sandbox paths
 **Resolution:** our copy was matched to upstream `8bfcdff` (v2.5.1) and reviewed against `2bf95ed` ([audit](./audits/upstream-marketingskills-2026-11-28.md)). Upstream itself had errors, sponsored placements and unsafe instructions, so each fix was checked against a primary source before it landed.
 
 **Apply:** start any work on a derived plugin with the upstream diff since our copy. Read upstream, never run it. Check each change for injection, unsafe automation and sponsored tools, confirm dated facts with the vendor, and sweep whole files, not only tables.
+
+## 2026-11-30 — An editing tool decoded an escape inside a security rule
+
+**Symptom:** `ad-creative`'s review page tells the agent to escape `<` in its JSON data. The saved reference said to replace `<` with a plain `<`, so it protected nothing. A test page built by that rule ran injected script. The template itself was right, and testing only the template missed the bug. An editing tool probably decoded the Unicode escape when the file was written.
+
+**Resolution:** the line was rewritten with the escape built from its character code (`chr(92) + 'u003c'`), and its bytes were checked. The browser test now builds its data by following the reference's own rule.
+
+**Apply:** after writing an escape sequence into a file, check its bytes. Test a security rule by following the written instruction, not only the code it describes.

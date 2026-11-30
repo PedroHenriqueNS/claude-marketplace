@@ -129,6 +129,31 @@ Most companies don't hit this. Useful regardless — anchoring the 12-month outl
 
 For non-VC-backed (bootstrapped, founder-funded, profit-focused) companies, this curve doesn't apply. Use linear or step-function targeting instead.
 
+## 70/20/10 allocation
+
+Fund the next S-curve before the current one plateaus. Start from this split of effort and budget, then adjust it to the evidence:
+
+| Bucket | Share | What it covers |
+|---|---|---|
+| **Current** | 70% | Work that already produces retained customers |
+| **Next** | 20% | The bet most likely to become the next S-curve |
+| **Experimental** | 10% | Small tests with a budget limit and stop rules |
+
+This is a planning rule, not a benchmark. A company without a proven channel may need more experiments. The 10–20% buffer in `budget-planning.md` can pay for the experimental share, but don't count the same money twice. Move a bet up only after it meets its target.
+
+## Plateau checks
+
+- **Weekly:** check the leading indicators for each active S-curve.
+- **Monthly:** compare complete cohorts, and decide what to keep, grow, or stop.
+- **Quarterly:** change the order of work and the budget.
+
+Signs of a possible plateau:
+- Results stay flat or fall while effort or spend holds or rises
+- CAC rises for customers of similar quality
+- Activation or retention falls in complete cohorts
+
+First rule out seasonality, tracking changes, delayed conversions, and normal variation. If two or more signs last through the review period set in the plan, recommend moving budget to the next bet. The user approves any live budget change.
+
 ## How this informs the plan
 
 | Section | What to include |
@@ -137,8 +162,8 @@ For non-VC-backed (bootstrapped, founder-funded, profit-focused) companies, this
 | **4 (Acquisition)** | Current channels + their position on the S-curve (early / mature / plateauing). Next channel investment with rationale. |
 | **5–8 (AARRR)** | Each section names the binding constraint at the current phase. For Phase 2 companies, Activation is usually the leverage point. For Phase 3, Retention + Referral compound the existing growth. |
 | **9 (90-day roadmap)** | Linear-pattern moves dominate (predictable additions). Step-function setups (the build-up to a launch, an enterprise tier, a new market segment) live here. |
-| **10 (12-month outlook)** | Sequence channel S-curves, product S-curves, market S-curves. If VC-backed Series A+, anchor against 3-3-2-2-2. If not, name the linear or step-function targets. |
-| **13 (Measurement)** | The north-star metric reflects the current phase (Phase 1 is usually pure new-signup; Phase 3 is usually expansion ARR or NRR). |
+| **10 (12-month outlook)** | Sequence channel S-curves, product S-curves, market S-curves. Show what sits in each 70/20/10 bucket. If VC-backed Series A+, anchor against 3-3-2-2-2. If not, name the linear or step-function targets. |
+| **13 (Measurement)** | The north-star metric reflects the current phase (Phase 1 is usually pure new-signup; Phase 3 is usually expansion ARR or NRR). Name the leading indicators and plateau thresholds for each S-curve. |
 
 ## Operational guidance for the planner
 

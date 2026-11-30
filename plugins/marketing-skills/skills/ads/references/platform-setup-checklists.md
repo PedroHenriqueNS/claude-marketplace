@@ -51,10 +51,13 @@ Complete setup checklists for major ad platforms.
   - Universal negatives (free, jobs, careers, reviews, complaints)
   - Competitor negatives (if needed)
   - Irrelevant industry terms
-- [ ] Location targeting set (include/exclude)
+  - Singular, plural, and synonym versions added where needed: negatives [don't match close variants](https://support.google.com/google-ads/answer/2453972), though casing and misspellings are covered. A negative broad match blocks a search only if it contains every word
+- [ ] Location targeting set (include/exclude). The default also reaches people [interested in the location](https://support.google.com/google-ads/answer/1722038); choose "Presence" to reach only people likely to be there, or there regularly
 - [ ] Language targeting set
 - [ ] Ad schedule configured (if B2B, business hours)
 - [ ] Device bid adjustments considered
+- [ ] Daily budget explained: most campaigns can spend [up to twice their average daily budget](https://support.google.com/google-ads/answer/1704443) in a day and 30.4 times it in a month. Pay for Conversions and Performance Max pay-per-lead campaigns have [no daily limit](https://support.google.com/google-ads/answer/10486637). Changing the budget mid-month changes the monthly limit
+- [ ] AI Max reviewed, if used. Turning it on [also turns on text customization and final URL expansion](https://support.google.com/google-ads/answer/15910187), and URL expansion can skip pinned assets. Add URL exclusions, and review its search terms, ad text, and landing pages. For regulated ads (including the CFM rules in SKILL.md), keep both settings off unless compliance approves them
 
 ### Ad Extensions
 

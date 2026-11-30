@@ -95,27 +95,26 @@ Use these terms — video models understand them:
 
 ## Model-Specific Tips
 
+The model comparison in SKILL.md has the dated limits. Pika's tips weren't checked.
+
 ### Veo (Google)
 
-- Excels at photorealism and complex scenes
-- Supports audio generation synced to video
+- Generates audio with the video, so describe the sound you want
 - Best with detailed, descriptive prompts
-- Specify "high resolution" or "1080p" for best quality
-- Can handle multiple subjects and scene transitions
+- Set the resolution and aspect ratio (9:16 or 16:9) in the generation settings
+- Clips are 4, 6, or 8 seconds, so plan one clear shot per prompt
 
-### Runway Gen-4
+### Runway
 
-- Strong motion control — specify camera movements precisely
-- Best temporal consistency (subjects stay consistent across frames)
-- Use motion brush for specific area animation
+- Describe camera movements precisely
+- Gen-4.5 makes text- and image-to-video; use Aleph 2.0 to edit existing video
 - Image-to-video works well — provide a reference frame
 - Keep prompts under 100 words for best results
 
 ### Kling
 
-- Can generate up to 2 minutes (much longer than others)
-- Good for longer narrative sequences
-- More affordable for bulk generation
+- Kling 4.0 makes clips of 3-30 seconds, with audio (Runway's model list, checked 2026-11-30)
+- For several shots in one clip, give their order, time ranges, and transitions. Cuts may not land exactly on time, so review them
 - Quality drops slightly at longer durations
 - Best with simpler scenes and fewer subjects
 
@@ -169,7 +168,7 @@ Always specify in your prompt or generation settings:
 ## Cost Optimization
 
 - **Iterate at low resolution** — upscale only the final version
-- **Use Kling for drafts** — cheapest per second, switch to Veo/Runway for finals
+- **Draft with a lower-cost model** — compare current prices first, because prices change and vary by provider. Then check the look again on the final model
 - **Image-to-video** — providing a reference frame saves generation credits and gives better results
 - **Batch similar prompts** — models often offer volume discounts
 - **Cache and reuse** — B-roll clips can be reused across multiple videos

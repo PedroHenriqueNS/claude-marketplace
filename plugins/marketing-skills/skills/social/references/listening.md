@@ -32,7 +32,7 @@ If the user wants to **create** content, use the rest of the social skill. Liste
 
 A repeatable 20-minute loop the user (or you, on their behalf) can run each morning.
 
-1. **Pull** — fetch new posts from defined sources (target accounts, keywords, subreddits, hashtags). See [tooling](#sources--light-tooling-curl-recipes).
+1. **Pull** — fetch new posts from defined sources (target accounts, keywords, subreddits, hashtags). For LinkedIn and X, the user pastes the posts. See [tooling](#sources--light-tooling-curl-recipes).
 2. **Filter** — drop anything older than 24h, low signal, or off-topic.
 3. **Score** — apply the [rubric](#scoring-rubric). Keep top 10.
 4. **Draft** — for each, draft a comment matched to the post's tier.
@@ -168,18 +168,17 @@ curl -s "https://www.youtube.com/feeds/videos.xml?channel_id=CHANNEL_ID"
 curl -s "https://example.com/feed/" | xmllint --xpath "//item[position()<6]" - 2>/dev/null
 ```
 
-### LinkedIn & X — use the browser
+### LinkedIn & X: paste the posts
 
-LinkedIn and X don't expose useful public APIs, but you can drive a real browser session. **dev-browser** (MCP, already in the global setup) and **Playwright** both maintain persistent state — log in once, the session stays alive, Claude can navigate the authenticated feed.
+Don't browse or extract posts from a logged-in LinkedIn or X account.
 
-**dev-browser workflow (preferred — already wired up):**
-1. User logs into LinkedIn / X once in the dev-browser session
-2. Claude navigates to a target URL (feed, profile, saved search, hashtag)
-3. Claude reads the accessibility tree / page text, extracts posts
-4. Claude scores using the [rubric](#scoring-rubric) and drafts comments
-5. User reviews and posts manually (don't auto-post — high-stakes, bot detection risk)
+**Preferred workflow:**
+1. The user opens a page from the table below
+2. The user pastes the relevant posts, with links, dates, and visible engagement counts
+3. Claude scores them using the [rubric](#scoring-rubric) and drafts comments
+4. The user reviews, edits, and posts them manually
 
-**Useful URLs to feed dev-browser:**
+**Useful pages for the user to open:**
 
 | URL pattern | What it shows |
 |-------------|---------------|
@@ -193,9 +192,9 @@ LinkedIn and X don't expose useful public APIs, but you can drive a real browser
 **Tips:**
 - On X, build a private list of target accounts and use the list URL. Far cleaner than the algorithmic feed.
 - LinkedIn's `/recent-activity/all/` URL is the cleanest way to see one person's posts without the algorithm.
-- For both platforms, scroll programmatically (dev-browser supports it) to load more posts before extracting.
+- Don't scroll or extract posts automatically: both platforms restrict automated access and can limit the account.
 
-**Paid alternatives if you don't want to drive a browser:**
+**Paid tools the user can use to find posts:**
 
 | Platform | Tools |
 |----------|-------|
@@ -210,14 +209,14 @@ LinkedIn and X don't expose useful public APIs, but you can drive a real browser
 ## Per-Platform Notes
 
 ### LinkedIn
-- **Browser-driven** (dev-browser with persistent session) — see [LinkedIn & X — use the browser](#linkedin--x--use-the-browser)
+- **User-pasted** — see [LinkedIn & X: paste the posts](#linkedin--x-paste-the-posts)
 - **First-hour comments matter most** — algorithm weights early engagement heavily. Prioritize posts <2h old from target accounts.
 - Comments with 5+ words get more reach than reactions
 - Replying to other commenters can put you in front of their network
 - Tag the author in your reply only if it adds context
 
 ### Twitter/X
-- **Browser-driven** (dev-browser) — build a private list of target accounts and point dev-browser at the list URL
+- **User-pasted** — the user builds a private list of target accounts, opens it, and [pastes the posts](#linkedin--x-paste-the-posts)
 - Reply within first 30 min for max reach on big accounts
 - Quote-tweet > reply when adding substantial value
 - Threading your reply (multi-tweet) signals effort
@@ -244,7 +243,7 @@ LinkedIn and X don't expose useful public APIs, but you can drive a real browser
 ## Common Workflows
 
 ### "Give me my top 10 posts to comment on today"
-1. Pull from: target account RSS/saved searches + Reddit (relevant subs) + HN (last 24h)
+1. Pull from: target account RSS + LinkedIn/X posts the user pastes + Reddit (relevant subs) + HN (last 24h)
 2. Score with the [rubric](#scoring-rubric)
 3. Output top 10 with suggested comments
 
@@ -262,7 +261,7 @@ LinkedIn and X don't expose useful public APIs, but you can drive a real browser
 
 ### "Find target-account posts I missed"
 1. Maintain a list of target accounts with their RSS / Reddit usernames / Bluesky handles
-2. Fetch each source's recent posts
+2. Fetch each source's recent posts, and ask the user to paste any from LinkedIn and X
 3. Filter to last 24h, output sorted by score
 
 ---

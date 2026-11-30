@@ -71,8 +71,12 @@ Comprehensive list of A/B tests and experiments for paywall optimization.
 - Include one-time purchase option alongside subscription
 
 ### Discounts & Offers
+
+Any deadline or countdown must be real, and the offer must end when it says. See **offers** (`references/scarcity-urgency.md`). Measure revenue and retention too, not just conversion.
+
 - First month/year discount for conversion
-- Limited-time upgrade offer with countdown
+- Time-bound offer with a real end date vs. no offer
+- Guarantee or longer trial vs. discount
 - Loyalty discount based on free usage duration
 - Bundle discount for annual commitment
 - Referral discount for social proof
@@ -117,7 +121,7 @@ Comprehensive list of A/B tests and experiments for paywall optimization.
 - Countdown timer visibility (always vs. near end)
 - Email reminders: frequency and timing
 - Grace period after expiration vs. immediate downgrade
-- "Last chance" offer with discount
+- Final discount offer with a real deadline vs. no offer
 - Pause option vs. immediate cancellation
 
 ### Upgrade Path

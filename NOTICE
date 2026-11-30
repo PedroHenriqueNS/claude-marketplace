@@ -13,3 +13,7 @@ plugins in this marketplace are original.
 Before distributing the marketing-skills plugin publicly, review the upstream
 repository's LICENSE and honor its terms (attribution / redistribution
 conditions). This NOTICE records provenance; it is not itself a license grant.
+
+Some of its references also adapt material from other MIT-licensed projects.
+Their copyright lines and license text ship with the plugin, in
+plugins/marketing-skills/THIRD-PARTY-NOTICES.md.

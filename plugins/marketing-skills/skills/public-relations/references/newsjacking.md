@@ -174,7 +174,7 @@ curl -s -A "newsjack/1.0" \
 
 For finding *which* journalists are covering the story right now:
 - **dev-browser** → Google News search for the story → click through to articles → note the bylines
-- Then go to those journalists' X / LinkedIn / Muck Rack profile to confirm beat and recent coverage
+- Then confirm beat and recent coverage on their public author page. The user checks their X, LinkedIn, or Muck Rack profile and pastes what's relevant
 
 See also [journalist-pitching.md](journalist-pitching.md) for the full discovery workflow.
 

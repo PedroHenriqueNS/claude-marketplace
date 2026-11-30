@@ -21,16 +21,36 @@ If the user provides URLs and context is available, proceed without asking.
 
 ---
 
+## Choose the Data Sources
+
+Check which tools this session has. No paid tool is required.
+
+| Need | If connected | Otherwise |
+|---|---|---|
+| Pages | Firecrawl MCP | WebFetch or another built-in page reader |
+| SEO and market data | DataForSEO MCP, or another SEO data source | Mark the metrics unavailable. Never estimate them |
+
+Without SEO data, still deliver the profile from what you observed. Tool mapping and the WebFetch workflow are in [references/tool-reference.md](references/tool-reference.md).
+
+---
+
 ## Core Principles
 
 ### 1. Facts Over Opinions
-Every claim in a profile should be traceable to a source — scraped page content, review data, or SEO metrics. Label inferences clearly.
+Every claim in a profile should be traceable to a source — scraped page content, review data, or SEO metrics. Keep three layers visibly separate:
+- **Observed**: what a source says, with the source and date
+- **Inferred**: your reading of it, labelled. State your confidence when it could change a decision
+- **Implication**: what it might mean for your product, framed as a question or option
+
+**Not observed is not absent.** Write "not observed on [pages checked], as of [date]", not "doesn't have." Confirm a gap in their docs or a permitted trial before using it publicly. "No public pricing" means neither free nor expensive.
+
+**Never state motive.** Record what changed, not why, unless they've said so publicly.
 
 ### 2. Structured and Comparable
 All profiles follow the same template so they can be compared side by side. Consistency matters more than completeness on any single profile.
 
 ### 3. Current Data
-Profiles are snapshots. Always include the date generated. Flag anything that looks stale (e.g., "pricing page last updated 2023").
+Profiles are snapshots. Always include the date generated. Flag anything that looks stale (e.g., "pricing page last updated 2023"). One scrape can't support "hasn't changed"; that needs dated snapshots, archived pages, or changelogs.
 
 ### 4. Honest Assessment
 Don't exaggerate competitor weaknesses or downplay their strengths. Accurate profiles are useful profiles.
@@ -73,9 +93,11 @@ The synthesized profile (`<competitor-slug>.md`) should reference the raw data f
 
 ## Research Process
 
-### Phase 1: Site Scraping (Firecrawl)
+### Phase 1: Site Scraping (Firecrawl or WebFetch)
 
 For each competitor URL, scrape key pages to extract positioning, features, pricing, and messaging.
+
+**Without Firecrawl:** use WebFetch. Skip the map and follow the homepage's navigation links to a few key public pages.
 
 #### Step 1: Map the site
 
@@ -129,9 +151,9 @@ Save each scraped review page to `competitor-profiles/raw/<competitor-slug>/<YYY
 
 ---
 
-### Phase 2: SEO & Market Data (DataForSEO)
+### Phase 2: SEO & Market Data (if available)
 
-Use DataForSEO MCP tools to gather quantitative competitive intelligence. Save each raw response as JSON to `competitor-profiles/raw/<competitor-slug>/<YYYY-MM-DD>/seo/<endpoint-name>.json` before parsing it into the profile. For the full list of MCP tools used in this skill (Firecrawl + DataForSEO) and example calls, see [references/tool-reference.md](references/tool-reference.md).
+Use DataForSEO MCP tools, or the equivalent reports in another connected SEO source, to gather quantitative competitive intelligence. Name the provider beside each metric, and use one provider when comparing competitors. Save each raw response as JSON to `competitor-profiles/raw/<competitor-slug>/<YYYY-MM-DD>/seo/<endpoint-name>.json` before parsing it into the profile. For the full list of MCP tools used in this skill (Firecrawl + DataForSEO) and example calls, see [references/tool-reference.md](references/tool-reference.md).
 
 #### Domain Authority & Backlinks
 
@@ -317,7 +339,7 @@ Each profile follows this structure:
 
 **Where they're strong vs. us**: [areas where this competitor has an advantage]
 
-**Where we're strong vs. them**: [areas where you have an advantage]
+**Where we're strong vs. them**: [areas where you have an advantage, with customer, win/loss, or review evidence; otherwise label them hypotheses]
 
 **Opportunities**: [gaps in their offering or positioning we can exploit]
 

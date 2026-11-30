@@ -2,7 +2,20 @@
 
 Each AI search platform has its own search index, ranking logic, and content preferences. This guide covers what matters for getting cited on each one.
 
-Sources cited throughout: Princeton GEO study (KDD 2024), SE Ranking domain authority study, ZipTie content-answer fit analysis.
+Sources cited: Princeton GEO study (KDD 2024), BrightEdge's AI Overviews tracking, SE Ranking's ChatGPT study, Sellm's ChatGPT citation model, and Profound's citation data. Apart from the GEO study, these are vendor data or correlations, not official ranking factors.
+
+**Weigh evidence in this order:** official engine documentation, controlled research, large observational studies, then practitioner reports. Follow the documentation on eligibility and crawler controls. Check the date of each figure before quoting it, and never use one as a forecast for a client.
+
+## Contents
+- The Fundamentals
+- Google AI Overviews
+- ChatGPT
+- Perplexity
+- Microsoft Copilot
+- Claude
+- Meta AI
+- Allowing AI Bots in robots.txt
+- Where to Start
 
 ---
 
@@ -11,7 +24,7 @@ Sources cited throughout: Princeton GEO study (KDD 2024), SE Ranking domain auth
 Every AI platform shares three baseline requirements:
 
 1. **Your content must be in their index** — Each platform uses a different search backend (Google, Bing, Brave, or their own). If you're not indexed, you can't be cited.
-2. **Your content must be crawlable** — AI bots need access via robots.txt. Block the bot, lose the citation.
+2. **Your content must be reachable for search** — Check that robots.txt, the WAF, and the CDN allow the relevant search crawler. Controls for model training are separate.
 3. **Your content must be extractable** — AI systems pull passages, not pages. Clear structure and self-contained paragraphs win.
 
 Beyond these basics, each platform weights different signals. Here's what matters and where.
@@ -20,11 +33,11 @@ Beyond these basics, each platform weights different signals. Here's what matter
 
 ## Google AI Overviews
 
-Google AI Overviews pull from Google's own index and lean heavily on E-E-A-T signals (Experience, Expertise, Authoritativeness, Trustworthiness). They appear in roughly 45% of Google searches.
+Google AI Overviews pull from Google's own index and lean heavily on E-E-A-T signals (Experience, Expertise, Authoritativeness, Trustworthiness). BrightEdge found them on about 48% of the queries it tracked in [February 2026](https://brightedge.com/resources/weekly-ai-search-insights/ai-overviews-one-year-presence-size-citing). The share varies with the queries tracked, so this isn't a figure for all Google searches. Sites also need to be included under Settings > Search generative AI in Search Console. [Inclusion is the default](https://support.google.com/webmasters/answer/16908024), but check any parent property too.
 
-**What makes Google AI Overviews different:** They already have your traditional SEO signals — backlinks, page authority, topical relevance. The additional AI layer adds a preference for content with cited sources and structured data. Research shows that including authoritative citations in your content correlates with a 132% visibility boost, and writing with an authoritative (not salesy) tone adds another 89%.
+**What makes Google AI Overviews different:** They already have your traditional SEO signals — backlinks, page authority, topical relevance. Google says its AI features use its core Search systems and need no special markup. Useful, supported information still helps readers. On its own metric, the GEO study found gains of 41% for quotations, 31% for statistics, and 27% for citing sources. Don't add these together or use them as a Google forecast.
 
-**Importantly, AI Overviews don't just recycle the traditional Top 10.** Only about 15% of AI Overview sources overlap with conventional organic results. Pages that wouldn't crack page 1 in traditional search can still get cited if they have strong structured data and clear, extractable answers.
+**AI Overview sources don't always match the top 10 results.** Overlap varies by study, date, and query. A page outside the top 10 may be cited, but core Search quality still matters.
 
 **What to focus on:**
 - Use schema markup that matches visible content, such as Article or Product. Google recommends structured data for Search in general and says AI Overviews need no special markup
@@ -42,18 +55,18 @@ Google AI Overviews pull from Google's own index and lean heavily on E-E-A-T sig
 
 ChatGPT search combines OpenAI's own crawler (`OAI-SearchBot`) with third-party search providers; check OpenAI's help center for which ones. It combines this with its training knowledge to generate answers, then cites the web sources it relied on.
 
-**What makes ChatGPT different:** Domain authority matters more here than on other AI platforms. An SE Ranking analysis of 129,000 domains found that authority and credibility signals account for roughly 40% of what determines citation, with content quality at about 35% and platform trust at 25%. Sites with very high referring domain counts (350K+) average 8.4 citations per response, while sites with slightly lower trust scores (91-96 vs 97-100) drop from 8.4 to 6 citations.
+**Referring domains correlate with ChatGPT citations.** [SE Ranking](https://seranking.com/blog/how-to-optimize-for-chatgpt/) studied 129,000 domains. Sites with up to 2,500 referring domains averaged 1.6-1.8 citations. Those with more than 350,000 averaged 8.4. This is a correlation, so more links may not cause more citations.
 
-**Freshness is a major differentiator.** Content updated within the last 30 days gets cited about 3.2x more often than older content. ChatGPT clearly favors recent information.
+**Recently updated pages also had more citations.** In the same study, pages updated within three months averaged 6.0 citations, compared with 3.6 for outdated pages. Update the facts when they change; don't just change the date.
 
-**The most important signal is content-answer fit** — a ZipTie analysis of 400,000 pages found that how well your content's style and structure matches ChatGPT's own response format accounts for about 55% of citation likelihood. This is far more important than domain authority (12%) or on-page structure (14%) alone. Write the way ChatGPT would answer the question, and you're more likely to be the source it cites.
+**Answer the question directly.** [Sellm's model](https://sellm.io/post/chatgpt-ranking-factors) of more than 400,000 URLs ranked content-answer fit first, at 55%. On-page structure had 14% and domain authority 12%. These are weights in one vendor's model, not ChatGPT's official formula. Don't copy a chatbot's style at the reader's expense.
 
-**Where ChatGPT looks beyond your site:** Wikipedia accounts for 7.8% of all ChatGPT citations, Reddit for 1.8%, and Forbes for 1.1%. Brand official sites are cited frequently but third-party mentions carry significant weight.
+**Where ChatGPT looks beyond your site:** In [Profound's data](https://www.tryprofound.com/blog/ai-platform-citation-patterns) from August 2024 to June 2025, Wikipedia had 7.8% of ChatGPT citations, Reddit 1.8%, and Forbes 1.1%. These are older figures, so check current sources for your own prompts. See [citations-vs-recommendations.md](citations-vs-recommendations.md).
 
 **What to focus on:**
-- Invest in backlinks and domain authority — it's the strongest baseline signal
-- Update competitive content at least monthly
-- Structure your content the way ChatGPT structures its answers (conversational, direct, well-organized)
+- Earn relevant links and independent coverage; don't buy links to manipulate rankings
+- Review competitive content regularly and update facts that change
+- Answer directly, with a clear, useful structure
 - Include verifiable statistics with named sources
 - Clean heading hierarchy (H1 > H2 > H3) with descriptive headings
 
@@ -65,15 +78,15 @@ Perplexity always cites its sources with clickable links, making it the most tra
 
 **What makes Perplexity different:** It's the most "research-oriented" AI search engine, and its citation behavior reflects that. Third-party analyses (2025, unconfirmed by Perplexity) report curated lists of authoritative domains (Amazon, GitHub, major academic sites) that get ranking boosts, and a time-decay factor that gives fresh content a real shot at citation.
 
-**Perplexity has unique content preferences:**
-- **FAQ Schema (JSON-LD)** — Pages with FAQ structured data get cited noticeably more often
-- **PDF documents** — Publicly accessible PDFs (whitepapers, research reports) are prioritized. If you have authoritative PDF content gated behind a form, consider making a version public.
-- **Publishing velocity** — How frequently you publish matters more than keyword targeting
-- **Self-contained paragraphs** — Perplexity prefers atomic, semantically complete paragraphs it can extract cleanly
+**Practitioners report these content preferences.** Perplexity hasn't confirmed them, so treat them as ideas to test:
+- **FAQ content** — Clear, visible answers may help. Don't promise more citations from `FAQPage` markup
+- **PDF documents** — Public reports may be found. An HTML version is usually easier to read and access. If a useful report is gated, the owner can decide whether to make a version public
+- **Useful updates** — Don't publish more often just to increase volume
+- **Self-contained paragraphs** — Write clear paragraphs that make sense on their own
 
 **What to focus on:**
-- Allow PerplexityBot in robots.txt
-- Implement FAQPage schema on any page with Q&A content
+- Check that `PerplexityBot` can reach pages the owner wants in search
+- Make answers visible on the page. Add FAQ markup only when a known consumer uses it
 - Host PDF resources publicly (whitepapers, guides, reports)
 - Add Article schema with publication and modification timestamps
 - Write in clear, self-contained paragraphs that work as standalone answers
@@ -85,14 +98,15 @@ Perplexity always cites its sources with clickable links, making it the most tra
 
 Copilot is embedded across Microsoft's ecosystem — Edge, Windows, Microsoft 365, and Bing Search. It relies entirely on Bing's index, so if Bing hasn't indexed your content, Copilot can't cite it.
 
-**What makes Copilot different:** The Microsoft ecosystem connection creates unique optimization opportunities. Mentions and content on LinkedIn and GitHub provide ranking boosts that other platforms don't offer. Copilot also puts more weight on page speed — sub-2-second load times are a clear threshold.
+**What makes Copilot different:** It connects to Bing and other Microsoft products. LinkedIn or GitHub may be useful when your audience uses them, but don't promise a ranking boost. Keep pages fast for readers; Microsoft hasn't published a two-second citation cutoff.
 
 **What to focus on:**
-- Submit your site to Bing Webmaster Tools (many sites only submit to Google Search Console)
+- Submit your site to Bing Webmaster Tools, with the owner's approval (many sites only submit to Google Search Console)
+- If available, check its **AI Performance** report ([public preview, February 2026](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/)). It covers Copilot, Bing AI summaries, and some partners. It shows cited pages and a sample of **grounding queries**, the key phrases AI used to retrieve cited content. They aren't the exact user prompts
 - Use IndexNow protocol for faster indexing of new and updated content
-- Optimize page speed to under 2 seconds
+- Improve slow pages using real performance data
 - Write clear entity definitions — when your content defines a term or concept, make the definition explicit and extractable
-- Build presence on LinkedIn (publish articles, maintain company page) and GitHub if relevant
+- Consider LinkedIn or GitHub when they fit the audience (for LinkedIn, see [linkedin-and-youtube-citations.md](linkedin-and-youtube-citations.md))
 - Ensure Bingbot has full crawl access
 
 ---
@@ -110,6 +124,12 @@ Brave Search was reported added to Anthropic's subprocessor list for web search 
 - Use clear, extractable structure with descriptive headings
 - Cite authoritative sources within your content
 - Aim to be the most factually accurate source on your topic — Claude rewards precision
+
+---
+
+## Meta AI
+
+[Meta's crawler documentation](https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers) (checked 2026-11-30) says that `meta-webindexer` improves Meta AI search results, and that allowing it helps Meta AI cite and link to your content. `meta-externalagent` is for uses such as training AI models or improving products by indexing content. `meta-externalfetcher` gets links at a user's request and may bypass robots.txt. Decide on each one separately, and check the page again before changing a rule. Don't promise citations or use one crawler as a substitute for another.
 
 ---
 
@@ -145,11 +165,11 @@ Verify current names and effects before changing a live site: [OpenAI](https://d
 
 If you're optimizing for AI search for the first time, focus your effort where your audience actually is:
 
-**Start with Google AI Overviews** — They reach the most users (45%+ of Google searches) and you likely already have Google SEO foundations in place. Add schema markup, include cited sources in your content, and strengthen E-E-A-T signals.
+**Start with Google AI Overviews** — They're part of Google Search, where you may already have strong SEO foundations. Confirm that the site is eligible, then improve useful, supported content. Google's AI features need no special schema.
 
-**Then address ChatGPT** — It's the most-used standalone AI search tool for tech and business audiences. Focus on freshness (update content monthly), domain authority, and matching your content structure to how ChatGPT formats its responses.
+**Then address ChatGPT** — It's the most-used standalone AI search tool for tech and business audiences. Focus on search access, direct answers, current facts, and genuine independent coverage.
 
-**Then expand to Perplexity** — Especially valuable if your audience includes researchers, early adopters, or tech professionals. Add FAQ schema, publish PDF resources, and write in clear, self-contained paragraphs.
+**Then expand to Perplexity** — Especially valuable if your audience includes researchers, early adopters, or tech professionals. Make useful sources public when the owner agrees, and write clear, self-contained paragraphs.
 
 **Copilot and Claude are lower priority** unless your audience skews enterprise/Microsoft (Copilot) or developer/analyst (Claude). But the fundamentals — structured content, cited sources, schema markup — help across all platforms.
 
@@ -157,7 +177,7 @@ If you're optimizing for AI search for the first time, focus your effort where y
 1. Let AI search crawlers through robots.txt, WAF, and CDN rules; training crawlers are the owner's choice
 2. Implement schema markup that matches visible content (such as Article and Organization)
 3. Include statistics with named sources in your content
-4. Update content regularly — monthly for competitive topics
+4. Review important content regularly and update facts when they change
 5. Use clear heading structure (H1 > H2 > H3)
-6. Keep page load time under 2 seconds
+6. Improve slow pages using real performance data
 7. Add author bios with credentials

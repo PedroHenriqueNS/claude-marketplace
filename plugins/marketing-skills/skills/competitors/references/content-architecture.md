@@ -26,12 +26,19 @@ competitor_data/
 
 ## Competitor Data Template
 
-Per competitor, document:
+Per competitor, document the fields below. The values only show the shape, so replace every one with checked facts:
 
 ```yaml
 name: Notion
 website: notion.so
 tagline: "The all-in-one workspace"
+
+# Provenance (re-verify before republishing)
+last_verified: YYYY-MM-DD
+sources:
+  pricing: "[URL checked]"
+  features: "[docs URL or permitted trial notes]"
+
 founded: 2016
 headquarters: San Francisco
 

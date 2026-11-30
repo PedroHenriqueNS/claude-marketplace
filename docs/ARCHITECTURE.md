@@ -32,7 +32,7 @@ claude-marketplace/
 │               └── evals/evals.json  # legacy eval notes; no runner reads them
 ├── docs/                             # this living documentation
 ├── README.md
-├── NOTICE                            # third-party attribution (marketing-skills)
+├── NOTICE                            # third-party attribution (marketing-skills; adapted material's licenses ship in the plugin)
 ├── .gitignore
 └── .gitattributes                    # text=auto → LF normalization
 ```

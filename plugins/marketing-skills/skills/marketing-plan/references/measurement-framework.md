@@ -53,6 +53,8 @@ Don't default to "ARR" or "MRR" alone. Those are outcomes, not norths. Pick some
 
 After the north star, every plan needs leading indicators per AARRR stage. These move faster than the north star and trigger investigations.
 
+**Use closed windows for every rate.** The numerator and denominator must come from the same cohort, and its observation window must have ended. A trial still in its window is pending, not failed: leave it out of both numbers and report the pending count. For example, 100 trials started and 60 have finished their window. If 12 of those 60 converted, the rate is 12 / 60 = 20%, with 40 pending.
+
 ### Acquisition leading indicators
 - Organic visits/month, total + per pillar (SEO health)
 - App Store / Play Store visit-to-install rate (ASO health)

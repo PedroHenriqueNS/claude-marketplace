@@ -20,6 +20,18 @@ Good copy editing isn't about rewriting—it's about enhancing. Each pass focuse
 
 ---
 
+## Pick the Edit Mode
+
+- **A. Blank or slop:** run the sweeps. You may rebuild sentences from the facts.
+- **B. Real voice:** run the sweeps, but keep the author's argument, words, and emphasis.
+- **C. Point edit** (a specific, limited change, such as one headline): **skip the Seven Sweeps**. Change only what was asked plus the minimum around it. Return the changed text with a reason, and leave the rest as written.
+
+A full review of one section is A or B, limited to that section, and still gets its sweeps.
+
+Details and the leave-it-alone test: [references/checklist.md](references/checklist.md#pick-the-edit-mode)
+
+---
+
 ## The Seven Sweeps Framework
 
 Edit copy through seven sequential passes, each focusing on one dimension. After each sweep, loop back to check previous sweeps aren't compromised.
@@ -92,7 +104,7 @@ For every statement, ask "Okay, so what?" If the copy doesn't answer that questi
 
 ❌ "Our platform uses AI-powered analytics"
 *So what?*
-✅ "Our AI-powered analytics surface insights you'd miss manually—so you can make better decisions in half the time"
+✅ "See why customers cancel in 10 minutes. It took our pilot teams two hours by hand." *(Illustrative numbers and source: use your own measured result.)*
 
 **Common So What failures:**
 - Feature lists without benefit connections
@@ -324,10 +336,14 @@ Use these for faster reviews when a full seven-sweep process isn't needed.
 | Implement | Set up |
 | Leverage | Use |
 | Facilitate | Help |
-| Innovative | New |
-| Robust | Strong |
-| Seamless | Smooth |
-| Cutting-edge | New/Modern |
+
+**Replace with the fact** (a synonym swap just makes a new tell):
+
+| Vague | Write the fact instead |
+|-------|------------------------|
+| Innovative / cutting-edge | What it does that alternatives don't |
+| Robust | The uptime, scale, or failure case it handles |
+| Seamless | The real setup step count or time |
 
 **Watch for:**
 - Adverbs (usually unnecessary)
@@ -349,6 +365,16 @@ Use these for faster reviews when a full seven-sweep process isn't needed.
 - Strong opening sentences
 - Logical flow between paragraphs
 - White space for scannability
+
+---
+
+## AI-Tell Check
+
+Run this on every edit, point edits included. It covers only the text you're allowed to change. Fix contrast reveals ("It's not X, it's Y"), negation lists ("no X, no Y, no Z"), claims that trail into restating clauses, self-answered questions ("The result? 3x faster"), colon reveals, stock phrases, and em dashes in short copy. **In Mode B, the author's demonstrated style beats style bans and caps. Factual rules still apply.**
+
+Rewrite from the facts (the mechanism, number, customer, or step), because a synonym swap makes a new tell. Never invent a fact. If a fact is missing, cut the vague adjective when the sentence still works, and list the fact in your notes. Use `[NEED: ...]` only if the claim can't stand without it. Leave these alone: FAQ questions, one "No card required," real three-item lists, and clauses that add a new fact.
+
+Checklist: [references/checklist.md](references/checklist.md#ai-tells). Full list with rewrites: the **copywriting** skill's `references/ai-tells.md`.
 
 ---
 
@@ -388,6 +414,10 @@ For a final QA pass before delivering edits, work through the full checklist in 
 **Symptom:** Copy tries to speak to everyone, resonates with no one
 **Fix:** Pick one audience and write directly to them
 
+### Problem: Reads as AI-Written
+**Symptom:** "Not X. Y." reveals, "no X, no Y, no Z" lists, long sentences trailing extra clauses, stock openers
+**Fix:** Run the AI-Tell Check above and rewrite those sentences from the underlying facts
+
 ### Problem: Feature Overload
 **Symptom:** Listing every capability, overwhelming the reader
 **Fix:** Focus on 3-5 key benefits that matter most to the audience
@@ -411,8 +441,8 @@ This iterative process ensures each edit doesn't create new problems while respe
 ## References
 
 - [Plain English Alternatives](references/plain-english-alternatives.md): Replace complex words with simpler alternatives
-- [Content Refresh](references/content-refresh.md): Full checklist, refresh vs. rewrite matrix, and cadence guide
-- [Copy Editing Checklist](references/checklist.md): Full QA checklist across all seven sweeps
+- [Content Refresh](references/content-refresh.md): SERP gap analysis, full checklist, refresh vs. rewrite matrix, and cadence guide
+- [Copy Editing Checklist](references/checklist.md): Full QA checklist across all seven sweeps plus the AI-tell check
 
 ---
 
@@ -420,7 +450,7 @@ This iterative process ensures each edit doesn't create new problems while respe
 
 Copy editing isn't just for new content. Existing pages decay over time — outdated stats, stale examples, and drifted brand voice. Use the content refresh framework when traffic is declining, data is stale, or the product has changed.
 
-**For the full refresh checklist, refresh vs. rewrite decision matrix, and cadence guide**: See [references/content-refresh.md](references/content-refresh.md)
+**For the SERP gap analysis, full refresh checklist, refresh vs. rewrite decision matrix, and cadence guide**: See [references/content-refresh.md](references/content-refresh.md)
 
 ---
 

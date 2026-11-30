@@ -2,6 +2,8 @@
 
 Canonical list of directories organized by tier. DR values are approximate and drift over time — verify via Ahrefs or Moz before building a plan around them.
 
+**Check each site before using it.** Small directories close, and lookalike domains get bought. Open the root domain, make sure it's the directory you expect, and follow the safety gate in the main skill. Be careful with launch sites that show high DR but almost no organic traffic. Some trade badges for links, and the link may last only while their badge stays on your site.
+
 **Column legend:**
 - **DR** — Domain Rating (Ahrefs). Higher = more link equity passed.
 - **Dofollow** — Whether the backlink passes SEO value. Nofollow listings still matter for referral traffic and brand signals.
@@ -45,10 +47,9 @@ Submit only during launch week. These are time-sensitive with limited re-submiss
 | **DevHunt** | ~35 | Yes | Free | Dev-focused. Best fit for developer tools and technical products. |
 | **PeerPush** | ~25 | Yes | Free | Similar to Fazier. Low competition. |
 | **LaunchVault** | ~20 | Yes | Free | Anti-VC positioning. Good for bootstrapped narrative. |
-| **What Launched Today** | ~20 | Yes | Free | Guaranteed visibility on launch day regardless of votes. |
+| **What Launched Today (whatlaunched.today)** | ~20 | Yes | Free | Check current listing terms. |
 | **Firsto** | ~25 | Yes | Free tier | Sustained discovery, not one-day spike. |
 | **GetByte** | ~20 | Yes | Free | Lightweight listing + promotional support. |
-| **Best of Web** | ~30 | Yes | Free | Easy fast submission, free dofollow. |
 | **Tiny Launch** | ~20 | Yes | Free | Lightweight, fast approval. |
 | **PitchWall** | ~25 | Yes | Free | Indie-hacker friendly. |
 
@@ -74,8 +75,8 @@ Submit during launch week and continue rolling submissions thereafter.
 | **Resource.fyi** | ~40 | Yes | Free | Curated for designers/devs/marketers. |
 | **Shipybara** | ~30 | Yes | Free | Shows which companies use your tool. |
 | **TrustRadius** | 72 | Yes | Free | Smaller but respected B2B review platform. |
-| **Crozdesk** | ~55 | Yes | Free | Feeds into Gartner ecosystem. |
-| **Software Advice** | 88 | Yes | Free | Gartner property. Auto-syncs with Capterra in some categories. |
+| **Crozdesk** | ~55 | Yes | Free | Check its current listing partners; the old note said it feeds Gartner's sites, which G2 now owns. |
+| **Software Advice** | 88 | Yes | Free | Owned by G2. Auto-syncs with Capterra in some categories. |
 | **TheSaaSDirectory** | 88 | Yes | Free | SaaS-specific directory. Good categorization. |
 | **Tech.co** | 80 | Yes | Free | Startup/SaaS directory + media. |
 | **Taalk** | 80 | Yes | Free | Startup directory. |
@@ -142,19 +143,16 @@ Relevant only for AI-native products. Submit during weeks 1–3.
 | **TopAI.tools** | ~60 | Task-based search similar to TAAFT. |
 | **Supertools** | ~61 | Clean interface, good categorization. |
 | **AI Tools Directory** (aitoolsdirectory.com) | ~55 | Curated; featured placement available. |
-| **AI Tools Love** | ~25 | Comparison-focused. |
 | **AIChief** | ~35 | Business-focused. |
 | **LogicBalls** | ~40 | 3,500+ verified tools. |
 | **SaasAITools** | ~30 | SaaS + AI crossover. |
 | **PoweredByAI** | ~35 | Growing directory with newsletter reach. |
 | **TheAISurf** | ~30 | Newer, actively promoting submissions. |
-| **Aixyz** | ~30 | 1,500+ tools, smart filters. |
+| **Aixyz** | ~30 | 1,500+ tools, smart filters. DNS failed on 2026-11-30; confirm it's back before using it. |
 | **AI Pedia Hub** | ~40 | "Largest directory, updated daily." |
 | **Dofollow.Tools** | ~30 | Explicitly free dofollow backlinks. |
 | **AIBacklinkList** | ~25 | Aggregated list of 2500+ AI backlink opportunities. |
 | **AI Scout** | ~25 | Emerging, less competition. |
-| **AiMatchPro** | ~20 | Use-case search. |
-| **GPTForge** | ~30 | Domain created 2025 — DR 88 from source list is implausible. Verify via Ahrefs. |
 | **AI Tools Guide** | 77 | Curated AI tools directory. |
 | **AIToolly** | 69 | AI tool discovery. |
 | **All The AI Tools** | 66 | Comprehensive AI tool listing. |
@@ -175,12 +173,29 @@ Relevant only for AI-native products. Submit during weeks 1–3.
 
 Relevant only if the product exposes agent capabilities or MCP servers. These are a real moat for AI-native tools — traditional SaaS products cannot list here.
 
+### Publish to the official MCP Registry first
+
+The registry at `registry.modelcontextprotocol.io` is meant to feed other MCP directories, though each one decides what to include. Check for your listing before submitting it again. The registry is in preview, so its data may be reset. These steps were checked against its docs on 2026-11-30; recheck them before publishing.
+
+1. **Make the server public.** Publish its package on a supported registry, or list a public remote server under `remotes`, which needs no package. Private servers aren't supported.
+2. **Add the ownership marker** to the package. On npm, it's `mcpName` in `package.json`. See the docs for other types.
+3. **Prepare `server.json`.** Its name must match the marker and your namespace. The user installs `mcp-publisher` from the official instructions. `mcp-publisher validate` checks the file without publishing it.
+4. **Prove the namespace.** The user signs in. `mcp-publisher login github` covers only their personal namespace (`io.github.<user>/*`). It can't publish for an organization at the moment, so follow the docs for GitHub Actions or another supported method. For your own domain, use DNS or `/.well-known/mcp-registry-auth`. Never put private keys in the repo, chat, or a URL.
+5. **Publish** with `mcp-publisher publish`, after the user approves the final `server.json` and target. A published version can't be changed, so fixes need a new version.
+
+Sources: [quickstart](https://modelcontextprotocol.io/registry/quickstart.md), [authentication](https://modelcontextprotocol.io/registry/authentication.md), [remote servers](https://modelcontextprotocol.io/registry/remote-servers.md), and [versioning](https://modelcontextprotocol.io/registry/versioning.md).
+
+### Other registries and directories
+
 | Directory | Category | Notes |
 |---|---|---|
 | **AI Agents List (aiagentslist.com)** | Agents | Hosts the 593+ MCP server directory. |
 | **Glama.ai MCP servers** | MCP | 20K+ security-graded MCP servers. A/B/C/F grades matter — optimize for a good grade. |
 | **APITracker MCP directory** | MCP | 110+ servers, 90 official integrations. |
-| **Linux Foundation MCP Registry** | MCP | Canonical registry (PR-based submission, low volume but high signal). Anthropic donated MCP to LF in Dec 2025. |
+| **Official MCP Registry** | MCP | Publish here first with `mcp-publisher` (steps above). Anthropic donated MCP to LF in Dec 2025. |
+| **Smithery (smithery.ai)** | MCP | Check its current submission terms. |
+| **MCP.so** | MCP | Check its current submission terms. |
+| **MCP Market (mcpmarket.com)** | MCP | Check its current submission terms. |
 | **AI Agent Store** | Agents | Compare agents, platforms, frameworks. |
 | **AI Agents Base** | Agents | All-in-one directory. |
 | **AI Agents Directory** | Agents | Specialized, updated daily. |
@@ -361,7 +376,7 @@ Publish articles or press releases to earn dofollow backlinks. Best for product 
 
 | Site | DR | Type | Notes |
 |---|---|---|---|
-| **EzineArticles** | 80 | Article | Established article directory. Editorial review. |
+| **EzineArticles** | 80 | Article | Established article directory. Editorial review. DNS failed on 2026-11-30; confirm it's back before using it. |
 | **Feedspot** | 80 | Blog directory | Blog discovery + RSS aggregation. Submit your blog. |
 | **Alltop** | 73 | Blog directory | Guy Kawasaki's blog aggregator. |
 | **ArticlesBase** | 70 | Article | Article publishing platform. |
@@ -381,7 +396,7 @@ Publish articles or press releases to earn dofollow backlinks. Best for product 
 | **OpenPR** | 72 | Free international press release distribution. |
 | **1888 Press Release** | 69 | Free press release site. |
 | **NewswireToday** | 65 | Free press release distribution. |
-| **Online PR News** | 62 | Free press release distribution. |
+| **Online PR News** | 62 | Free press release distribution. DNS failed on 2026-11-30; confirm it's back before using it. |
 | **PR Free** | 62 | Free press release site. |
 
 ### Marketing & General Directories
@@ -423,7 +438,7 @@ Industry-specific directories. Only submit if your product genuinely fits the ve
 |---|---|---|
 | **Justia** | 85 | Legal services directory. |
 | **Lawyers.com** | 82 | Legal directory. |
-| **HG.org** | 75 | Legal resources directory. |
+| **HG.org** | 75 | Legal resources directory. DNS failed on 2026-11-30; confirm it's back before using it. |
 
 ### Home & Construction
 
@@ -487,10 +502,12 @@ Industry-specific directories. Only submit if your product genuinely fits the ve
 
 ## Verification
 
-After any submission goes live, verify the backlink exists and is dofollow. You can:
+After a listing goes live, check your product's own link (steps in [submitting-safely.md](submitting-safely.md)):
 
-1. **Manual:** Open the listing, right-click your product link, "Inspect" → check for `rel="nofollow"` or `rel="ugc"`. If absent, the link is dofollow.
-2. **curl:** `curl -sIL https://directory.com/your-listing | grep -i link`
-3. **SEO tools:** Ahrefs Site Explorer → Backlinks → filter by this directory's domain.
+1. **Manual:** Open the listing, right-click your product link, choose "Inspect", and record its destination and `rel` value: `nofollow`, `ugc`, `sponsored`, or none.
+2. **Page source:** Find that link in the page's HTML. HTTP headers don't show link attributes.
+3. **SEO tools:** Use Ahrefs Site Explorer → Backlinks, filtered by this directory's domain, to find the listing. Then check the live link.
+
+The "Dofollow" values in this list and the tracker are planning notes, not proof about your listing.
 
 **Re-verify quarterly.** Directories sometimes change all outbound links to nofollow without warning — if DR stops moving, check whether your biggest inbound links have silently flipped.

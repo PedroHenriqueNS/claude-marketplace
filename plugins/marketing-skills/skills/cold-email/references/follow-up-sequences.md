@@ -1,6 +1,6 @@
 # Follow-Up Sequences
 
-55% of replies come from follow-ups, not the initial email. Yet 48% of salespeople never follow up even once.
+The first email gets most replies, but follow-ups still matter. In [Instantly's 2025 data](https://instantly.ai/cold-email-benchmark-report-2026), email 1 got 58% of replies, and the other 42% came from follow-ups. Stop when someone replies or opts out.
 
 ## How Many: 3–5 Total Emails
 
@@ -62,7 +62,7 @@ Leverages loss aversion — removing pressure while creating scarcity through wi
 > 2 — Not now, check back in 3 months
 > 3 — Not interested, please stop
 
-**Critical rule:** If you send a breakup email, honor it. Do not contact the prospect again.
+**Critical rule:** If you send a breakup email, honor it. Do not contact the prospect again on any channel unless they ask you to. If they reply "2," pause until then, and a person reviews before any contact. If they reply "3," add them to the suppression list.
 
 ## Phrases That Kill Response Rates
 

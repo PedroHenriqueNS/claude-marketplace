@@ -1,8 +1,8 @@
 # Example — Quietude Marketing Plan v1
 
-**This is the canonical reference example for the `/marketing-plan` skill.** It's based on a real fCMO engagement for a hybrid hardware-and-software wellness platform. **Names, domains, and identifying details have been changed** — the client is called "Quietude" here, and the team members have been renamed (Alex / Sam / Casey / Devon). The funnel numbers, budget, and structural lessons preserve the shape of the original engagement so the example retains its teaching value.
+**This is one illustrative example for the `/marketing-plan` skill.** It's based on a real fCMO engagement for a hybrid hardware-and-software wellness platform. **Names, domains, and identifying details have been changed** — the client is called "Quietude" here, and the team members have been renamed (Alex / Sam / Casey / Devon). The funnel numbers, budget, and structural lessons preserve the shape of the original engagement so the example retains its teaching value.
 
-Use this as the "what good looks like" reference when drafting a new plan. The structure, tone, depth, and operational specificity are the bar to clear.
+Match its clarity, depth where the evidence supports it, and specificity when you draft a new plan: moves with owners, skipped ideas with reasons, and named open decisions. Use the client's own voice, and adapt the channel mix, section lengths, and numbers to the client.
 
 **Quietude's archetype:** Hybrid hardware + software with deep-tech / clinical credibility layer. See `references/client-types.md` for archetype patterns.
 
@@ -824,7 +824,7 @@ This is the exhaustive menu. The plan above is the curated path. When we move to
 | 27 | Twitter Ads | Lower priority unless Alex's X presence grows |
 | 34 | Click-to-Messenger Ads | Off-brand (no DM-driven sales pattern) |
 | 41 | X Audience | Depends on Alex's bandwidth — defer unless he wants to |
-| 43 | Engagement Pods | Off-brand |
+| 43 | Peer Feedback Circles | Not a priority (and never engagement pods) |
 | 73 | Media Acquisitions | Too capital-intensive at this stage |
 | 83 | Twitter Giveaways | Off-brand voice |
 | 86 | Lifetime Deals | Brand-conflict — pressures the "no pressure" voice and damages LTV math |

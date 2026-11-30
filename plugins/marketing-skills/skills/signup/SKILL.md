@@ -211,6 +211,12 @@ Every field reduces conversion. For each field, ask:
 
 ---
 
+## Enrichment and Sales-Assisted Routing
+
+If sales needs company data about new signups, see **revops** (`references/inbound-routing.md`). Account creation shouldn't wait for that data. A timeout or an unclear company match must never block a signup.
+
+---
+
 ## Output Format
 
 ### Audit Findings

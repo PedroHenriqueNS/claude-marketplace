@@ -7,8 +7,11 @@ Headline formulas, page section types, and structural templates.
 - Landing Page Section Types (core sections, supporting sections)
 - Page Structure Templates (feature-heavy page, varied engaging page, compact landing page, enterprise/B2B landing page, product launch page)
 - Section Writing Tips (problem section, benefits section, how it works section, testimonial selection)
+- Clarity Tests (the "Now you can" test, discomfort to vision to path, the perception gap)
 
 ## Headline Formulas
+
+These are starting points. Fill every slot with specifics, and check the result against [ai-tells.md](ai-tells.md): a "without" or "Never X again" headline is fine once, but don't follow it with a negation list.
 
 ### Outcome-Focused
 
@@ -91,9 +94,6 @@ Headline formulas, page section types, and structural templates.
 
 **What if you could {desirable outcome}?**
 > What if you could close deals 30% faster?
-
-**Everything you need to {outcome}**
-> Everything you need to launch your course
 
 **The {adjective} {category} built for {audience}**
 > The lightweight CRM built for startups
@@ -342,3 +342,43 @@ Avoid testimonials that just say:
 - "Great product!"
 - "Love it!"
 - "Easy to use!"
+
+---
+
+## Clarity Tests
+
+Formulas give a line its shape. These tests check whether it works. The examples are illustrative.
+
+### The "Now You Can" Test
+
+Put **"Now you can..."** in front of a headline or benefit line. If the result is both compelling and true, keep it. If it's vague, obvious, or a stretch, rewrite it. The test makes the copy name something new the reader can do.
+
+| Line | After "Now you can..." |
+|------|------------------------|
+| "Powerful analytics platform" | Fails: a description, so there's nothing the reader can now do |
+| "Streamline your workflow" | Fails: too vague to prove true or false |
+| "See which companies visit your site" | Works, if the product does it |
+
+Use it as a filter: draft with the formulas, then keep the lines that pass.
+
+### Discomfort, Vision, Path
+
+A useful spine for a hero, based on Ludwig von Mises' account of why people act:
+
+1. **Current discomfort:** the problem in the reader's own words, usually in the eyebrow, subhead, or a problem-led headline.
+2. **Better vision:** what life looks like once it's gone, usually in the headline or subhead.
+3. **Path to action:** why this step gets them there, in the CTA and the proof beside it.
+
+If a beat is missing, the reader has no reason to move, no destination, or no reason to pick you. Use a discomfort the audience really reports, and don't inflate it.
+
+### The Perception Gap
+
+The same benefit can attract one segment and worry another. Match the framing to the reader's tolerance for risk.
+
+| Benefit as written | Early adopters may hear | Risk-averse buyers may hear |
+|--------------------|-------------------------|-----------------------------|
+| "Ship in a weekend" | Momentum | Immature |
+| "Brand-new approach" | An edge | Unproven |
+| "Enterprise-grade security and SLAs" | Slow and expensive | Safe |
+
+When a page has to serve both, use separate pages or a persona split rather than averaging the two messages. Every version must be true: change the emphasis, not the facts, and name only certifications and SLAs the company has.

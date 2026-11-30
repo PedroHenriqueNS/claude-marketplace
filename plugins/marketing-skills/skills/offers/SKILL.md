@@ -92,6 +92,7 @@ Most weak offers fail on bonuses (none), guarantees (none or wrong type), or sca
 | [bonus-stacking.md](references/bonus-stacking.md) | Adding bonuses that raise perceived value without devaluing the core |
 | [scarcity-urgency.md](references/scarcity-urgency.md) | Creating *real* scarcity (and avoiding the fake patterns that destroy trust) |
 | [offer-formats.md](references/offer-formats.md) | Format playbooks by business type — service, course, coaching, info product, SaaS lead magnet, agency retainer, high-ticket B2B |
+| [saas-offers.md](references/saas-offers.md) | Wrapping a SaaS price in an offer instead of a discount: four illustrative patterns |
 | [examples.md](references/examples.md) | Anonymized worked examples — before/after for each business type |
 
 ---
@@ -106,7 +107,7 @@ When the user says "my offer isn't converting" or "I want to improve my offer":
 4. **Audit the anatomy** — which of the six components is missing or weak?
 5. **Pick one lever to fix this iteration** — don't rebuild everything. The biggest lever is usually the one currently scoring lowest.
 6. **Draft the changed component** — new bonus, new guarantee, new scarcity, new name, new payment plan
-7. **Project the lift, honestly** — most single-component changes deliver 10–40% conversion lift. Anyone promising 5x is selling something. Two consecutive iterations on different levers can stack to 2–3x.
+7. **Project the lift, honestly** — most single-component changes deliver 10–40% conversion lift. Anyone promising 5x is selling something. Multiply relative lifts, don't add them: +20% then +30% is `1.20 × 1.30 = 1.56` (a 2% rate becomes 3.12%). Even two 40% lifts make 1.96x, so don't promise 2–3x from two changes. Confirm the combined offer with a test (see **ab-testing**).
 
 ---
 
@@ -117,6 +118,7 @@ Some offer patterns work but cost more than they're worth:
 - **Manipulative scarcity** — fake countdown timers, "only 3 spots left" lies. Short-term lift, long-term trust collapse. Don't.
 - **Over-promising guarantees** — "double your revenue or refund + $1,000." Refund risk eats margin; the few cases that fail nuke your reputation publicly.
 - **Bonus inflation** — stacking $50K of "bonuses" on a $497 product so it "feels like a steal." Sophisticated buyers see this. Treat bonuses as additive, not exaggerated.
+- **For SaaS, discounting as the default way to win customers** — it anchors the price low and draws price-led buyers. Raise the value first. Keep discounts for upgrades, cross-sells, or real seasonal windows that end when you say they do. Retention offers follow **churn-prevention**. See [saas-offers.md](references/saas-offers.md).
 - **Course-bro aesthetic on a serious product** — Gold logos, "secret method," fake urgency. Pattern-matches to scam. Wrong room.
 
 The repo voice: opinionated, but honest. Building offers well doesn't mean building offers loud.

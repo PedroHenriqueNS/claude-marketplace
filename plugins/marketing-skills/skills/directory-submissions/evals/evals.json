@@ -20,11 +20,11 @@
     {
       "id": 2,
       "prompt": "Can I just copy-paste the same description into every directory?",
-      "expected_output": "Should refuse and explain Rule 3: positioning varies by directory type. Should explain AI engines penalize duplicate content — directories cross-referenced by Claude, ChatGPT, Perplexity will de-rank repetitive copy. Should explain different framing per surface: startup directories lead with outcome (audience is founders), SaaS directories lead with alternative framing (people search '[competitor] alternative'), AI directories lead with AI-first architecture, agent/MCP directories lead with the agent/MCP angle, B2B review sites lead with ROI + use case. Should recommend preparing distinct variants per tier: tagline under 10 words, 60-char short description, 150-word long description, 5-8 category tags. Should reference references/positioning-variations.md.",
+      "expected_output": "Should refuse and explain Rule 3: positioning varies by directory type. Should explain that each surface has a different audience and intent, without claiming that AI engines penalize duplicate copy. Should explain different framing per surface: startup directories lead with outcome (audience is founders), SaaS directories lead with alternative framing (people search '[competitor] alternative'), AI directories lead with AI-first architecture, agent/MCP directories lead with the agent/MCP angle, B2B review sites lead with ROI + use case. Should recommend preparing distinct variants per tier: tagline under 10 words, 60-char short description, 150-word long description, 5-8 category tags. Should reference references/positioning-variations.md.",
       "assertions": [
         "Refuses the request",
         "Cites Rule 3 (positioning varies by directory type)",
-        "Notes AI engines penalize duplicate content",
+        "Doesn't claim AI engines penalize duplicate copy",
         "Lists different framing per surface type",
         "Specifies variant lengths (tagline, short, long)",
         "References positioning-variations.md"
@@ -68,7 +68,7 @@
         "Explains 10-review threshold for Grid",
         "Recommends NOT submitting yet OR claim + plan review drive",
         "Lays out 10-in-30 protocol",
-        "Notes incentive ($25 gift card) is allowed",
+        "Says incentives depend on each platform's current rules, can't depend on ratings or wording, and need disclosure",
         "Mentions Users Love Us badge requirements",
         "Warns against paying for G2 plan in year one",
         "Mentions Summer/Fall report cutoffs"
@@ -81,7 +81,7 @@
       "expected_output": "Should warn against treating submissions as the strategy. Should reference 'What NOT to Do' rule 11: don't over-index on launch spike. Flywheel is templates + alternatives + reviews + ongoing content. Should recommend verifying the dofollow status of acquired backlinks (curl -sIL | grep -i rel=). Should pivot to ongoing distribution: destination pages strategy (alternative pages converting 5-15%, use-case/ICP pages, template gallery if applicable, 'best of' listicles you write yourself, integration pages), GEO tactics for AI citation (single H1, FAQ schema, comparison tables, get cited on Reddit/HN, claim Crunchbase/LinkedIn/Wikidata), community presence (Reddit 90/10 rule, LinkedIn 3-5 posts/week, Twitter build-in-public, Indie Hackers, Dev.to/Hashnode). Should remind to track weekly KPIs (DR, referring domains, indexed pages, organic clicks, signups from directory referrals) and investigate if numbers aren't moving rather than submitting more.",
       "assertions": [
         "Warns against over-indexing on launch spike",
-        "Recommends verifying dofollow status of backlinks",
+        "Recommends checking the actual link's rel attribute on the live listing",
         "Pivots to destination pages strategy",
         "Mentions GEO tactics",
         "Includes ongoing community distribution",

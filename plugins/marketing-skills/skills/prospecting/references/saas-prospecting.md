@@ -55,22 +55,22 @@ Combine 2+ sources for cross-verification.
 ### Tier 3 — buying signals
 
 - **Job boards** (LinkedIn Jobs, Indeed, AngelList): role openings as signals
-- **RB2B / Clearbit Reveal**: visitor identification (warm anonymous traffic)
-- **GitHub stars/forks of competitor or adjacent repos**: developer-level intent signal. Especially strong for dev-tool SaaS — a developer who starred `vercel/next.js` last week is in-market for adjacent Next.js infrastructure.
+- **RB2B, Vector, or Warmly**: visitor identification (warm anonymous traffic; privacy rules in [data-sources.md](data-sources.md))
+- **GitHub stars/forks of competitor or adjacent repos**: demand research only. They may show interest in a problem, but not that someone wants to buy.
 - **Recent blog posts / changelog**: product direction signals
 - **G2 reviews mentioning competitor switches**: explicit dissatisfaction signal
 
-#### GitHub prospecting pattern (when audience is developers)
+#### GitHub demand research (when audience is developers)
 
-For dev-tool SaaS, GitHub is one of the highest-quality discovery channels:
+For dev-tool SaaS, a small GitHub sample can help you understand demand:
 
 1. Identify 3–5 "anchor" repos: your direct competitors, your category leader, complementary tools your buyer uses
-2. Pull stargazers (or forks for stronger intent) with the GitHub REST API — `gh api --paginate repos/<owner>/<repo>/stargazers` (or `.../forks`), then `gh api users/<login>` for each user's `company`
-3. Filter to users with `company` set — these are the easiest to enrich downstream
-4. Pair with Apollo/Clay/Hunter to lookup email by name + company
-5. Validate with an email verifier before adding to outreach list
+2. Choose a small limit before you start, such as 50 users in total, and stay within API limits. Read one page for each repo with `gh api "repos/<owner>/<repo>/stargazers?per_page=10"` (or `.../forks?per_page=10`). Don't use `--paginate`. For each user in the sample, `gh api users/<login>` shows any public `company`. **Don't save usernames or profiles**
+3. Keep only company counts and the number of users in the sample. One page may not show recent or typical users, so don't use it to estimate trends or market size
+4. **Don't look up or email people from this data.** GitHub's Acceptable Use Policies ban using its information, including API data, to send unsolicited emails to users
+5. Build the contact list separately, with your normal ICP filters in a licensed source. Choose people by role, not because of their GitHub activity. Or go where replies are welcome, such as your own repo's discussions
 
-Tradeoffs: GitHub yields email for only ~5–20% of users directly. The strength is the signal quality — a stargazer of a niche dev tool is genuinely in-market in a way Apollo firmographics alone can't tell you.
+Tradeoffs: you get research, not contacts. A star doesn't prove that someone wants to buy, or that their company uses the tool. Check any pattern with other evidence.
 
 ---
 
@@ -119,5 +119,5 @@ Each top target gets a one-sentence outreach rationale that names the specific s
 1. **Buying lists from Apollo wholesale** without re-verifying email and re-checking firmographics. Stale data is the norm.
 2. **Treating tech stack data as 100% accurate**. BuiltWith and Wappalyzer miss things; Clay's waterfalls miss things. Cross-check.
 3. **Targeting Series C+ for early-stage SaaS sellers**. The buyer profile is wrong — too many procurement hoops, too much red tape.
-4. **Targeting Series Pre-Seed seed** for products requiring meaningful budget. They have neither budget nor evaluator bandwidth.
+4. **Targeting Pre-Seed/Seed** for products requiring meaningful budget. They have neither budget nor evaluator bandwidth.
 5. **Ignoring intent data when it exists** (ZoomInfo Intent, 6sense, etc.) — pre-warm signals beat cold every time.

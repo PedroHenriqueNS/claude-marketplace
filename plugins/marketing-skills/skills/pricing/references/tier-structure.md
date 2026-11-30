@@ -171,9 +171,9 @@ Different customers have different:
 - Credit card optional vs. required trade-off
 
 **Credit card upfront:**
-- Higher trial-to-paid conversion (40-50% vs. 15-25%)
-- Lower trial volume
-- Better qualified leads
+- Often higher trial-to-paid conversion, but fewer trials
+- May change who enters the trial
+- Compare visitor-to-paid: see the **onboarding** skill (`references/activation-models.md`)
 
 ### Hybrid Approaches
 

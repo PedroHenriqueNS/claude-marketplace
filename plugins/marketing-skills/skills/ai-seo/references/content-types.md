@@ -8,7 +8,7 @@ For the cross-cutting strategy, see [SKILL.md](../SKILL.md).
 
 ## SaaS Product Pages
 
-**Goal:** Get cited in "What is [category]?" and "Best [category]" queries.
+**Goal:** Get cited in "What is [category]?" and "Best [category]" queries. A citation doesn't mean the product will be recommended; see [citations-vs-recommendations.md](citations-vs-recommendations.md).
 
 **Optimize:**
 - Clear product description in first paragraph (what it does, who it's for)
@@ -17,6 +17,17 @@ For the cross-cutting strategy, see [SKILL.md](../SKILL.md).
 - Customer count or social proof with numbers
 - Pricing transparency (AI cites pages with visible pricing) — add a `/pricing.md` file so AI agents can parse your plans without rendering your page (see "Machine-Readable Files" in the main skill)
 - FAQ section addressing common buyer questions
+
+---
+
+## Industry and Segment Pages
+
+**Goal:** Answer questions from an industry, company size, or customer group you serve.
+
+**Optimize:**
+- Include its real workflows, integrations, rules, limits, and customer proof you may use
+- Start with your main segments. Don't publish copies that change only the segment name
+- Keep public profiles consistent with what you can support; see [positioning-and-consensus.md](positioning-and-consensus.md)
 
 ---
 
@@ -54,7 +65,7 @@ For the cross-cutting strategy, see [SKILL.md](../SKILL.md).
 **Optimize:**
 - Step-by-step format with numbered lists
 - Code examples where relevant
-- HowTo schema markup
+- Structured data that matches the page. Google no longer shows HowTo rich results (see **schema**)
 - Screenshots with descriptive alt text
 - Clear prerequisites and expected outcomes
 
@@ -65,7 +76,7 @@ For the cross-cutting strategy, see [SKILL.md](../SKILL.md).
 Google's AI features pull from product feeds and business profiles for local + ecom queries. Optimize:
 
 - **Merchant Center feeds** kept current with accurate inventory, pricing, attributes
-- **Google Business Profile** complete with hours, services, photos, posts, Q&A answered
-- **Reviews** — recent + sufficient volume; respond to reviews to signal active management
-- **Service area schema** for local services
+- **Google Business Profile** complete with hours, services, photos, and posts where available
+- **Reviews** — genuine and requested neutrally; draft replies for the user's approval (see **seo-audit**, `references/local-seo.md`)
+- **Accurate local schema** — `areaServed` doesn't replace the address Google requires for LocalBusiness rich results; don't expose a hidden address
 - **Business Agent** (where available) for conversational customer engagement

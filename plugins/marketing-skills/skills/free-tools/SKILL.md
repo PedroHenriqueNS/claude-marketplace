@@ -55,6 +55,8 @@ Before designing a tool strategy, understand:
 
 **For detailed tool types and examples**: See [references/tool-types.md](references/tool-types.md)
 
+**For sourced examples, and how to forecast without borrowed benchmarks**: See [references/tool-benchmarks.md](references/tool-benchmarks.md)
+
 ---
 
 ## Ideation Framework
@@ -135,6 +137,15 @@ When: Something good exists, white-label available, not core differentiator
 
 ### What to Skip Initially
 Account creation, saving results, advanced features, perfect design, every edge case
+
+---
+
+## Common Pitfalls
+
+- **Over-building:** adding features before testing demand. Start with one useful job.
+- **Weak link to the product:** a tool with no natural next step can bring traffic but no pipeline.
+- **Upkeep and security:** tools that fetch URLs, call APIs, or take user input can break or be abused. Before you build, budget for maintenance, input validation, rate limits, server-side API keys, and blocking requests to private networks. Collect only the data the tool needs.
+- **Vanity metrics:** visits and uses don't show value. Track qualified leads and customers in your own funnel.
 
 ---
 

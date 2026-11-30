@@ -60,7 +60,7 @@ These ideas primarily serve top-of-funnel awareness, traffic, and lead generatio
 | 40 | Instagram Audience | Social & Community | Q2+ |
 | 41 | X Audience | Social & Community | Depends on founder bandwidth |
 | 42 | Short Form Video | Social & Community | Q3+ |
-| 43 | Engagement Pods | Social & Community | Generally off-brand |
+| 43 | Peer Feedback Circles | Social & Community | Never engagement pods |
 | 44 | Comment Marketing | Social & Community | Q2+ |
 | 49 | Monthly Newsletters | Email | Q2+ (Acquisition use: subscriber capture) |
 | 54 | Affiliate Discovery via Backlinks | Partnerships | Q2+ |

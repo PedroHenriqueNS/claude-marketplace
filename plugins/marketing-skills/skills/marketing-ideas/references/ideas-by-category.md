@@ -123,7 +123,7 @@ Complete list of proven marketing approaches organized by category.
 
 42. **Short Form Video** - TikTok, Reels, and Shorts reach new audiences with snackable content.
 
-43. **Engagement Pods** - Coordinate with peers to boost each other's content engagement.
+43. **Peer Feedback Circles** - Trade feedback on drafts with peers, and comment publicly only when you have something to add. Skip engagement pods: they fake interest and can break platform rules.
 
 44. **Comment Marketing** - Thoughtful comments on relevant content build visibility.
 
@@ -309,9 +309,9 @@ Complete list of proven marketing approaches organized by category.
 
 119. **OOH Advertising** - Out-of-home advertising—billboards, transit ads.
 
-120. **Marketing Stunts** - Bold, attention-grabbing marketing moments.
+120. **Marketing Stunts** - Bold, attention-grabbing marketing moments. First check permission, safety, and legal rules in [guerrilla-marketing.md](guerrilla-marketing.md).
 
-121. **Guerrilla Marketing** - Unconventional, low-cost marketing in unexpected places.
+121. **Guerrilla Marketing** - Unconventional, low-cost marketing in unexpected places. See the permission checks, direct-mail rules, and examples in [guerrilla-marketing.md](guerrilla-marketing.md).
 
 122. **Humor Marketing** - Use humor to stand out and create memorability.
 

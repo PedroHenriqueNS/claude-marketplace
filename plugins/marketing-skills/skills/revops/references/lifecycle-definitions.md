@@ -18,7 +18,7 @@ Complete templates for lead lifecycle stages, MQL criteria by business type, SLA
 **Owner:** Marketing (automated)
 
 **Actions on entry:**
-- Add to newsletter nurture
+- Add to newsletter nurture, if that's what they signed up for
 - Begin tracking engagement score
 
 ---
@@ -38,7 +38,7 @@ Complete templates for lead lifecycle stages, MQL criteria by business type, SLA
 **Actions on entry:**
 - Enrich contact data (company size, industry, role)
 - Begin scoring
-- Add to relevant nurture sequence
+- Add to relevant nurture sequence only if they gave permission for it. Adding someone by import or enrichment isn't permission
 
 ---
 
@@ -78,7 +78,7 @@ Complete templates for lead lifecycle stages, MQL criteria by business type, SLA
 **Actions on entry:**
 - Update lifecycle stage in CRM
 - Notify AE if SDR-qualified
-- Begin sales sequence if not already in conversation
+- Create a task for the owner to review follow-up, if not already in conversation. Don't enroll or send automatically
 
 ---
 
@@ -112,7 +112,7 @@ Complete templates for lead lifecycle stages, MQL criteria by business type, SLA
 **Owner:** Customer Success / Account Management
 
 **Actions on entry:**
-- Trigger onboarding sequence
+- Trigger onboarding sequence (service emails only; marketing emails need permission)
 - Assign CS manager
 - Schedule kickoff call
 - Remove from all sales sequences
@@ -139,6 +139,8 @@ Complete templates for lead lifecycle stages, MQL criteria by business type, SLA
 ---
 
 ## MQL Criteria Templates by Business Type
+
+Each threshold works only with the points table beside it. [scoring-models.md](scoring-models.md) uses different points and thresholds, and shows how to set one from your own results. Your own results are better than either set of examples.
 
 ### PLG (Product-Led Growth)
 
@@ -265,7 +267,7 @@ Complete templates for lead lifecycle stages, MQL criteria by business type, SLA
 
 1. Sales rejects MQL with reason code
 2. CRM updates lifecycle stage to "Recycled"
-3. Lead enters recycling nurture sequence (different from original nurture)
+3. If the reason code and permission allow it, lead enters recycling nurture sequence (different from original nurture)
 4. Engagement score resets to baseline (keep fit score)
 5. If lead re-engages and crosses MQL threshold, re-route to sales with "Recycled MQL" flag
 6. Track recycled MQL conversion rate separately
@@ -276,3 +278,35 @@ Complete templates for lead lifecycle stages, MQL criteria by business type, SLA
 - **Content:** Industry insights, case studies, product updates
 - **Duration:** 6 months, then archive if no engagement
 - **Re-MQL trigger:** High-intent action (demo request, pricing page revisit)
+- **Permission:** Nurture only contacts who can legally receive these emails. Never add cold prospects or anyone who opted out
+
+---
+
+## Outbound Stages
+
+Most outbound contacts never fill out a form, so track them separately from inbound leads:
+
+| Stage | Starts when | Ends when | Owner |
+|-------|-------------|-----------|-------|
+| **Targeted** | Fit, source, local rules, suppression, and any email or phone number used have been checked | First contact is made, or a person skips them | Outbound owner |
+| **In sequence** | The user launches their checked email sequence, or a person makes first contact by hand | They reply or opt out, or the sequence ends | Outbound owner |
+| **Replied** | They reply on any channel (not an automatic reply). **All outreach stops** | A person checks the reply type | Outbound owner |
+| **Positive** | They show interest or ask for information | A meeting is booked, they decline, or they stop replying | Outbound owner |
+| **Meeting booked** | They accept a time | They attend, cancel, or miss it | SDR → AE |
+| **Meeting held** | The meeting takes place | It becomes an opportunity, or it's closed | AE |
+| **Opportunity** | It meets the same rules as inbound | Won or lost | AE |
+| **Not now** | They ask to be contacted later | On that date, a person checks again before any contact | Outbound owner |
+| **No response** | The sequence ends with no reply | Closed. After a final message, don't contact them again unless they ask | Outbound owner |
+| **Suppressed** | They say no or opt out, or the contact is on the suppression list | They choose to opt back in, or a person confirms that another reason no longer applies, such as a corrected address. **Never reverse someone's opt-out** | System, with human review |
+
+A CRM can record an approved rule automatically, but **changing an outbound stage must never send, enroll, launch, or resume anything**. An agent never does these either. The user may launch their own email sequence after checking the law, list, and every merged message (**cold-email**). LinkedIn and calls stay manual. Any reply or opt-out stops every channel.
+
+**Record:**
+- data source, collection date, lawful basis, and the last check and its result
+- signal, its date, and the tier
+- sequence, step, channel, and reply type (**cold-email**, `references/reply-handling.md`)
+- opt-out, suppression reason, and deletion date
+
+**Handoff:** assign someone to reply to interested people during business hours, and agree on a response time the team can meet. Give the AE the account brief and the full conversation.
+
+**If an outbound contact also comes in as an inbound lead:** keep their history, owner, and suppression status, and add the new action. Pause outreach while a person reviews it. A form or signup doesn't cancel an earlier opt-out, unless the person clearly opts back in to that type of message. Service messages they need are separate. Don't reassign them or start nurture emails automatically in the middle of a conversation.

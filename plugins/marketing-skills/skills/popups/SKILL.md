@@ -387,7 +387,7 @@ Ideas to A/B test with expected outcomes
 
 **Headlines & Copy**
 - Test attention-grabbing vs. informational headlines
-- "Limited-time offer" vs. "New feature alert" messaging
+- "Limited-time offer" (only if the offer really ends) vs. "New feature alert" messaging
 - Urgency-focused copy vs. value-focused copy
 - Test headline length and specificity
 
@@ -398,7 +398,7 @@ Ideas to A/B test with expected outcomes
 - Test decline text (friendly vs. neutral)
 
 **Visual Content**
-- Add countdown timers to create urgency
+- Countdown to a real deadline vs. no countdown
 - Test with/without images
 - Product preview vs. generic imagery
 - Include social proof in popup
@@ -444,7 +444,6 @@ Ideas to A/B test with expected outcomes
 ## Related Skills
 
 - **lead-magnets**: For planning lead magnets to promote via popups
-- **cro**: For optimizing the form inside the popup
-- **cro**: For the page context around popups
+- **cro**: For optimizing the form inside the popup and the page around it
 - **emails**: For what happens after popup conversion
 - **ab-testing**: For testing popup variations

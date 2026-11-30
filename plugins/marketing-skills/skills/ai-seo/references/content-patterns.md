@@ -7,6 +7,7 @@ Reusable content block patterns optimized for answer engines and AI citation.
 ## Contents
 - Answer Engine Optimization (AEO) Patterns (Definition Block, Step-by-Step Block, Comparison Table Block, Pros and Cons Block, FAQ Block, Listicle Block)
 - Generative Engine Optimization (GEO) Patterns (Statistic Citation Block, Expert Quote Block, Authoritative Claim Block, Self-Contained Answer Block, Evidence Sandwich Block)
+- Fact-Family Matrix
 - Domain-Specific GEO Tactics (Technology Content, Health/Medical Content, Financial Content, Legal Content, Business/Marketing Content)
 - Voice Search Optimization (Question Formats for Voice, Voice-Optimized Answer Structure)
 
@@ -24,7 +25,7 @@ Use for "What is [X]?" queries.
 [Term] is [concise 1-sentence definition]. [Expanded 1-2 sentence explanation with key characteristics]. [Brief context on why it matters or how it's used].
 ```
 
-**Example:**
+**Example (illustrative; add a real source for any statistic):**
 ```markdown
 ## What is Answer Engine Optimization?
 
@@ -61,7 +62,7 @@ Earning featured snippets requires strategic formatting and direct answers to se
 4. **Add supporting context**: Expand on your answer with examples, data, and expert insights in the following paragraphs.
 5. **Use proper heading structure**: Place your target question as an H2 or H3, with the answer immediately following.
 
-Most featured snippets appear within 2-4 weeks of publishing well-optimized content.
+Check the result after the page has been recrawled. A featured snippet is never guaranteed.
 ```
 
 ### Comparison Table Block
@@ -108,7 +109,7 @@ Use for evaluation queries: "Is [X] worth it?", "Should I [X]?"
 
 ### FAQ Block
 
-Use for topic pages with multiple common questions. Essential for FAQ schema.
+Use for topic pages with multiple common questions. `FAQPage` markup no longer earns Google FAQ rich results (see **schema**).
 
 ```markdown
 ## Frequently Asked Questions
@@ -134,7 +135,7 @@ Use for topic pages with multiple common questions. Essential for FAQ schema.
 
 ### Listicle Block
 
-Use for "Best [X]", "Top [X]", "[Number] ways to [X]" queries.
+Use for "Best [X]", "Top [X]", "[Number] ways to [X]" queries. Follow the disclosure and ranking rules in [citations-vs-recommendations.md](citations-vs-recommendations.md#the-self-promotional-listicle-risk).
 
 ```markdown
 ## [Number] Best [Items] for [Goal/Purpose]
@@ -168,9 +169,9 @@ Adding statistics raised visibility about 31% in the Princeton GEO study (KDD 20
 [Claim statement]. According to [Source/Organization], [specific statistic with number and timeframe]. [Context for why this matters].
 ```
 
-**Example:**
+**Example (illustrative, not real data):**
 ```markdown
-Mobile optimization is no longer optional for SEO success. According to Google's 2024 Core Web Vitals report, 70% of web traffic now comes from mobile devices, and pages failing mobile usability standards see 24% higher bounce rates. This makes mobile-first indexing a critical ranking factor.
+Mobile optimization is no longer optional for SEO success. According to Example Research's 2026 survey, 70% of respondents visit business websites on a phone. This makes the mobile experience important for that audience.
 ```
 
 ### Expert Quote Block
@@ -181,9 +182,9 @@ Named expert attribution adds credibility and increases citation likelihood.
 "[Direct quote from expert]," says [Expert Name], [Title/Role] at [Organization]. [1 sentence of context or interpretation].
 ```
 
-**Example:**
+**Example (fictional speaker; publish only real quotes, with permission):**
 ```markdown
-"The shift from keyword-driven search to intent-driven discovery represents the most significant change in SEO since mobile-first indexing," says Rand Fishkin, Co-founder of SparkToro. This perspective highlights why content strategies must evolve beyond traditional keyword optimization.
+"The shift from keyword-driven search to intent-driven discovery represents the most significant change in SEO since mobile-first indexing," says Maya Chen, Research Lead at Example Co. This perspective highlights why content strategies must evolve beyond traditional keyword optimization.
 ```
 
 ### Authoritative Claim Block
@@ -207,9 +208,9 @@ Create quotable, standalone statements that AI can extract directly.
 **[Topic/Question]**: [Complete, self-contained answer that makes sense without additional context. Include specific details, numbers, or examples in 2-3 sentences.]
 ```
 
-**Example:**
+**Example (illustrative, not real data):**
 ```markdown
-**Ideal blog post length for SEO**: The optimal length for SEO blog posts is 1,500-2,500 words for competitive topics. This range allows comprehensive topic coverage while maintaining reader engagement. HubSpot research shows long-form content earns 77% more backlinks than short articles, directly impacting search rankings.
+**How long does Acme setup take?**: Most Acme teams finish setup in 2-3 days. Importing existing data takes one day, and connecting a calendar takes about 10 minutes. These times come from Acme's 2026 survey of 120 new customers.
 ```
 
 ### Evidence Sandwich Block
@@ -226,6 +227,27 @@ Evidence supporting this includes:
 
 [Concluding statement connecting evidence to actionable insight].
 ```
+
+---
+
+## Fact-Family Matrix
+
+An engine may turn one prompt into several searches. Their exact wording can change, so plan around the **facts** people need.
+
+1. **Choose a prompt group,** with its audience, buying stage, engine, and market.
+2. **List the related searches.** Use searches shown by the engine or an official report. Label anything you infer as a hypothesis.
+3. **Group the facts:** definitions, direct questions, comparison criteria, limits such as price or location, and supporting evidence.
+4. **Complete one row per fact group:**
+
+| Fact group | Seen or inferred | What the buyer needs | Best current source | Our main page | Gap |
+|---|---|---|---|---|---|
+| Price for 10 seats | Seen | Monthly cost and annual discount | Third-party review | `/pricing` | Total isn't shown as text |
+| SOC 2 | Inferred | Report type and date | None found | `/security` | Report type is missing |
+
+5. **Choose one main page for each fact.** Update or combine existing pages first. Create a page only for a real information gap, never one page per search.
+6. **Check again** across engines and repeated runs. Look for correct facts and useful sources, not the same search wording.
+
+*Adapted from Profound's `ai-retrieval-fanout-mapper` skill in [skills-marketing-library](https://github.com/retieedra-profound/skills-marketing-library) (MIT, Copyright (c) 2026 Profound).*
 
 ---
 

@@ -1,19 +1,24 @@
 # Benchmarks, Data & Expert Methods
 
-## Core Performance Metrics (2024–2025)
+## Core Performance Metrics
 
-| Metric                     | Average | Good   | Excellent | Source                   |
-| -------------------------- | ------- | ------ | --------- | ------------------------ |
-| Open rate                  | 27.7%   | 40–45% | 50%+      | Belkins, Snov.io         |
-| Reply rate                 | 4–5.8%  | 5–10%  | 10–15%    | Belkins, Reachoutly      |
-| Reply rate (best-in-class) | —       | —      | 15–25%+   | Digital Bloom, Instantly |
-| Positive reply %           | ~48%    | 55–60% | 62–65%    | Digital Bloom            |
-| Meeting booking rate       | 0.5–1%  | 1–2%   | 2.3%+     | Reachoutly               |
-| Bounce rate                | 7.5%    | <4%    | <2%       | Belkins                  |
+Most public benchmarks come from companies that sell sending tools, data, or agency services, and they don't all calculate rates the same way. Some divide by emails sent, others by contacts. Use them as rough ranges, and compare your results with your own baseline.
 
-## Realistic Funnel Model
+| Metric | Average | Good | Excellent | Source |
+| ------ | ------- | ---- | --------- | ------ |
+| Reply rate | 3.43% | 5.5%+ (top quarter) | 10.7%+ (top 10%) | [Instantly](https://instantly.ai/cold-email-benchmark-report-2026), January 1–December 18, 2025, its platform only. Replies ÷ emails sent, including follow-ups |
+| Reply rate (older) | 4–5.8% | 5–10% | 10–15% | Belkins, Reachoutly (2024–2025; not rechecked) |
+| Share of replies to email 1 | 58% | — | — | Instantly (same report) |
+| Positive reply % | ~48% | 55–60% | 62–65% | Digital Bloom (2024–2025; not rechecked) |
+| Meeting booking rate | 0.5–1% | 1–2% | 2.3%+ | Reachoutly (2024–2025; not rechecked) |
+| Bounce rate | — | <2% | — | Practical limits; see [deliverability.md](deliverability.md) |
+| Spam rate | — | <0.1% | — | Google's sender guidelines. Never reach 0.3% |
 
-500 emails → 100 opens (20%) → 25 replies (5%) → 8 positive replies (30%) → 4 meetings (50%) → 1 client (25% close). ~**0.2% end-to-end conversion** for average performers.
+**Don't judge emails by open rate.** Apple Mail Privacy Protection can load images whether or not someone opens the email. Measure replies, positive replies, meetings, opt-outs, and complaints. The open rates in these references are historical vendor figures, not targets.
+
+## Example Funnel
+
+1,000 emails sent, including follow-ups → 34 replies (3.4%) → 10 positive (30%) → 5 meetings (50%) → about 1 customer (25%). That's 200 emails per meeting, and roughly **0.1%** of emails lead to a customer. This isn't a per-contact rate. Only the reply rate has a source. The other rates are examples, so replace them with your own.
 
 ## Performance Levers (ranked by impact)
 
@@ -27,7 +32,7 @@
 
 ## Declining Effectiveness Trend
 
-Reply rates dropped from 7–8% (2020–2022) to 4–5.8% (2024–2025), ~15% YoY decline. Drivers: inbox saturation (10+ cold emails/week, 20% say none relevant), stricter anti-spam (Google's threshold: 0.1% complaints), AI email flood (more volume, less quality signal). Writing craft matters more, not less — gap between average and excellent is widening.
+Older vendor reports put reply rates at 7–8% (2020–2022) and 4–5.8% (2024–2025); Instantly's 2025 average was 3.43%. They cover different senders and may divide by different totals (emails or contacts), so don't treat this as one exact trend. Drivers: inbox saturation (10+ cold emails/week, 20% say none relevant), stricter anti-spam (Google's threshold: 0.1% complaints), AI email flood (more volume, less quality signal). Writing craft matters more, not less — gap between average and excellent is widening.
 
 ## Response Rates by Seniority
 
@@ -68,7 +73,7 @@ Reply rates dropped from 7–8% (2020–2022) to 4–5.8% (2024–2025), ~15% Yo
 | Length       | Shorter, blunt  | Longer, insight-led      | Detail-oriented      | Concise but substantive |
 | Social proof | Outcome numbers | Research-led credibility | Technical precision  | Shared values           |
 
-North America: 4.1% response. Europe: 3.1%. Asia-Pacific: 2.8%. Shorter, more direct sequences work better in US. UK needs more insight/personality. GDPR affects European tone.
+North America: 4.1% response. Europe: 3.1%. Asia-Pacific: 2.8%. Shorter, more direct sequences work better in US. UK needs more insight/personality. Check the law before the tone: Germany, Austria, and Italy require prior consent for marketing emails, even B2B, and the UK rules depend on the type of business (**prospecting**, `references/compliance.md`).
 
 ## Expert Quick Reference
 
