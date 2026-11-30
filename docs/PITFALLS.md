@@ -148,3 +148,11 @@ A recorded `history_file` also carries the recorder's environment (sandbox paths
 **Resolution:** ranges use `LOW:HIGH`, lists use spaces, and commas are always refused.
 
 **Apply:** don't use a character that people put inside numbers to separate values. Test inputs that someone could reasonably type, not only broken ones.
+
+## 2026-11-30 — `ubuntu-latest` moved to a release without Python 3.9
+
+**Symptom:** the new `tests (3.9)` CI job failed before running any tests: "The version '3.9' with architecture 'x64' was not found for Ubuntu 26.04". The matrix then cancelled the 3.x job, so nothing showed whether the tests passed on Linux. The Python versions list had been checked for 22.04 and 24.04, but not the release that `ubuntu-latest` uses.
+
+**Resolution:** the 3.9 job uses `ubuntu-24.04`, and the matrix sets `fail-fast: false`.
+
+**Apply:** pin the runner for an old language version, and check that version against the release the job really uses. Set `fail-fast: false` when each job's result matters.
