@@ -163,6 +163,6 @@ A recorded `history_file` also carries the recorder's environment (sandbox paths
 
 **Cause:** Python 3.9 turns on `OP_IGNORE_UNEXPECTED_EOF` when built with OpenSSL 3, which makes `suppress_ragged_eofs=False` useless. The TLS tests also replaced `tls_context()` with their own context, so they couldn't have tested a fix in it.
 
-**Resolution:** `tls_context()` turns the option off. The tests use the real `tls_context()`, starting with the option on wherever the TLS library has it. Two other tests expected behavior that changed in Python 3.15 (`<!-->` comments and its limit on `100 Continue` replies). They now check the result that matters.
+**Resolution:** `tls_context()` turns the option off. The tests use the real `tls_context()`, starting with the option on wherever the TLS library has it. Once the option was off, CI showed that 3.9 on OpenSSL 3 reports the cut as a plain `SSLError` with the reason `UNEXPECTED_EOF_WHILE_READING`, not as `SSLEOFError`. The checker now accepts both, and a test simulates each one on every version. Two other tests expected behavior that changed in Python 3.15 (`<!-->` comments and its limit on `100 Continue` replies). They now check the result that matters.
 
 **Apply:** a security default depends on both the Python version and its TLS library, so set it explicitly. Test the real settings, not a copy built in the test. If a result can vary between versions, test the guarantee, not one version's exact output.

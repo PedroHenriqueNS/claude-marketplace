@@ -1329,6 +1329,29 @@ class Tls(NetworkCase):
             self.assertEqual(self.check("https://site.test/")[0]["reason"], "invalid_response")
 
 
+class TlsEnding(unittest.TestCase):
+    def read(self, error):
+        sock = mock.Mock()
+        sock.recv_into.side_effect = error
+        reader = cp.DeadlineReader(sock, time.monotonic() + 5, 1000)
+        return reader.readinto(bytearray(10)), reader.cut, reader.ended
+
+    def test_both_forms_of_an_unexpected_ending_are_a_cut(self):
+        # Python 3.9 on OpenSSL 3 raises a plain SSLError with this reason. Later versions raise SSLEOFError.
+        plain = ssl.SSLError(1, "unexpected eof while reading")
+        plain.reason = "UNEXPECTED_EOF_WHILE_READING"
+        for error in (plain, ssl.SSLEOFError(8, "EOF occurred in violation of protocol")):
+            with self.subTest(error=type(error).__name__):
+                self.assertEqual(self.read(error), (0, True, True))
+
+    def test_other_tls_errors_are_not_an_ending(self):
+        other = ssl.SSLError(1, "bad record mac")
+        other.reason = "DECRYPTION_FAILED_OR_BAD_RECORD_MAC"
+        for error in (other, ssl.SSLError(1, "no reason given")):
+            with self.subTest(error=str(error)), self.assertRaises(ssl.SSLError):
+                self.read(error)
+
+
 class TlsHandshake(NetworkCase):
     def test_a_silent_server_hits_the_time_limit(self):
         silent = socket.create_server(("127.0.0.1", 0))

@@ -344,8 +344,12 @@ class DeadlineReader(io.RawIOBase):
         self.sock.settimeout(remaining(self.deadline))
         try:
             count = self.sock.recv_into(buffer)
-        except ssl.SSLEOFError:  # reported as an end, so what already arrived is kept
-            self.cut, count = True, 0
+        except ssl.SSLError as error:
+            # Python 3.9 on OpenSSL 3 has no SSLEOFError for this, only the reason.
+            if not (isinstance(error, ssl.SSLEOFError)
+                    or getattr(error, "reason", None) == "UNEXPECTED_EOF_WHILE_READING"):
+                raise
+            self.cut, count = True, 0  # reported as an end, so what already arrived is kept
         self.ended = self.ended or not count
         self.left -= count
         if self.left < 0:
