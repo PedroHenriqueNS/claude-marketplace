@@ -98,6 +98,21 @@ Borrowed channels give instant credibility, but only work if you convert borrowe
 
 ---
 
+## Readiness Gate
+
+**Check Safe before anyone outside the team gets access, and again before each wider group.** Check the other three before Phase 5, or before inviting everyone in Phase 4: earlier phases are how you get there. Two habits stall launches: polishing in private until it's perfect, and adding one more feature each time the date gets close.
+
+Aim for **SLC: Simple, Lovable, Complete** ([Jason Cohen](https://longform.asmartbear.com/slc/)), version 1.0 of something simple rather than 0.1 of something complex:
+
+- [ ] **Simple:** does it do one clear job?
+- [ ] **Lovable:** did test users choose to keep using it, rather than only put up with it?
+- [ ] **Complete:** does that one job work from start to finish, with no obvious stubs?
+- [ ] **Safe:** are there no open security, privacy, legal, billing, or data-loss blockers?
+
+If the first three fail, cut scope until one job passes. If Safe fails, fix it before anyone new gets access. Once all four pass, stop adding scope and launch publicly.
+
+---
+
 ## Five-Phase Launch Approach
 
 Launching isn't a one-day event. It's a phased process that builds momentum.
@@ -277,6 +292,8 @@ Use this matrix to decide how much marketing each update deserves:
 - Signal that product is improving
 - Don't dominate marketing
 
+**If you can read the product repo:** draft the changelog, announcements, and list of pages to update from merged PRs. See [references/shipped-changes.md](references/shipped-changes.md).
+
 ### Announcement Tactics
 
 **Space out releases:**
@@ -306,6 +323,7 @@ Even small changelog updates remind customers your product is evolving. This bui
 - [ ] Launch assets created (screenshots, demo video, GIFs)
 - [ ] Onboarding flow ready
 - [ ] Analytics/tracking in place
+- [ ] Site QA done if the launch includes a new site, redesign, or migration (see [references/site-launch-qa.md](references/site-launch-qa.md))
 
 ### Launch Day
 - [ ] Announcement email to list
@@ -341,7 +359,7 @@ Even small changelog updates remind customers your product is evolving. This bui
 
 ## Related Skills
 
-- **marketing-ideas**: For additional launch tactics (#22 Product Hunt, #23 Early Access Referrals)
+- **marketing-ideas**: For additional launch tactics (#78 Product Hunt Launch, #79 Early-Access Referrals)
 - **emails**: For launch and onboarding email sequences
 - **cro**: For optimizing launch landing pages
 - **marketing-psychology**: For psychology behind waitlists and exclusivity

@@ -193,7 +193,7 @@ A comprehensive guide to lifecycle and campaign emails. Use this as an audit che
 - Tell them how you'll use feedback
 
 **Follow-up based on score**:
-- Promoters (9-10): Thank + ask for review/referral
+- Promoters (9-10): Thank + ask for a referral. Never use the score to choose who gets a public review request (see **referrals**)
 - Passives (7-8): Ask what would make it a 10
 - Detractors (0-6): Personal outreach to understand issues
 

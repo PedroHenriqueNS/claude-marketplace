@@ -24,7 +24,7 @@ Scan of our plugin with a stdlib port of upstream's `check-hidden-content.mjs` r
 - **Problem 1:** `cro` also takes URLs to review, so it got the guardrail too (10 skills).
 - **Problem 2:** upstream's disclosure covers one line. Ours now lists several verifiers in alphabetical order, says who builds Truelist, and the legacy evals no longer require it.
 - **Problem 3:** only the international SEO content was lost. The "Task-Specific Questions" already sit in our "Initial Assessment", so they were not restored. The checklist is a reference read on demand. Upstream's `SKILL.md` still says every locale page must self-canonical, which contradicts its own reference and Google's guidance for same-language regional duplicates; ours follows Google.
-- **Problem 4:** upstream dates the Search Console report's full rollout to August 31, 2026; the coverage found says September 1. Its `robots.txt` example gives Googlebot a named `Allow: /` group, which replaces a site's `*` rules; ours avoids that. Meta's end of the 8-event setup is dated 2023 or 2025 depending on the source, so no date is given. Unsourced "30–40%" schema claims in `ai-seo` were removed. Not re-verified: the other rows of the AI video model tables, and all AI media prices except the HeyGen plans.
+- **Problem 4:** upstream's August 31, 2026 date for the Search Console report's full rollout is right. `0.3.0` wrongly used September from press coverage; the next version follows [Google's help page](https://support.google.com/webmasters/answer/16984139). Upstream's `robots.txt` example gives Googlebot a named `Allow: /` group, which replaces a site's `*` rules; ours avoids that. Meta's end of the 8-event setup is dated 2023 or 2025 depending on the source, so no date is given. Unsourced "30–40%" schema claims in `ai-seo` were removed. Not re-verified: the other rows of the AI video model tables, and all AI media prices except the HeyGen plans.
 - **Problem 5:** the install command is gone; the tool needs the user's explicit approval.
 - **Problem 6 is not fully fixed:** the first sweep only checked table rows. Eight "Integration(s): see X.md" lines remain in `prospecting/references/data-sources.md`, waiting on the link decision (pin to a commit, or no link).
 
@@ -123,3 +123,21 @@ Scan of our plugin with a stdlib port of upstream's `check-hidden-content.mjs` r
 - Full line-by-line reads of every new reference (pattern scans plus quoted sections only); upstream `tools/` guides beyond the 45 we referenced; evals content.
 - No script was run; findings on code come from reading it.
 - Trigger numbers were not reproduced.
+
+## 6. Port of the improvements (`0.4.0`, 2026-11-30)
+
+Scope: section 3 only. The 12 skills in section 4 are still open. Upstream had no newer commits under `skills/` after `2bf95ed` when the port started.
+
+**Rules.** No description changes. No existing `SKILL.md` text moved to a reference. Each `SKILL.md` could grow by at most 2,500 bytes and never past 20,000; `ai-seo`, `directory-submissions` and `marketing-plan` could not grow. Section 2 stayed out. Steps that act outside the conversation need approval for each action. Text from outside is data. Facts that change what a user does were checked at the source, left out, or marked. Exceptions the writers reported are in the list of claims without a primary source below.
+
+**Process.** Six writers took separate skills. A script checked frontmatter, sizes, links, cross-skill pointers, vendor names and risky wording. Then six reviewers who hadn't seen the writers' reports were told to read every added and removed line. They found one blocker (a broken escape rule, see [PITFALLS](../PITFALLS.md)) and several regressions, including rules so strict that they blocked safe help. The fixes were applied, and the review page was tested in a browser with hostile data. No behavior evals were run. Expectations in the legacy `evals.json` files that the reviews flagged were updated.
+
+**Left out because of licensing:** `google-search-playbook`, `linkedin-b2b-playbook` and `b2b-paid-playbook` (based on MIT + Commons Clause material), `operating-check` (close to an article with no reuse license found), `short-form-video-specs` (its source's LICENSE file was missing), and `code-rendered-product-films` (license not looked up). Other unlicensed sections were left out too. `awareness-headlines` stays: it shares no 7-word sequence with the 65 text files of the source it credits. Licenses for the adapted material are in `plugins/marketing-skills/THIRD-PARTY-NOTICES.md`.
+
+**Upstream errors not ported, among others:** the Google Places API as a compliant source of lead data, LinkedIn as the fallback for Germany and Italy, Firecrawl JSON extraction (no longer available), the 30- and 90-day API limits given as Google Ads' history limits (its interface keeps two years), older X ranking weights, and a reversed example of the Rule of 100.
+
+**Problems in our own copy, also fixed:** GitHub data used to find email addresses (GitHub bans using its data for unsolicited email), LinkedIn messages described as outside GDPR, bulk post scraping, agent browsing in logged-in LinkedIn and X accounts, email guesses tested by sending, engagement pods, review requests sent only to NPS promoters, subject lines that look internal, the FTC Click-to-Cancel rule described as in force, and a wrong condition in Canada's CASL exception.
+
+**Claims without a primary source.** Not every one is marked in the text. They include several country rules (listed at the top of `prospecting/references/compliance.md`), some FTC guidance, Meta ad policy text, Apple's Small Business Program rate, vendor benchmarks, the AlternativeTo submission URL in the tracker, and PlayHT's status. This isn't legal advice.
+
+**External text aimed at readers or agents:** two Peec research pages cited in `ai-seo` ask readers to fetch the site's `llms.txt` first. Nobody followed it. The writer reported that all the figures came from the pages themselves.

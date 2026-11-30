@@ -18,7 +18,7 @@ PR is not a substitute for distribution. It's a multiplier for it.
 
 - **Earned media doesn't drive direct conversions.** A TechCrunch hit will not give you 1,000 paying customers. It will give you backlinks, brand legitimacy, AI-citation surface area, and ammo for sales conversations.
 - **Pitch journalists like you'd pitch a customer:** specific, useful, fast, and never about you.
-- **The story is not your product. The story is the trend, the data, the conflict, or the human.** Your product is the evidence.
+- **The story is not your product. The story is the trend, the data, the conflict, or the human.** Your product is the evidence. No obvious angle? Use the three in [references/story-angles.md](references/story-angles.md).
 - **Speed beats polish on reactive PR.** A B+ pitch in the first hour of a story beats an A+ pitch on day three.
 
 ### When PR is worth it
@@ -53,6 +53,22 @@ Four modes. Most teams over-index on one. Run at least three.
 **For inbound press-request platforms (HARO, Qwoted, etc.)** — see [references/press-platforms.md](references/press-platforms.md)
 
 **For where to pitch (media outlets, podcasts, newsletters)** — see [references/media-outlets.md](references/media-outlets.md). For startup/SaaS/AI directories, use the separate `directory-submissions` skill — different intent, different list.
+
+**For finding an angle, data stories, reporter relationships, and repurposing** — see [references/story-angles.md](references/story-angles.md)
+
+**For writing a press release and choosing where to distribute it** — see [references/press-releases.md](references/press-releases.md). It's a record, not a pitch, and rarely earns coverage by itself.
+
+**For preparing a podcast appearance** — see [references/podcast-guest-prep.md](references/podcast-guest-prep.md)
+
+---
+
+## When Something Goes Wrong
+
+In a breach, an outage, a viral complaint, or an executive controversy, the job is to respond quickly and accurately. Confirm the facts, set a severity tier, name one spokesperson, draft a holding statement, and set the next update time. Draft only: a person approves and publishes each statement. For a breach, injury, lawsuit, or regulator, counsel reviews it before anything goes public. **If people could be hurt now, don't hold a warning for counsel:** escalate to the accountable person immediately, draft confirmed protective steps for their approval, and bring in counsel in parallel.
+
+**For severity tiers, the first 60 minutes, channel order, and playbooks** — see [references/crisis-communications.md](references/crisis-communications.md)
+
+**For holding, breach, outage, apology, billing-error, and postmortem templates** — see [references/statement-templates.md](references/statement-templates.md)
 
 ---
 
@@ -115,10 +131,13 @@ What not to obsess over: AVE (advertising value equivalency) — it's a vanity m
 Go to [newsjacking.md](references/newsjacking.md), run the scoring rubric, draft 2–3 angles, pick the best, draft the pitch.
 
 ### "Find journalists who cover [beat]"
-Go to [journalist-pitching.md](references/journalist-pitching.md), use the discovery checklist + dev-browser to research recent articles, build a scored list.
+Go to [journalist-pitching.md](references/journalist-pitching.md), use the discovery checklist and public articles (the user checks X and LinkedIn profiles), build a scored list.
 
 ### "What's worth pitching this week?"
 Combine: recent product milestones + active news cycles + any data you've collected. Score each potential story by the quality bar above.
+
+### "How do I get press with no news?"
+Go to [story-angles.md](references/story-angles.md): fit the facts to an angle or find a data story. If nothing fits, say so.
 
 ### "Respond to this HARO query"
 Go to [press-platforms.md](references/press-platforms.md), use the response template, keep it under 200 words.

@@ -8,7 +8,7 @@ description: When the user wants to write, rewrite, or improve marketing copy fo
 ## Before Writing
 
 **Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task. If it has **Learnings**, use `active` lessons. `watch` and `retired` angles can be retested if labeled as retests.
 
 Gather this context (ask if not provided):
 
@@ -34,6 +34,24 @@ Gather this context (ask if not provided):
 
 ---
 
+## Diagnose the Situation First
+
+Name the situation and your evidence for it in one line. It sets how much you may change.
+
+| Situation | Input | Your job |
+|---|---|---|
+| **A. Blank or slop** | A one-line ask, or generic company-speak | Build the argument from the brief. Latitude on angle, none on facts |
+| **B. Real voice** | A draft with a clear angle or voice, however rough | Keep their argument and words. Fix the buried lead, vague lines, and structure |
+| **C. Point edit** | "Fix this headline" | Change only what was asked, plus the minimum around it to make it fit |
+
+**Three-question gate** for every claim you write or change (not CTAs, labels, or reader questions): Can the reader picture it? Can it be proven true or false? Would it be wrong on a competitor's site? Three yeses: keep. Two: sharpen. Fewer: rewrite from the facts, or flag `[NEED: ...]`.
+
+**Before a full page, or a draft in Situation B**: read [references/drafting-protocol.md](references/drafting-protocol.md)
+
+*Diagnosis and gate adapted from Profound's `improved-copywriting` ([skills-marketing-library](https://github.com/retieedra-profound/skills-marketing-library), MIT).*
+
+---
+
 ## Copywriting Principles
 
 ### Clarity Over Cleverness
@@ -48,6 +66,9 @@ Features: What it does. Benefits: What that means for the customer.
 
 ### Customer Language Over Company Language
 Use words your customers use. Mirror voice-of-customer from reviews, interviews, support tickets.
+
+### Claims Need Support, and a Declined Claim Names Its Unlock
+Write only claims the source material supports. Never drop an unsupported one silently: name it, say why it falls short, offer the closest supportable version, and say what evidence would unlock it (a review export, a written guarantee policy, a citable study).
 
 ### One Idea Per Section
 Each section should advance one argument. Build a logical flow down the page.
@@ -72,6 +93,7 @@ Each section should advance one argument. Build a logical flow down the page.
 - Passive voice constructions?
 - Exclamation points? (remove them)
 - Marketing buzzwords without substance?
+- AI tells ("It's not X, it's Y," "no X, no Y, no Z," "The result? ...")? Before delivering, run the self-check in [references/ai-tells.md](references/ai-tells.md#the-self-check). For a full rewrite in Situation A, also read its "Build a Writer" section
 
 For thorough line-by-line review, use the **copy-editing** skill after your draft.
 
@@ -87,9 +109,11 @@ Get to the point. Don't bury the value in qualifications.
 ✅ Need to share a screenshot? Send as many documents, images, and audio files as your heart desires.
 
 ### Use Rhetorical Questions
-Questions engage readers and make them think about their own situation.
+A question that names the reader's pain can open a section well.
 - "Hate returning stuff to Amazon?"
 - "Tired of chasing approvals?"
+
+A question in the reader's voice followed by what to do is fine (see Be Direct). A question that labels your own claim ("The result? 3x faster.") is an AI tell.
 
 ### Use Analogies When Helpful
 Analogies make abstract concepts concrete and memorable.
@@ -114,7 +138,7 @@ Puns and wit make copy memorable—but only if it fits the brand and doesn't und
 - "Never {unpleasant event} again"
 - "{Question highlighting main pain point}"
 
-**For comprehensive headline formulas**: See [references/copy-frameworks.md](references/copy-frameworks.md)
+**For comprehensive headline formulas and clarity tests** (the "Now you can" test, matching claims to the reader's risk tolerance): See [references/copy-frameworks.md](references/copy-frameworks.md)
 
 **For natural transition phrases**: See [references/natural-transitions.md](references/natural-transitions.md)
 
@@ -215,7 +239,9 @@ Maintain consistency, but adjust intensity:
 
 ## Output Format
 
-When writing copy, provide:
+For a point edit (Situation C), return only the changed lines, each with a one-line reason. Skip the annotations, but still give 2-3 options for a headline or CTA.
+
+When writing page copy, provide:
 
 ### Page Copy
 Organized by section:

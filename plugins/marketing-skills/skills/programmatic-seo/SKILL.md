@@ -45,9 +45,9 @@ Hierarchy of data defensibility:
 5. Public (anyone can use—weakest)
 
 ### 3. Clean URL Structure
-**Use subfolders, not subdomains** — subfolders consolidate domain authority while subdomains split it:
-- Good: `yoursite.com/templates/resume/`
-- Bad: `templates.yoursite.com/resume/`
+**Default to subfolders when the site can support them.** They share the main site's structure and navigation. Google says to choose by what makes sense for the business, so don't promise a ranking gain. A subdomain needs its own deliberate links and sitemap:
+- Default: `yoursite.com/templates/resume/`
+- When a separate system is worth it: `templates.yoursite.com/resume/`
 
 ### 4. Genuine Search Intent Match
 Pages must actually answer what people are searching for.
@@ -88,7 +88,7 @@ Better to have 100 great pages than 10,000 thin ones.
 
 | If you have... | Consider... |
 |----------------|-------------|
-| Proprietary data | Directories, Profiles |
+| Proprietary data | Directory, Profiles, Curation |
 | Product with integrations | Integrations |
 | Design/creative product | Templates, Examples |
 | Multi-segment audience | Personas |
@@ -154,6 +154,10 @@ You can layer multiple playbooks (e.g., "Best coworking spaces in San Diego").
 - Noindex very thin variations
 - Manage crawl budget thoughtfully
 - Separate sitemaps by page type
+
+### 6. Choose the Build Platform
+
+Check that the platform can hold the page count, refresh the data, put the content in the HTML, branch on data, and control indexation per page. Prefer the existing CMS if it can. Before choosing, read [references/implementation-platforms.md](references/implementation-platforms.md).
 
 ---
 

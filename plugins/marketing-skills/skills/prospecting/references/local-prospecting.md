@@ -136,11 +136,11 @@ Rules:
 Prioritize for the top 3 hot leads:
 
 1. **No site / social only + phone present** = clearest service opportunity
-2. **High review count** = active, established business with real customers
-3. **Owner-responded reviews** = engaged owner = more likely to evaluate a vendor
+2. **High review count** may suggest an active, established business. Use Maps reviews only while browsing
+3. **Owner-responded reviews** may suggest an engaged owner. Before saving either signal, confirm current activity in a permitted source
 4. **Industry alignment with your service specialty** beats generic category match
 
-Each top target rationale should be one sentence naming the gap and the signal: "No standalone website (cross-checked); 80+ Google reviews with owner replies; 2 km from target area."
+Each top target rationale should be one sentence naming the gap and the signal: "No standalone website (cross-checked); active this month on its own Facebook page; 2 km from target area." Base saved activity and other details on a permitted source, not Google Maps.
 
 ---
 
@@ -149,7 +149,7 @@ Each top target rationale should be one sentence naming the gap and the signal: 
 The local branch is the most scraping-sensitive of the three motions. Specifically:
 
 - **Google Maps Terms of Service** prohibit bulk extraction. Treat browser visits as research, not as data acquisition.
-- **Don't store full Google Maps Place IDs in your CRM** — the ToS limits storage of Maps data.
+- **Don't copy business names, addresses, or reviews from Google Maps into your CRM**. Take retained details from the business's own site or public business page, the business itself, or a registry/directory whose terms allow it. Don't retain Maps reviews. If there's no permitted source, keep only the Place ID and your own notes, without copying Maps details into them (see [compliance.md](compliance.md)).
 - **Public business contact channels only**: published phone, contact form, info@ email. Don't reach individual employees through their personal channels.
 - **Owner/operator name when published on the business's own site** is OK to use. If you only got it from LinkedIn, mark the source.
 

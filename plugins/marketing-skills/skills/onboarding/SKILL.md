@@ -30,7 +30,11 @@ Focus first session on one successful outcome. Save advanced features for later.
 Interactive > Tutorial. Doing the thing > Learning about the thing.
 
 ### 4. Progress Creates Motivation
-Show advancement. Celebrate completions. Make the path visible.
+Show advancement. Celebrate completions. Make the path visible. Only mark a step done if it really is.
+
+**To cut the steps between signup and value**: See [references/minimum-path-to-value.md](references/minimum-path-to-value.md)
+
+**To choose how users try the product (freemium, trials, money-back, or guided) and whether to ask for a card**: See [references/activation-models.md](references/activation-models.md)
 
 ---
 
@@ -38,9 +42,15 @@ Show advancement. Celebrate completions. Make the path visible.
 
 ### Find Your Aha Moment
 
-The action that correlates most strongly with retention:
-- What do retained users do that churned users don't?
-- What's the earliest indicator of future engagement?
+Look for early actions linked to later retention:
+
+1. **Set two separate windows from signup.** For example, use actions in the first seven days to predict return visits in week four. Match the windows to how often the product is used.
+2. **Include every eligible signup whose retention window has ended.** Don't limit the group to activated users. Report newer signups as pending, not churned.
+3. **Count only actions from the early window.** A week-four visit can't predict week-four retention.
+4. **Treat the best matches as hypotheses.** Show counts, uncertainty, and segments, then check them on a later group of signups.
+5. **Test the change.** Correlation doesn't show that pushing users to an action makes them stay. Run an experiment that measures later retention or paid conversion (see **ab-testing**).
+
+Amplitude's [Compass setup](https://amplitude.com/docs/analytics/charts/compass/compass-aha-moment) limits the early window (seven days by default), and its [interpretation guide](https://amplitude.com/docs/analytics/charts/compass/compass-interpret-1) explains why correlation isn't causation.
 
 **Examples by product type:**
 - Project management: Create first project + add team member
@@ -200,7 +210,7 @@ When recommending experiments, consider tests for:
 
 ## Task-Specific Questions
 
-1. What action most correlates with retention?
+1. Which early action predicts later retention, over what windows, and for which signups?
 2. What happens immediately after signup?
 3. Where do users currently drop off?
 4. What's your activation rate target?

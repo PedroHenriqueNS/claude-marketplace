@@ -142,7 +142,7 @@ Consider:
 ### Common Referral Fraud
 - Self-referrals (creating fake accounts)
 - Referral rings (groups referring each other)
-- Coupon sites posting referral codes
+- Unauthorized coupon distribution or attribution interception
 - Fake email addresses
 - VPN/device spoofing
 

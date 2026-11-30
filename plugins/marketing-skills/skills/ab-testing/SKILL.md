@@ -91,6 +91,11 @@ Per variant, for 95% confidence (two-sided) and 80% power. Lift is relative (3% 
 
 **For detailed sample size tables and duration calculations**: See [references/sample-size-guide.md](references/sample-size-guide.md)
 
+### Opt-In Elements: Measure the Exposed Group
+Some changes only affect visitors who use them, such as a video, calculator, or chat widget. Visitors who never reach them dilute the overall result. Choose one:
+- **Triggered analysis:** log the same trigger in both arms, such as the point where the play button comes into view (or would, in the control). Compare only visitors who reach it, and size the test for that group. Check that both arms reach it at similar rates. Don't filter on clicks, because the variant can change who clicks. Report the all-visitor effect too: a lift in the triggered group isn't a site-wide lift.
+- **No controlled test:** compare versions on engagement and viewer conversion. Call the result directional, not causal.
+
 ---
 
 ## Metrics Selection

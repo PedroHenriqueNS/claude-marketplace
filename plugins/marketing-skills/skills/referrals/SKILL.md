@@ -62,6 +62,14 @@ Gather this context (ask if not provided):
 
 ---
 
+## Can the Product Spread by Itself?
+
+Check this before paying for referrals. Products that people use together, or whose output others see (scheduling links, forms, shared documents), can carry the loop in normal use. Backend, internal, and competitive-advantage tools usually can't, so don't force it there.
+
+**For the diagnostic, the seven mechanisms (badges, exposure loops, embeds, and others), and reward presentation**: See [references/viral-mechanisms.md](references/viral-mechanisms.md)
+
+---
+
 ## Referral Program Design
 
 ### The Referral Loop
@@ -94,6 +102,8 @@ Trigger Moment → Share Action → Convert Referred → Reward → (Loop)
 **Double-sided rewards** (both parties): Higher conversion, win-win framing
 
 **Tiered rewards**: Gamifies referral process, increases engagement
+
+**Keep the combined reward inside target CAC**, after the other acquisition costs. Reward a milestone that shows value, such as a first paid month, instead of a signup.
 
 **For examples and incentive sizing**: See [references/program-examples.md](references/program-examples.md)
 
@@ -215,6 +225,16 @@ They get [their reward] too.
 ## Affiliate Programs
 
 **For detailed affiliate program design, commission structures, recruitment, and tools**: See [references/affiliate-programs.md](references/affiliate-programs.md)
+
+**To run one (cohort economics, partner activation, terms, reconciliation)**: See [references/affiliate-operations.md](references/affiliate-operations.md)
+
+Draft outreach, terms, and payout lists for review. Contacting partners, changing terms, and paying commissions each need the user's explicit approval, shown first.
+
+---
+
+## Review Programs
+
+For review requests, replies to reviews, reputation triage, or reusing testimonials (G2, Capterra, Trustpilot, Google), see [references/review-programs.md](references/review-programs.md). Platform rules differ, so read [references/review-platform-rules.md](references/review-platform-rules.md) before proposing any incentive or automation. Never ask only happy customers, and never tie a reward to a positive review.
 
 ---
 

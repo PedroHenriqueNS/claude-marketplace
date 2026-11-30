@@ -2,24 +2,35 @@
 
 Detailed reference for creating short-form video content on TikTok, Instagram Reels, and YouTube Shorts.
 
+## Contents
+- Video Hook Library
+- Scripting Template
+- Additional Video Structures
+- Visual Patterns
+- Audio Strategy
+- Posting Strategy (times, cadence, new accounts, finding a format, batching)
+- Analytics & Iteration
+
 ---
 
 ## Video Hook Library
 
+Use a hook only if it's true. Never invent a story or share private data to fit one.
+
 ### Curiosity Hooks (Best for engagement)
 
 **The "Secret" Formula:**
-- "The secret to [outcome] that nobody talks about"
-- "I found the hidden feature in [product/platform] that changes everything"
+- "One overlooked step that helps with [outcome]"
+- "I found a feature in [product/platform] that saves me [specific time/result]"
 - "I can't believe this actually works..."
 
 **The Unexpected Discovery:**
 - "I tried [thing] for 30 days and I was NOT expecting this"
 - "This completely changed how I think about [topic]"
-- "Nobody talks about this, but..."
+- "I didn't expect [specific finding] when I tried [thing]"
 
 **The Question:**
-- "Why does nobody talk about this?"
+- "Did you know [specific, sourced fact]?"
 - "Am I the only one who didn't know this?"
 - "The reason [common thing] doesn't work is..."
 
@@ -28,7 +39,7 @@ Detailed reference for creating short-form video content on TikTok, Instagram Re
 **The Promise:**
 - "How to [achieve outcome] in [specific timeframe]"
 - "[Number] [things] that will [benefit]"
-- "Everything you need to know about [topic] in 60 seconds"
+- "[Topic] in 60 seconds: the [N] things that matter"
 
 **The Hack/Shortcut:**
 - "[Outcome] hack that actually works"
@@ -36,7 +47,7 @@ Detailed reference for creating short-form video content on TikTok, Instagram Re
 - "If you're struggling with [problem], watch this"
 
 **The Warning:**
-- "Stop doing [common practice] — here's why"
+- "Stop doing [practice] if [condition]. Do [alternative]."
 - "[Number] mistakes that are killing your [results]"
 - "Why [thing you think is good] is actually hurting you"
 
@@ -45,7 +56,7 @@ Detailed reference for creating short-form video content on TikTok, Instagram Re
 **The Transformation:**
 - "3 months ago, I [bad state]. Today, I [good state]."
 - "Here's how I went from [before] to [after]"
-- "I used to think [old belief]. Then [event] changed everything."
+- "I used to think [old belief]. Then [specific event] happened."
 
 **The Failure:**
 - "I made a huge mistake with [topic]"
@@ -54,7 +65,7 @@ Detailed reference for creating short-form video content on TikTok, Instagram Re
 
 **The Journey:**
 - "So this just happened..."
-- "This changed everything for me"
+- "This cut my [task] from [X] to [Y]"
 - "Let me tell you about the time I [interesting situation]"
 
 ### Controversial Hooks (Best for comments)
@@ -190,13 +201,36 @@ Best for: Relatable content, humor, niche communities
 | Reels | 9 AM, 12 PM, 7-9 PM |
 | Shorts | 12-3 PM, 7-9 PM |
 
-### Frequency Recommendations
+### Frequency: Let Results Set the Pace
 
-| Goal | Minimum | Optimal |
-|------|---------|---------|
-| Growing | 1/day | 2-4/day |
-| Maintaining | 3/week | 1/day |
-| Testing | 2/week | 5/week |
+These stages are starting points, not platform rules. Adjust them to your own results and to what the team can sustain.
+
+| Stage | Cadence | Move on when |
+|-------|---------|--------------|
+| **Find a format** | 2-5 per week, up to 1 per day | Several posts in one format beat the account's own median views |
+| **Scale it** | Build up to 2-3 per day, only if quality holds | Median views and business results hold at the new pace |
+| **Maintain** | 3 per week to 1 per day | - |
+
+If views drop as you post more, slow down and change the format before you add volume.
+
+### Starting a New Account
+
+1. Use the real brand or creator identity, and state any affiliation in the bio.
+2. Spend a few days as a real viewer in your niche. Watch, follow accounts you want to follow, and comment only when you have something to add. This is research, not a way to trigger the algorithm. If you mention your product, say you're connected to it.
+3. Save links to formats you could adapt for your product.
+4. Start posting once you have a few ideas of your own.
+
+A person does all of this by hand. Never automate engagement, buy accounts or followers, join engagement pods, or run extra accounts that look unrelated. Paid creators disclose the relationship clearly.
+
+### Finding a Format That Works
+
+A **format** is a video's repeatable shape: its hook style, structure, visuals, and how the product appears. Finding one can take many posts.
+
+1. **Start from your saved examples** (see [reverse-engineering.md](reverse-engineering.md)). Use your own idea, footage, and words, never someone else's clip or script.
+2. **Make the product relevant** to the video, or the natural next step after it.
+3. **Log each test:** date, account, format, hook, views at 48 hours, watch time, comments, link clicks, and signups that day.
+4. **Judge it by business results as well as views.** Compare posts of the same age. Same-day signups don't prove a video caused them, so use tagged links too, with no personal data in the tags, and ask "How did you hear about us?" at signup.
+5. **Post more of what works,** and keep testing new formats for when it fades.
 
 ### Batch Creation Workflow
 

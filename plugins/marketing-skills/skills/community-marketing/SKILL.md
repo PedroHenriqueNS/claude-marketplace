@@ -59,6 +59,12 @@ Design for the flywheel from day one. Every decision should ask: *Does this acce
 
 ---
 
+## Community Model and Stage
+
+Before you pick tactics, choose the community's main job and match your effort to its size. Read [references/community-models.md](references/community-models.md) when the user asks what kind of community to build, or how the owner's role should change as it grows.
+
+---
+
 ## Playbooks by Goal
 
 ### Launching a Community from Zero

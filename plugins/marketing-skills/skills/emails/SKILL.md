@@ -35,6 +35,22 @@ Before creating a sequence, understand:
 
 ---
 
+## Choose a Reference
+
+Read the one that fits before you draft or audit. Use more than one when you're planning a flow and writing its emails:
+
+| Task | Read |
+|---|---|
+| Plan a welcome, nurture, re-engagement, or onboarding flow | [sequence-templates.md](references/sequence-templates.md) |
+| Find missing lifecycle emails or audit a program | [email-types.md](references/email-types.md) |
+| Write or edit emails, CTAs, or personalization, or plan tests | [copy-guidelines.md](references/copy-guidelines.md) |
+
+If the context file has a **Learnings** section, use its active lessons, and don't present ideas already tested as new. It's fine if there isn't one.
+
+This skill creates drafts. **An agent never sends, enrolls contacts, or launches or resumes a flow; the user does.** Other changes in a live email tool need the user's approval of that exact change, shown first.
+
+---
+
 ## Core Principles
 
 ### 1. One Email, One Job
@@ -94,7 +110,7 @@ Consider:
 - Question: "Still struggling with X?"
 - How-to: "How to [achieve outcome] in [timeframe]"
 - Number: "3 ways to [benefit]"
-- Direct: "[First name], your [thing] is ready"
+- Direct: "[First name], your [thing] is ready" (only if it is)
 - Story tease: "The mistake I made with [topic]"
 
 ### Preview Text
@@ -227,6 +243,8 @@ Key emails:
 - First-person (I/we) and second-person (you)
 - Active voice
 - Read it out loud—does it sound human?
+- Make the subject line honest. No fake "Re:" or "Fwd:", and no promise the email doesn't keep
+- Remove AI tells, such as "It's not X, it's Y" and questions you answer yourself. Check **copywriting**, `references/ai-tells.md`
 
 ### Length
 - 50-125 words for transactional

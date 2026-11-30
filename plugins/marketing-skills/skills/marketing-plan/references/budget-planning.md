@@ -29,8 +29,11 @@ Business at $1M ARR, 5% allocation:
 - Annual marketing budget: **$50,000**
 - Blended CAC: $100 → can acquire **500 new customers**
 - ARPC: $50/mo → adds **$300K** to ARR
-- Account for 15% annual churn → 85% × $300K = **+$255K net new ARR**
-- End-of-year goal: **$1.255M ARR**
+- Assume that 85% of revenue is retained from both the starting base and new customers, with no expansion or reactivation. This is an example, not a forecast.
+- Retained starting ARR: 85% × $1M = **$850K**
+- Retained new-customer ARR: 85% × $300K = **$255K**
+- Net change: $255K − $150K lost from the starting base = **+$105K ARR**
+- End-of-year goal under these assumptions: **$1.105M ARR**
 
 ### The math (Aggressive example)
 
@@ -39,7 +42,7 @@ Business at $1M ARR, 40% allocation:
 - Annual marketing budget: **$400,000**
 - Blended CAC: $100 → can acquire **4,000 new customers**
 - ARPC: $50/mo → adds **$2.4M** to ARR
-- End-of-year goal: **$3.4M ARR**
+- With the same 85% example: $850K retained starting ARR + $2.04M retained new-customer ARR = **$2.89M year-end ARR**. Reaching $3.4M would need no revenue loss in either group.
 
 ### Two keys to making this method work
 
@@ -59,32 +62,44 @@ You start with the revenue goal and work backward through the unit economics to 
 ### The formula
 
 ```
-Marketing budget = [(New ARR / (ARPC × 12)) × CAC] / annual retention rate
+Retained starting ARR = Starting ARR × Existing-base net revenue retention
+Required retained new-customer ARR = max(0, Target ending ARR − Retained starting ARR)
+New customers = ceil(Required retained new-customer ARR / (ARPC × 12 × New-customer retention))
+Acquisition budget = New customers × CAC
 ```
+
+ARPC is monthly. Use revenue retention; customer (logo) retention only matches it if all customers are worth the same. Net revenue retention can already include expansion and contraction, so don't add them again. New customers have less time to churn before year end, so base their retention on when they join. If the retained base already meets the target, this formula needs no new customers. ChartMogul's [MRR movements report](https://help.chartmogul.com/article/158-chart-mrr-movements) shows the same split between new business, expansion, contraction, and churn.
 
 ### Worked example: $1M ARR → $2M ARR
 
-Step 1 — How much new ARR per customer?
-ARPC × 12 = $50 × 12 = **$600 ARR per new customer**
+Example assumptions: $50 monthly ARPC, $100 CAC, 85% revenue retention for both the existing base and new customers, and no expansion or reactivation.
 
-Step 2 — How many new customers do we need?
-$1,000,000 / $600 = **1,667 new customers**
+Step 1 — How much starting ARR remains?
+$1,000,000 × 0.85 = **$850,000**
 
-Step 3 — What's the raw acquisition cost?
-1,667 × $100 CAC = **$166,700**
+Step 2 — How much retained ARR must new customers add?
+$2,000,000 − $850,000 = **$1,150,000**. This replaces the $150K lost from the base and adds the $1M net increase.
 
-Step 4 — Account for churn (15% annual = 85% retention)
-$166,700 / 0.85 = **$196,118** (round to **$200K**)
+Step 3 — How much year-end ARR does each new customer add?
+$50 × 12 × 0.85 = **$510**
+
+Step 4 — How many customers, and at what cost?
+ceil($1,150,000 / $510) = **2,255 new customers**
+2,255 × $100 = **$225,500**, before the buffer below.
+
+Check: $850,000 + 2,255 × $510 = **$2,000,050 year-end ARR**. Budgeting only for the $1M increase misses the target, because it leaves out losses from existing customers.
 
 When someone asks how you got to the budget, walk them through the four steps. It's defensible.
 
 ### Why this formula and not something simpler
 
-The four steps each correspond to a real economic reality:
-- Step 1 converts MRR-language into the ARR-language a board talks in
-- Step 2 names the customer count, which is what the funnel actually has to deliver
-- Step 3 anchors the budget in the cost of acquisition
-- Step 4 acknowledges that churned customers don't count toward net new ARR, so the budget needs to cover the gap
+Each step answers a separate question:
+- Step 1 counts what the current base keeps
+- Step 2 finds the ARR gap, including losses to replace
+- Step 3 converts monthly revenue per customer into the ARR kept at year end
+- Step 4 gives the customer count the funnel must deliver, and its acquisition cost
+
+Keep existing-base and new-customer retention separate, so replacement revenue isn't left out or counted twice.
 
 ### Required buffer
 
@@ -155,7 +170,7 @@ What's not actionable: trying to forecast traffic, pipeline, retention curves, c
 | Section | What to include |
 |---|---|
 | **3 (Current state)** | Current monthly marketing spend broken down by line (paid, tools, content, headcount, retainers). Compute current %-of-ARR allocation. |
-| **8 (Revenue)** | The unit-economics table (CAC, ARPC, churn) that feeds whichever budget method you're using. |
+| **8 (Revenue)** | The unit-economics table (CAC, ARPC, starting and target ARR, existing-base NRR, new-customer revenue retention, churn) that feeds whichever budget method you're using. |
 | **10 (12-month outlook)** | Apply Method 1 or Method 2 to derive the 12-month budget and the resulting revenue goal. Anchor against the 3-3-2-2-2 rule if Series A+ and VC-backed. |
 | **11 (Ops stack)** | Show the budget allocation across the AARRR stages — what % to Acquisition, Activation, etc. The ops-stack mapping informs which line items grow when the next funding tier unlocks. |
 | **13 (Open decisions)** | If CAC is unknown or contested, flag it as the highest-impact open decision — every other number depends on it. |

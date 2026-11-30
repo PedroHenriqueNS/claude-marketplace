@@ -5,6 +5,15 @@ description: "When the user wants to optimize, improve, or increase conversions 
 
 # Conversion Rate Optimization (CRO)
 
+## Reference Routing
+
+Load the matching reference before recommending changes in these areas. Use the page analysis below for the initial diagnosis; references supply the detailed recommendations.
+
+| User intent | Load | Covers |
+|---|---|---|
+| Lead, contact, demo, or quote form abandonment; fields, validation, mobile forms | [form.md](references/form.md) | Field decisions, form layouts, errors, trust, measurement, and form-specific experiments |
+| Experiment ideas for a homepage, pricing, demo, landing, feature, or resource page | [experiments.md](references/experiments.md) | Hypotheses organized by page type and cross-page tests; use **ab-testing** for test design and measurement |
+
 ## Initial Assessment
 
 **Check for product marketing context first:**
@@ -183,3 +192,5 @@ When recommending experiments, consider tests for:
 ## Form Optimization
 
 For detailed form CRO guidance — including field optimization, multi-step forms, error handling, and form-specific experiments — see [references/form.md](references/form.md).
+
+If company-data lookup decides what happens after a form, see **revops** (`references/inbound-routing.md`). Keep every valid submission, limit the wait, and offer a useful next step when the lookup fails or is unclear.

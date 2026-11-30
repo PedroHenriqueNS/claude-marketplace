@@ -65,6 +65,16 @@ Price should be based on value delivered, not cost to serve:
 
 ---
 
+## Setting a First Price
+
+With no pricing data yet, choose a price you can learn from:
+1. **Set the bounds.** Work out cost to serve, the next best alternative, and the value the buyer gets.
+2. **Pick an order of magnitude** that fits the buyer and the sales effort. About $10/month (individual), $100 (team), or $1,000 (sales-assisted) are starting guesses to test. They aren't benchmarks.
+3. **Don't use a very low price just to avoid objections.** Signups at $9 don't show that anyone will pay $90, and large increases are hard later.
+4. **Decide what to measure:** paid conversion, reasons for lost deals, retention, and margin. Set a review date. Keep the terms clear and honor the price each customer accepted.
+
+---
+
 ## Value Metrics
 
 ### What is a Value Metric?
@@ -93,6 +103,8 @@ The value metric is what you charge for—it should scale with the value custome
 Ask: "As a customer uses more of [metric], do they get more value?"
 - If yes → good value metric
 - If no → price doesn't align with value
+
+**To choose how to charge on it (flat, usage, tier, seat, feature, credit, outcome, or hybrid)**: See [references/pricing-models.md](references/pricing-models.md)
 
 ---
 
@@ -163,6 +175,16 @@ Identifies which features customers value most:
 3. **Tied to value** — Raise price but add features
 4. **Plan restructure** — Change plans entirely
 
+### Rolling Out an Increase
+
+1. **Start with new customers.** Compare conversion, margin, and early retention with the old price. This doesn't show how existing customers will react.
+2. **Price the grandfathering.** A customer on $50/month instead of $250 is a $2,400/year gap at list price, before any churn. Decide whether the old price is permanent or ends on a stated date, and keep any promise already made.
+3. **Check contracts and local rules** on notice, consent, and renewals before changing anyone's price.
+4. **Move existing customers in small groups.** Set stop rules for churn and support volume, and wait for a renewal cycle before expanding.
+5. **Explain the change early:** the reason, date, new price, and options, including how to cancel.
+
+Prepare the plan and drafts. Changing live prices or messaging customers needs the user's explicit approval, shown first.
+
 ---
 
 ## Pricing Page Best Practices
@@ -186,6 +208,8 @@ Identifies which features customers value most:
 - **Decoy effect:** Middle tier should be best value
 - **Charm pricing:** $49 vs. $50 (for value-focused)
 - **Round pricing:** $50 vs. $49 (for premium)
+
+**To audit a live pricing page for clarity and whether AI assistants can read it**: See [references/pricing-page-teardown.md](references/pricing-page-teardown.md)
 
 ---
 

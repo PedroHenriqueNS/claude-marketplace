@@ -106,7 +106,7 @@
 - Document learnings
 
 ### Metrics to Track
-- Open rate (benchmark: 20-40%)
+- Open rate (unreliable: Apple Mail Privacy Protection can load images whether or not someone opens the email. Follow the trend for one audience, don't compare it with a benchmark, and don't use opens to choose a winner, trigger an email, or remove a subscriber. Use clicks, replies, or conversions)
 - Click rate (benchmark: 2-5%)
 - Unsubscribe rate (keep under 0.5%)
 - Conversion rate (specific to sequence goal)

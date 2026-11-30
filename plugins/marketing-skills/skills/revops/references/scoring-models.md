@@ -54,6 +54,8 @@ Detailed scoring templates, example models by business type, and calibration gui
 
 ## Implicit Scoring Template (Engagement)
 
+**Set email-open points to 0 unless your own test shows they help.** Apple Mail Privacy Protection can load images even when nobody opens the email. The open points below are only examples.
+
 ### High-Intent Signals
 
 | Signal | Points | Decay |
@@ -213,11 +215,17 @@ Detailed scoring templates, example models by business type, and calibration gui
 
 ### Setting the Initial Threshold
 
-1. **Pull closed-won data** from the last 6-12 months
-2. **Retroactively score** each deal using your new model
-3. **Find the natural breakpoint** — what score separated wins from losses?
-4. **Set threshold** just below where 80% of closed-won deals would have scored
-5. **Validate** against closed-lost — if many closed-lost score above threshold, tighten criteria
+1. **Choose the decision and the outcome first.** For example: at the first qualification review, predict whether a lead will become a customer within 90 days. Match the period to your sales cycle. Include **every eligible lead**, even those that never became MQLs, and both wins and losses. Keep open leads separate until the full period has passed. At the end, count eligible leads that didn't buy as non-wins.
+2. **Use only what you knew at that moment.** Today's CRM values and a lead's full history aren't a record of the past. Leave out anything that happened, or reached the CRM, after the decision: later stages, the result, onboarding, or inviting teammates. Product activity from before the decision is fine. If you don't have those past values, start saving them now. Until then, call the historical test incomplete.
+3. **Split the leads by time before choosing any points.** Use earlier leads to set points and thresholds, and save a later group for testing. Every outcome used for training must have been **known before the first decision in the test group**. Keep related contacts and deals from the same account in one group. Freeze the rule before testing, and never tune it on the test results. See scikit-learn's guide to [data leakage](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage).
+4. **Choose a threshold based on cost and sales capacity**, using only the earlier leads. Compare precision (wins among flagged leads), recall (flagged wins among all wins), false positives, missed wins, and workload with the current rule. Finding 80% of wins isn't enough: you may also be sending sales many leads that won't buy.
+5. **Test the frozen rule on the later group**, and compare it with the current rule on the same leads. Report the dates, decision point, outcome period, number of eligible leads and known outcomes, precision, recall, false positives, missed wins, and cost. Show your assumptions. If the group is small or incomplete, the result is inconclusive. Even a good historical score doesn't prove the rule adds revenue. Run a pilot with monitoring and a way to undo it.
+
+**No usable history?** Use the matching example model and threshold above as an **untested pilot**. Adjust the threshold to what sales can handle, and review a sample of leads below it to look for missed ones. Save what you knew at each decision and what happened later. Then follow the steps above.
+
+**Example (illustrative):** 200 leads include 20 wins. The rule flags 50 leads, including 15 wins. Precision is 15 ÷ 50 = **30%**, recall is 15 ÷ 20 = **75%**, there are 35 false positives, and 5 wins are missed.
+
+**Data leakage example (illustrative):** a lead has 20 points when it's qualified. After becoming a customer, it earns 20 for onboarding and 25 for inviting a teammate. Today's score is 65, above a 60-point threshold, but its score at the decision was only 20. The other 45 points don't prove the rule would have found this customer.
 
 ### Calibration Cadence
 
@@ -229,14 +237,16 @@ Detailed scoring templates, example models by business type, and calibration gui
 
 ### Calibration Steps
 
-1. **Pull MQL-to-closed data** for the calibration period
-2. **Compare scored MQLs vs. actual outcomes:**
-   - High score + closed-won = correctly scored
-   - High score + closed-lost = possible false positive (tighten)
-   - Low score + closed-won = possible false negative (loosen)
-3. **Adjust weights** based on which attributes actually correlated with wins
-4. **Adjust threshold** if MQL volume is too high (raise) or too low (lower)
-5. **Document changes** and communicate to sales team
+1. **Rebuild the full group of eligible leads**, using only what you knew at each decision and outcomes whose full period has passed. Include leads below the threshold. If you look only at MQLs, you can't see which wins you missed.
+2. **Compare results with the current rule on the same leads:**
+   - High score + win = correctly flagged
+   - High score + no win = false positive
+   - Low score + win = missed win
+   - Low score + no win = correctly left out
+   - Report precision, recall, sales workload, and group sizes.
+3. **Suggest new points or thresholds using only the earlier group.** Before blaming the market, check for missing history, changed definitions, and outcomes that aren't known yet. If the number of MQLs changes, raise or lower the threshold only after checking precision, recall, and sales capacity.
+4. **Test the new version on a new, later group** before using it. Once a test group affects a choice, use it only for development, and save a new group for the next test.
+5. **Save each version and the reasons for changes:** dates, cutoff rules, points, threshold, results, owner, and how to undo it. Get approval, tell sales, and monitor the pilot.
 
 ### Warning Signs Your Model Needs Recalibration
 

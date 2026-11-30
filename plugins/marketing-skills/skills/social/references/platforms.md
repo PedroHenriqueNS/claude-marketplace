@@ -75,11 +75,10 @@ Detailed strategies for each major social platform.
 - Use visuals to stop the scroll
 
 **Algorithm tips:**
-- Replies and quote tweets build authority
-- Threads keep people on platform (rewarded)
-- Images and video get more reach
-- Engagement in first 30 min matters
-- Twitter Blue/Premium may boost reach
+- Ranking uses each viewer's predicted actions, including replies, quotes, shares, and follows, not raw like counts
+- Predicted mutes, blocks, reports, and "not interested" lower a post's score, so skip engagement bait
+- When several of your posts are candidates for the same feed, each one after the first scores lower
+- For sources, dates, and what this means for your posts, see [x-algorithm.md](x-algorithm.md)
 
 ---
 
@@ -123,7 +122,7 @@ Detailed strategies for each major social platform.
 
 **Best for:** Brand awareness, younger audiences, viral potential
 **Audience:** 16-34, entertainment-focused
-**Posting frequency:** 1-4x per day
+**Posting frequency:** 2-5x/week to find a format, then follow the [cadence table](short-form-video.md#frequency-let-results-set-the-pace)
 **Best times:** 7-9am, 12-3pm, 7-11pm
 
 **What works:**

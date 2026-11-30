@@ -2,6 +2,8 @@
 
 Platform-specific workflow recipes for HubSpot, Salesforce, scheduling tools, and cross-tool automation.
 
+**These are designs, not permission to run them.** The user approves each workflow's exact trigger, records, and actions, tests it, and turns it on. **An agent never sends, enrolls, launches, or resumes.** Automatic emails need the right permission for each message. **No workflow may enroll cold prospects.** After checking the law, list, and every merged message, the user may launch their own cold email sequence (**cold-email**). Every workflow that sends email must check the suppression list first and stop on replies and opt-outs. Service emails can't include a sales pitch.
+
 ## HubSpot Workflow Recipes
 
 ### 1. MQL Alert and Assignment
@@ -13,9 +15,9 @@ Platform-specific workflow recipes for HubSpot, Salesforce, scheduling tools, an
 2. Send internal email notification to contact owner with lead context
 3. Create task: "Follow up with [Contact Name]" — due in 4 hours
 4. Send Slack notification to #sales-alerts channel
-5. Enroll in "MQL Follow-Up" sequence (if using HubSpot Sequences)
+5. Enroll in "MQL Follow-Up" sequence (if using HubSpot Sequences): only inbound leads with permission for these emails, never outbound contacts
 **Outcome:** Every MQL gets assigned instantly with a clear SLA
-**Notes:** Set enrollment criteria to exclude leads already owned by a rep
+**Notes:** Exclude the following from the whole workflow: outbound contacts, leads already owned by a rep, anyone with a booked meeting or an open conversation, and suppressed contacts
 
 ---
 
@@ -26,8 +28,8 @@ Platform-specific workflow recipes for HubSpot, Salesforce, scheduling tools, an
 **Actions:**
 1. Send internal email to contact owner: "SLA warning: [Contact Name] has not been contacted"
 2. If still no activity after 24 hours → send alert to sales manager
-3. If still no activity after 48 hours → reassign contact owner via rotation
-4. Create task for new owner: "Urgent: Contact [Contact Name] — reassigned due to SLA breach"
+3. If still no activity after 48 hours → reassign contact owner via rotation only under an agreed reassignment rule; otherwise alert the manager and keep the owner (see [inbound-routing.md](inbound-routing.md))
+4. If reassigned, create task for new owner: "Urgent: Contact [Contact Name] — reassigned due to SLA breach"
 **Outcome:** No MQL goes unworked for more than 48 hours
 **Notes:** Exclude contacts where last activity type is "Call" or "Meeting" (already engaged)
 
@@ -43,7 +45,7 @@ Platform-specific workflow recipes for HubSpot, Salesforce, scheduling tools, an
 3. Suppress from marketing nurture workflows
 4. Trigger MQL Alert workflow (recipe #1)
 **Outcome:** Leads automatically promote to MQL when they hit the scoring threshold
-**Notes:** Add suppression list for existing customers and competitors
+**Notes:** Add suppression list for existing customers, competitors, and opt-outs. Inbound leads only; outbound contacts keep their own stages
 
 ---
 
@@ -54,7 +56,7 @@ Platform-specific workflow recipes for HubSpot, Salesforce, scheduling tools, an
 **Actions:**
 1. Send internal email to contact owner with meeting details
 2. Update contact property "Last Meeting Booked" to current date
-3. If lifecycle stage is "Lead" → update to "MQL"
+3. If an inbound contact's lifecycle stage is "Lead" → update to "MQL". Outbound contacts keep their own stages. Don't start recipe #1: they've already booked
 4. Create task: "Prepare for meeting with [Contact Name]" — due 1 hour before meeting
 5. Send Slack notification to #meetings channel
 **Outcome:** AEs are prepared for every meeting with full context
@@ -71,7 +73,7 @@ Platform-specific workflow recipes for HubSpot, Salesforce, scheduling tools, an
 2. Set "Customer Since" date to current date
 3. Assign contact owner to CS team member (based on segment/territory)
 4. Create task for CS: "Schedule kickoff call with [Company Name]" — due in 2 business days
-5. Enroll contact in "Customer Onboarding" email sequence
+5. Enroll contact in "Customer Onboarding" email sequence (service emails only; marketing emails need permission)
 6. Send internal notification to CS manager
 7. Remove from all sales sequences
 **Outcome:** Seamless handoff from sales to customer success
@@ -96,13 +98,13 @@ Platform-specific workflow recipes for HubSpot, Salesforce, scheduling tools, an
 ### 7. Recycled Lead Nurture Re-Entry
 
 **Name:** MQL Recycling to Nurture
-**Trigger:** Contact property "Sales Rejection Reason" is known (any value)
+**Trigger:** Contact property "Sales Rejection Reason" is a code the team chose for nurture. Leave out "do not recycle" codes and anyone who said no or opted out
 **Actions:**
 1. Update lifecycle stage to "Recycled"
 2. Reset engagement score to baseline (keep fit score)
-3. Enroll in "Recycled Lead Nurture" sequence (lower frequency)
+3. Enroll in "Recycled Lead Nurture" sequence (lower frequency): only inbound leads with permission for these emails, never outbound contacts
 4. Set "Recycle Date" to current date
-5. Set re-enrollment trigger: if HubSpot Score exceeds threshold again, re-trigger MQL workflow
+5. Set re-enrollment trigger: if HubSpot Score exceeds threshold again, re-trigger MQL workflow, after checking its exclusions and permission again
 **Outcome:** Rejected leads get a second chance without clogging the pipeline
 **Notes:** Track recycled-to-MQL conversion rate as a separate metric
 
@@ -115,7 +117,7 @@ Platform-specific workflow recipes for HubSpot, Salesforce, scheduling tools, an
 **Actions:**
 1. Filter contacts: lifecycle stage is "SQL" or "Opportunity" AND had website activity in last 24 hours
 2. Send digest email to each contact owner with their leads' activity
-3. Include: pages visited, content downloaded, emails opened/clicked
+3. Include only activity you may lawfully track and your privacy notice covers: pages visited, content downloaded, emails clicked (opens are unreliable)
 **Outcome:** Sales reps start each day knowing which leads are active
 **Notes:** Only include leads with meaningful activity (exclude single homepage visits)
 
@@ -143,7 +145,7 @@ Platform-specific workflow recipes for HubSpot, Salesforce, scheduling tools, an
 **Flow steps:**
 1. Get Records: Leads where Status = "MQL" AND LastActivityDate < TODAY - 1
 2. Decision: Is lead older than 48 hours with no activity?
-   - YES → Reassign to next rep, create urgent task, alert manager
+   - YES → Alert manager and create urgent task; reassign to next rep only under an agreed reassignment rule
    - NO → Send reminder email to current owner
 **Notes:** Pair with Process Builder for real-time alerts on initial assignment
 
@@ -158,7 +160,7 @@ Platform-specific workflow recipes for HubSpot, Salesforce, scheduling tools, an
    - **Discovery:** Create task "Complete discovery questionnaire"
    - **Demo:** Create task "Prepare demo environment"
    - **Proposal:** Create task "Send proposal" + alert deal desk if ACV > $25K
-   - **Closed Won:** Trigger CS handoff (create Case, assign CS owner, send welcome email)
+   - **Closed Won:** Trigger CS handoff (create Case, assign CS owner, send service-only welcome email)
    - **Closed Lost:** Create task "Log loss reason" + add to win/loss analysis report
 
 ### 4. Stale Deal Detection (Salesforce Flow)
@@ -191,7 +193,7 @@ Platform-specific workflow recipes for HubSpot, Salesforce, scheduling tools, an
 2. Match invitee email to CRM contact
 3. If contact exists → assign meeting to contact owner (override round-robin if owned)
 4. If new contact → create lead, assign via routing rules, log meeting
-5. Set lifecycle stage to MQL (meeting = high intent)
+5. For inbound leads, set lifecycle stage to MQL (meeting = high intent) without starting MQL outreach; outbound contacts keep their own stages
 
 ### SavvyCal Setup
 
@@ -204,7 +206,7 @@ Platform-specific workflow recipes for HubSpot, Salesforce, scheduling tools, an
 1. Create team scheduling link with priority rules
 2. Webhook on booking → Zapier/Make → CRM
 3. Match or create contact, assign owner, create task
-4. Send confirmation with meeting prep materials
+4. Send confirmation with prep materials for that meeting only
 
 ### Meeting Routing by Criteria
 
@@ -226,7 +228,7 @@ Booking form submitted
 1. Wait 30 minutes after scheduled meeting time
 2. Check: Was a call or meeting logged?
    - YES → No action
-   - NO → Send "Sorry we missed you" email to prospect
+   - NO → Draft a "Sorry we missed you" email for the owner to review and send
 3. Create task: "Reschedule with [Contact Name]" — due next business day
 4. If second no-show → flag contact and alert manager
 
@@ -239,7 +241,7 @@ Booking form submitted
 **Trigger:** New form submission (Typeform, HubSpot, Webflow)
 **Actions:**
 1. Create/update contact in CRM
-2. Enrich with Clearbit (if available)
+2. Enrich with the team's approved provider (if available). If enrichment fails, keep the lead
 3. Post to Slack #new-leads with enriched data
 4. Create task in project management tool (Asana, Linear)
 
@@ -248,7 +250,7 @@ Booking form submitted
 **Trigger:** New Calendly/SavvyCal booking
 **Actions:**
 1. Find or create CRM contact
-2. Update lifecycle stage to MQL
+2. For inbound leads, update lifecycle stage to MQL without starting MQL outreach; outbound contacts keep their own stages
 3. Send prep email to assigned rep (include CRM link, LinkedIn profile, recent activity)
 4. Create pre-meeting task
 
@@ -258,7 +260,7 @@ Booking form submitted
 **Actions:**
 1. Create customer record in CS tool (Vitally, Gainsight, ChurnZero)
 2. Add to onboarding project template
-3. Send welcome email via email tool
+3. Send service-only welcome email via email tool
 4. Create Slack channel: #customer-[company-name]
 5. Notify CS team in Slack
 
@@ -267,8 +269,8 @@ Booking form submitted
 **Trigger:** CRM lead score crosses MQL threshold
 **Actions:**
 1. Update marketing automation platform status
-2. Add to retargeting audience (Facebook, Google Ads)
-3. Trigger SDR outreach sequence
+2. Propose an audience update; upload only contacts with the required ad permission, after approval of that upload
+3. Create a task for a person to review outreach; don't enroll or send
 4. Log event in analytics (Mixpanel, Amplitude)
 
 ### 5. SLA Breach → Multi-Channel Alert
@@ -278,7 +280,7 @@ Booking form submitted
 1. Send Slack DM to rep
 2. Send email to rep
 3. If 2+ hours overdue → Slack DM to manager
-4. If 4+ hours overdue → reassign in CRM (via webhook back to CRM)
+4. If 4+ hours overdue → reassign in CRM (via webhook back to CRM) only under an agreed reassignment rule; otherwise escalate to the manager
 
 ### 6. Weekly Pipeline Digest
 

@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "We need a 2-minute product demo video for our SaaS homepage. What's the fastest way to produce it?",
-      "expected_output": "Should check for product-marketing.md first. Should walk through the Product Demo Video workflow: script the key features and value props (cross-reference copywriting skill), screen record the product flow, programmatic overlay with Hyperframes or Remotion for titles/callouts/transitions, optional AI B-roll with Veo/Runway for establishing shots, voiceover via recording or AI avatar (HeyGen) for narration, export at platform-appropriate specs (16:9 for homepage). Should recommend Hyperframes for agent-friendliness (plain HTML, no React DSL). Should remind: don't use AI for product UI screens (models hallucinate UI) — use real screen recording. Should mention captions are essential (85% of social video watched without sound — applies to homepage too).",
+      "expected_output": "Should check for product-marketing.md first. Should walk through the Product Demo Video workflow: script the key features and value props (cross-reference copywriting skill), screen record the product flow, programmatic overlay with Hyperframes or Remotion for titles/callouts/transitions, optional AI B-roll with Veo/Runway for establishing shots, voiceover via recording or AI avatar (HeyGen) for narration, export at platform-appropriate specs (16:9 for homepage). Should compare Hyperframes and Remotion for the overlays, based on the team's stack. Should remind: don't use AI for product UI screens (models hallucinate UI) — use real screen recording. Should mention captions are essential (85% of social video watched without sound — applies to homepage too).",
       "assertions": [
         "Checks for product-marketing.md",
         "Walks through Product Demo workflow steps",
@@ -18,10 +18,10 @@
     {
       "id": 2,
       "prompt": "We want to make weekly product update videos. About 60 seconds each. Don't want to be on camera. Recommend a setup.",
-      "expected_output": "Should recommend an AI avatar workflow given recurring weekly cadence and no-camera preference. Should recommend HeyGen specifically: best lip-sync, has an MCP server (so agents can generate videos directly), 230+ avatars, 140+ languages, Creator plan supports unlimited 5-minute videos. Should explain custom avatars (upload 2-5 min of yourself for a digital twin) as an option for brand consistency. Should outline the recurring pipeline: script written from product context, HeyGen generates avatar video, optional programmatic overlay with Hyperframes for UI screenshots/callouts, export and distribute. Should mention this is exactly the case where AI avatars shine vs other approaches (recurring content, multilingual versions, personalized outreach at scale). Should warn: if authentic founder content matters more than scale, film yourself instead.",
+      "expected_output": "Should recommend an AI avatar workflow given recurring weekly cadence and no-camera preference. Should compare HeyGen with another avatar tool such as Synthesia, mention HeyGen's MCP server, and say paid plans are metered in credits, with current limits to check on the pricing page. Should explain custom avatars, made only with the person's consent, as an option for brand consistency. Should outline the recurring pipeline: script written from product context, the chosen tool generates the avatar video, optional programmatic overlay with Hyperframes for UI screenshots/callouts, export and distribute. Should mention this is exactly the case where AI avatars shine vs other approaches (recurring content, multilingual versions, personalized outreach at scale). Should warn: if authentic founder content matters more than scale, film yourself instead.",
       "assertions": [
         "Recommends AI avatar approach",
-        "Names HeyGen specifically",
+        "Compares HeyGen with at least one alternative",
         "Mentions HeyGen MCP server for agents",
         "Mentions custom avatars option",
         "Identifies as a recurring use case",
@@ -32,7 +32,7 @@
     {
       "id": 3,
       "prompt": "I want to generate a 10-second clip of a person typing on a laptop in a coffee shop for our landing page. Which AI tool?",
-      "expected_output": "Should apply the AI Video Generation model comparison. Should recommend Veo 3 for highest quality with synced audio, Runway Gen-4 for motion control and temporal consistency (~10 sec/gen sweet spot), or Kling 3.0 for lower-cost volume production. Should give a structured video prompt example following Subject + Action + Camera + Style + Mood pattern: 'A close-up shot of hands typing on a laptop keyboard in a cozy coffee shop, shallow depth of field, warm afternoon lighting through a window, camera holds steady, cinematic color grading, 4K.' Should warn about common mistakes: too vague, ignoring camera movement, forgetting style, requesting readable text. Should not recommend Sora 2, whose API shut down on September 24, 2026. Should note that Veo clips run up to 8 seconds, so a 10-second clip needs another model or joined clips.",
+      "expected_output": "Should apply the AI Video Generation model comparison. Should compare current models by clip length, audio, references, and dated price, and say limits change, so check the vendor's docs. Should not present one model as the best without a reason from the brief. Should give a structured video prompt example following Subject + Action + Camera + Style + Mood pattern: 'A close-up shot of hands typing on a laptop keyboard in a cozy coffee shop, shallow depth of field, warm afternoon lighting through a window, camera holds steady, cinematic color grading, 4K.' Should warn about common mistakes: too vague, ignoring camera movement, forgetting style, requesting readable text. Should not recommend Sora 2, whose API shut down on September 24, 2026. Should note that Veo clips run up to 8 seconds, so a 10-second clip needs another model or joined clips.",
       "assertions": [
         "Compares Veo, Runway, and Kling",
         "Provides structured video prompt example",
@@ -73,13 +73,13 @@
     {
       "id": 6,
       "prompt": "Should I use Hyperframes or Remotion for programmatic video?",
-      "expected_output": "Should compare the two based on the When to Pick Which table. Should recommend Hyperframes if: agent-driven (plain HTML/CSS, no React DSL — AI models generate better HTML than React components), minimal learning curve, basic animation needs, local rendering is fine, want Apache 2.0 license. Should recommend Remotion if: already a React shop, need complex animations (Spring, interpolate), need large-scale batch rendering via Lambda for AWS scale, can handle the React + Remotion API learning curve, comfortable with the company license for commercial use. Should note Hyperframes is from HeyGen and LLM-native by design. Should ask about the user's tech stack and animation complexity to recommend a final choice.",
+      "expected_output": "Should compare the two based on the When to Pick Which table. Should say Hyperframes fits teams that prefer plain HTML/CSS and an Apache 2.0 license. Should say Remotion fits React teams, and that its license terms depend on the company. Should note Hyperframes is from HeyGen, and get approval before any npx command downloads code. Should ask about the user's tech stack and animation complexity to recommend a final choice.",
       "assertions": [
         "Compares the two with the When to Pick Which table",
         "Notes Hyperframes uses plain HTML/CSS",
         "Notes Remotion supports Lambda for scale",
-        "Mentions Apache 2.0 vs company license",
-        "Recommends Hyperframes for agent-driven workflows",
+        "Compares Apache 2.0 with Remotion's license terms",
+        "Bases the recommendation on the user's stack and needs",
         "Asks about stack or animation needs"
       ],
       "files": []

@@ -42,6 +42,8 @@ When asked for marketing ideas:
 
 **For the complete list with descriptions**: See [references/ideas-by-category.md](references/ideas-by-category.md)
 
+**Before recommending a stunt or guerrilla campaign (#120-121), or direct mail**: Read [references/guerrilla-marketing.md](references/guerrilla-marketing.md) for permission, safety, cost checks, and examples.
+
 ---
 
 ## Implementation Tips

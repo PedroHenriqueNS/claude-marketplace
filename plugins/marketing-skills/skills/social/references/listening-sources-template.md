@@ -27,11 +27,11 @@ Used by the [scoring rubric](listening.md#scoring-rubric) to judge ICP fit.
 
 Engage with **every** post from these accounts when relevant. Keep this list to 20-50 max.
 
-### LinkedIn (browser-driven — use dev-browser to view feed)
+### LinkedIn (user opens and pastes posts)
 - [Name] — `linkedin.com/in/handle`
 - [Name] — `linkedin.com/in/handle`
 
-### X / Twitter (browser-driven)
+### X / Twitter (user opens and pastes posts)
 - [@handle]
 - [@handle]
 
@@ -89,9 +89,9 @@ Pulled via Reddit JSON API on the daily loop.
 
 ---
 
-## Saved Searches (manual / browser-driven)
+## Saved Searches (manual)
 
-URLs Claude opens via dev-browser to scan.
+Pages for the user to open. They paste the relevant posts for Claude to score.
 
 ### LinkedIn Sales Navigator
 - [Search name] — `https://linkedin.com/sales/search/people?...`
@@ -117,7 +117,7 @@ Save yourself the regret.
 ## Notes for Claude
 
 - When asked for "today's top 10," output in the format defined in [listening.md](listening.md#the-daily-triage-loop)
-- For LinkedIn and X, use dev-browser with the persistent session (user is logged in)
+- For LinkedIn and X, ask the user to open the pages above and paste the posts. Don't browse a logged-in account
 - For everything else, use the curl recipes in [listening.md](listening.md#sources--light-tooling-curl-recipes)
 - Default lookback: 24h. User can override.
 - Always ask before posting — output drafts, user approves and posts manually

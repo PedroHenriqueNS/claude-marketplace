@@ -5,7 +5,7 @@ description: When the user needs a comprehensive marketing plan for a client, a 
 
 # Marketing Plan
 
-The deliverable is a single Notion-paste-ready markdown document — the kind of strategy artifact a fractional CMO would present to founders. It must be specific to the client (not generic), exhaustive (covers every tactical surface area, not just what's prescribed), and operationally honest (reflects what their team can actually execute with their current stack and headcount).
+The deliverable is a single Notion-paste-ready markdown document — the kind of strategy artifact a fractional CMO would present to founders. It must be specific to the client (not generic), exhaustive (covers every tactical surface area, not just what's prescribed), and operationally honest (what their team can execute with their current stack and headcount).
 
 ## When to use
 
@@ -32,9 +32,11 @@ Examples:
 
 On invocation, the skill reads `~/marketing-plans/{client-slug}/progress.md` and resumes based on the state machine documented in `references/methodology.md` Step 1.1.2 (fresh → INIT → REVIEW → FINALIZE → finalized). Finalized plans are never silently overwritten — the user is asked whether to revise as v{N+1}, start fresh, or re-open a section.
 
+**Path safety:** build `{client-slug}` and check paths as in `references/methodology.md` Step 1.1. Keep plan files in `~/marketing-plans/`.
+
 ## The three phases
 
-The full workflow lives in `references/methodology.md`. Quick summary:
+Full workflow: `references/methodology.md`. Summary:
 
 ### Phase 1 — INIT (research + intake)
 
@@ -44,23 +46,23 @@ Use the embedded 17-section current-state rubric (`references/current-state-rubr
 
 ### Phase 2 — REVIEW (walk through each of 13 sections interactively)
 
-Present each section's draft in chat. For each section you can:
+Present each section's draft in chat. The user can:
 - Approve as-is ("good," "next")
 - Adjust ("change X to Y")
 - Add observations ("also mention Z")
 - Expand ("go deeper on this")
 
-Save each confirmed section to the progress file as you go. The skill is resumable — if interrupted, run `/marketing-plan client-name` again to pick up at the next unfinished section.
+Save each confirmed section and update the progress file as you go. If interrupted, run `/marketing-plan client-name` again to resume at the next unfinished section.
 
 ### Phase 3 — FINALIZE (compile + verify + publish)
 
 Compile all 13 sections into `final_plan.md`. Run a verification pass: confirm cross-references (marketing-ideas idea numbers, related skills, MCP integrations) are accurate; check for machine-specific paths that shouldn't ship; ensure the brand voice matches what was captured in the strategic frame.
 
-Optionally offer to publish to a shared GitHub repo (e.g., `{client-org}/{client-context}/marketing/plan.md`) if the user wants to share it with the team.
+If the user wants to share it, offer a **verified private** GitHub repo (e.g., `{client-org}/{client-context}/marketing/plan.md`). This needs the client's explicit authorization and the user's approval of the exact push (`references/methodology.md` Step 3.4). Otherwise keep it local.
 
 ## The 13-section plan structure
 
-Full template lives in `references/plan-template.md`. The structure:
+Full template: `references/plan-template.md`. Structure:
 
 1. **Executive summary** — 3 big bets, 90-day priorities, 12-month outcome. Written so it can be lifted into an investor or board update.
 2. **Strategic frame** — Category claim, ICP distilled, business-model logic, brand voice non-negotiables.
@@ -78,7 +80,7 @@ Full template lives in `references/plan-template.md`. The structure:
 
 ## The AARRR framing
 
-AARRR replaces the older "channels and tactics" approach because it forces every recommendation to be funnel-stage-tagged, which makes the plan executable in priority order.
+AARRR replaces the older "channels and tactics" approach: every recommendation gets a funnel-stage tag, so the plan can be executed in priority order.
 
 Full primer in `references/aarrr-framework.md`. Quick rule:
 
@@ -92,9 +94,9 @@ Brand and content are **cross-cutting**, not their own AARRR stage — they serv
 
 ## The current-state rubric
 
-The plan's "Current State" section scores the client against the embedded 17-section rubric. Full rubric in `references/current-state-rubric.md` — it's the source of truth, not a derivative of any external skill.
+Section 3 (Current State) scores the client against the embedded 17-section rubric in `references/current-state-rubric.md`, the source of truth (not derived from any external skill).
 
-If the user already has a separately scored audit, ingest those scores directly into Section 3. Otherwise, score from available materials using the rubric as your lens — mark "scored from materials" in the section header so the team can push back where they have better data.
+If the user already has a scored audit, use its scores in Section 3. Otherwise, score available materials with the rubric and mark "scored from materials" in the header so the team can push back with better data.
 
 ## Cross-references — skills this plan integrates with
 
@@ -106,7 +108,7 @@ The plan is **opinionated about which skills serve which stages.** Full mapping 
 
 ## The marketing operations stack
 
-This is the differentiator of an fCMO-style plan vs. a generic marketing plan. The plan doesn't just say *what* to do — it says *what skills and tooling execute it.*
+This sets an fCMO-style plan apart from a generic one: it says *what* to do and *what skills and tooling execute it.*
 
 A small team + an fCMO + the marketing-skills library + MCP integrations can output the work of a 15–20-person traditional marketing org. The plan must show this stack explicitly, AARRR-stage by AARRR-stage.
 
@@ -114,7 +116,7 @@ Full mapping in `references/ops-stack-mapping.md`.
 
 ## Funding-stage capability unlocks
 
-Every plan must include explicit "what changes when funding closes / when budget unlocks" reasoning. This makes the plan investor-friendly (founders mid-raise see what they're buying) and operationally honest (we're not pretending the team can spend $50K/mo on paid before the round closes).
+Every plan must include explicit "what changes when funding closes / when budget unlocks" reasoning. This makes the plan investor-friendly (founders mid-raise see what they're buying) and operationally honest (no pretending the team can spend $50K/mo on paid before the round closes).
 
 Standard tiers in `references/funding-stage-unlocks.md`:
 - **Pre-seed / bootstrapped** — $0–$2K/mo total marketing spend; organic only
@@ -127,18 +129,20 @@ Use these as anchors. Adjust for category (consumer apps and ecommerce can spend
 
 ## Setting the budget scientifically
 
-The funding-stage anchors above tell you *what's in the ballpark*. To set the actual number defensibly, use one of two methods (full detail in `references/budget-planning.md`):
+The anchors above are only a ballpark. To set a defensible number, use one of two methods (detail in `references/budget-planning.md`):
 
 1. **Revenue-Based (5–40% of ARR)** — start from comfortable spend, forecast resulting revenue. Best when historical CAC data exists.
-2. **Goal-Based** — reverse-engineer the budget from the revenue target. Formula: `[(New ARR / (ARPC × 12)) × CAC] / annual retention rate`. Best for fundraising or when the goal is fixed.
+2. **Goal-Based** — reverse-engineer the budget from the revenue target. Formula: `ceil(max(0, target ARR − retained starting ARR) / (ARPC × 12 × new-customer retention)) × CAC`. Best for fundraising or when the goal is fixed.
 
 Always add **10–20% experimental budget** on top — CAC is the main dependency, and the experimental layer is what funds the next-channel investment before the current one plateaus.
+
+To size the market, use `references/market-sizing.md`. Only include cohorts in a rate once their window has closed (`references/measurement-framework.md`).
 
 For VC-backed Series A+ clients, anchor the 12-month outlook against the **3-3-2-2-2 rule** (3× in years 1–2, 2× in years 3–7 from $1M ARR).
 
 ## Growth patterns — the real shape of SaaS growth
 
-Pitch decks show hockey sticks. Real growth is a series of S-curves with plateaus between them. Full framework in `references/growth-patterns.md`. Key implications for the plan:
+Pitch decks show hockey sticks. Real growth is a series of S-curves with plateaus between them. Full framework, with 70/20/10 allocation and plateau checks, in `references/growth-patterns.md`. Key implications for the plan:
 
 - **Phase identification** — $0–10K ARR (grueling), $10K–100K (treacherous middle), $100K–1M (acceleration). Section 3 names the current phase; Section 10 sequences the next.
 - **Linear vs step-function** — most healthy SaaS growth is linear (predictable additions per month) punctuated by step-functions (enterprise tier launch, new segment, channel breakthrough). The plan should describe both honestly — not promise exponential.
@@ -157,7 +161,7 @@ Strategy lives in-house. Execution can — and often should — be outsourced. F
 A generic plan is a failed plan. Every plan must explicitly customize for:
 
 1. **Current marketing budget** — exact $/mo, broken down by line (paid, tools, headcount, retainers). Plus blended CAC (must include salaries, content costs, tools, retainers — not just paid ad spend) and current %-of-ARR allocation.
-2. **Unit economics** — ARPC, annual retention rate, LTV. These feed the budget math in Section 8 and Section 10.
+2. **Unit economics** — ARPC, retention (base/new), LTV. These feed the budget math in Section 8 and Section 10.
 3. **Team composition and surface area** — every person who touches marketing, with what they own. Identify whether the strategic owner (if there is one) is π-shaped, T-shaped, or tactical-only.
 4. **What the client is currently doing** — by channel, with status (working / not / TBD).
 5. **What they've already done that should be acknowledged** — past launches, PR moments, content, partnerships. Don't write a plan that ignores work they're proud of.
@@ -209,7 +213,7 @@ The final deliverable is a single markdown file: `~/marketing-plans/{client-slug
 
 Headers (`## 1. Executive summary`, etc.) are H2 for clean Notion paste. Tables for any structured comparison (RACI, idea bank, ops stack). Status legend for the idea bank. Internal references to other sections use `§N` (e.g., "see §5 for Activation detail").
 
-Length expectation: ~8,000–12,000 words for a comprehensive plan. Shorter is fine if the client is early-stage with limited surface area; longer is fine if the client has years of history to acknowledge.
+Length: ~8,000–12,000 words. Shorter is fine for an early-stage client with limited surface area; longer for one with years of history to acknowledge.
 
 ## File layout per plan
 
@@ -225,7 +229,7 @@ Length expectation: ~8,000–12,000 words for a comprehensive plan. Shorter is f
     └── final_plan.md      # Compiled deliverable (FINALIZE output)
 ```
 
-The full schema for `progress.md` and the resumption decision tree live in `references/methodology.md` Steps 1.1.1 and 1.1.2.
+`progress.md` schema and resumption decision tree: `references/methodology.md` Steps 1.1.1 and 1.1.2.
 
 ## Related skills
 
@@ -242,7 +246,7 @@ The full schema for `progress.md` and the resumption decision tree live in `refe
 
 ## Task-specific questions (used during INIT)
 
-The full intake questionnaire lives in `references/methodology.md`. The most important questions:
+Full intake questionnaire: `references/methodology.md`. The most important questions:
 
 1. **Funding state** — What round are you in? How much raised so far? Burn? Runway? Upcoming rounds and timing?
 2. **Team** — Who are all the people who touch marketing? What does each own? Where are the gaps?
@@ -257,12 +261,12 @@ The full intake questionnaire lives in `references/methodology.md`. The most imp
 
 ## How exhaustive should the plan be?
 
-Default to comprehensive. Founders share a plan with their team and investors; brevity here is false economy. A 10,000-word plan with the right structure is more useful than a 3,000-word plan that misses the ops stack or the idea bank.
+Default to comprehensive: founders share the plan with their team and investors. A well-structured 10,000 words beats 3,000 that miss the ops stack or idea bank.
 
-That said: don't pad. Every section should be **dense, not bloated**. If a section has nothing to say, write that explicitly — "Q4+ — long-game / not in scope for this 12-month plan" is honest and useful.
+Don't pad: keep every section **dense, not bloated**. If one has nothing to say, write that — "Q4+ — long-game / not in scope for this 12-month plan" is honest and useful.
 
 ## A note on tone
 
-This plan is written for founders who are sharp, busy, and skeptical of marketing-speak. Write like a thoughtful colleague, not a deck-slide-writer. No jargon for jargon's sake. Direct claims, named tradeoffs, explicit assumptions. When unsure, name the open question rather than guessing.
+Write for sharp, busy founders who are skeptical of marketing-speak: like a thoughtful colleague, not a deck-slide-writer. No needless jargon. Direct claims, named tradeoffs, explicit assumptions. When unsure, name the open question rather than guessing.
 
 The exec summary should be short enough to read in 60 seconds. The rest should reward deep reading.

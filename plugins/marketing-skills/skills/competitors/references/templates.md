@@ -204,7 +204,10 @@ Do this:
 | Feature | You | Competitor |
 |---------|-----|-----------|
 | Feature A | Full support with [detail] | Basic support, [limitation] |
-| Feature B | [Specific capability] | Not available |
+| Feature B | [Specific capability] | Not available (confirmed in [source], as of [date]) |
+| Feature C | [Specific capability] | Not listed on [page checked] (as of [date]) |
+
+Write "Not available" only when the competitor's docs or a permitted trial confirm it. If their site just doesn't mention it, say that.
 
 ### Organize by Category
 

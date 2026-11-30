@@ -54,6 +54,8 @@ Reporting "no schema found" based solely on `web_fetch` or `curl` leads to false
 4. **Content Quality** (does it deserve to rank?)
 5. **Authority & Links** (does it have credibility?)
 
+Once the foundations are sound, read [rankings-push.md](references/rankings-push.md) to improve pages that already rank or to launch a new one.
+
 ---
 
 ## Technical SEO Audit
@@ -177,6 +179,9 @@ Reporting "no schema found" based solely on `web_fetch` or `curl` leads to false
 - Too short (wasted opportunity)
 - Keyword stuffing
 - Missing entirely
+- Google showing a different title in results
+
+Before rewriting titles or auditing them in bulk, read [title-tags.md](references/title-tags.md).
 
 ### Meta Descriptions
 
@@ -341,6 +346,7 @@ Reporting "no schema found" based solely on `web_fetch` or `curl` leads to false
 - Framework locale mode hiding locale from URLs
 
 ### Local Business
+For Business Profiles, the map pack, citations, reviews, or location pages, read [local-seo.md](references/local-seo.md).
 - Inconsistent NAP
 - Missing local schema
 - No Google Business Profile optimization
@@ -383,6 +389,9 @@ Same format as above
 ## References
 
 - [AI Writing Detection](references/ai-writing-detection.md): Common AI writing patterns to avoid (em dashes, overused phrases, filler words)
+- [Title Tags](references/title-tags.md): Patterns by page type, title rewrites, low click-through, and bulk audits
+- [Rankings Push](references/rankings-push.md): Improving pages that already rank, plus a new-page checklist
+- [Local SEO](references/local-seo.md): Diagnosis and reviews, with companion files for [profiles and citations](references/local-seo-profile-and-citations.md) and [pages and measurement](references/local-seo-pages-and-measurement.md)
 - [International SEO checklist](references/international-seo-checklist.md) and its [evidence and sources](references/international-seo.md)
 - For AI search optimization (AEO, GEO, LLMO, AI Overviews), see the **ai-seo** skill
 
@@ -390,21 +399,20 @@ Same format as above
 
 ## Tools Referenced
 
-**Free Tools**
-- Google Search Console (essential)
-- Google PageSpeed Insights
-- Bing Webmaster Tools
-- Rich Results Test (**use this for schema validation — it renders JavaScript**)
-- Mobile-Friendly Test
-- Schema Validator
+| Tool | Use it for |
+|------|------------|
+| Google Search Console (free, essential) | Google index, query, and crawl reports |
+| Google PageSpeed Insights (free) | Core Web Vitals field data, when available, and Lighthouse checks for one URL, including mobile |
+| Bing Webmaster Tools (free) | Bing search, crawl, and index reports |
+| Rich Results Test (free) | Schema for Google rich results. **It renders JavaScript** |
+| Schema Markup Validator (free) | Schema.org syntax, including types with no Google rich result |
+| Screaming Frog, Sitebulb (check current free limits and pricing) | Full crawls: links, redirects, and metadata |
+| Ahrefs, Semrush (paid) | Backlink and keyword data, and site audits |
+| ContentKing (paid) | Monitoring page changes between audits |
+
+Google retired its Mobile-Friendly Test on December 1, 2023. Use PageSpeed Insights or Lighthouse instead.
 
 > **Schema detection:** use the Rich Results Test, browser tool, or Screaming Frog — not `web_fetch`/`curl`. Full explanation in the **Schema Markup Detection Limitation** section above.
-
-**Paid Tools** (if available)
-- Screaming Frog
-- Ahrefs / Semrush
-- Sitebulb
-- ContentKing
 
 ---
 
