@@ -7,7 +7,7 @@ This file provides guidance to Claude Code when working with this repository.
 ## Claude-specific notes
 
 - This repo IS a Claude Code plugin marketplace. When testing changes, install locally with `/plugin marketplace add <path>` then `/plugin install <name>@pedrohenriquens` — the install suffix is the marketplace `name` (`pedrohenriquens`), not the folder name.
-- There is no code to run or build. The only verification gate is `claude plugin validate` — run it after any manifest or `SKILL.md` change.
+- There is nothing to build. After any manifest or `SKILL.md` change, run `python3 scripts/check_compliance.py` and `claude plugin validate`. Plugin scripts (`plugins/*/scripts/`) also have tests: `python3 -m unittest discover -s tests`. [docs/CONVENTIONS.md](docs/CONVENTIONS.md#testing) says when to run them.
 - A plugin's `version` lives in two files (`plugin.json` and `marketplace.json`); always change both together.
 
 ## Living documentation

@@ -121,6 +121,7 @@ You can combine multiple schema types on one page using `@graph`:
 - **Google Rich Results Test**: https://search.google.com/test/rich-results — test Google's currently supported features, not every Schema.org type
 - **Schema.org Validator**: https://validator.schema.org/
 - **Search Console**: available enhancement reports for supported features; retired types need not have a report
+- **Received HTML**: `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_pages.py" '<url>'` (`%XX`-encode any quotes) lists JSON-LD types and syntax errors, but misses what JavaScript adds. If it can't run, use the tools above.
 
 ### Common Errors
 

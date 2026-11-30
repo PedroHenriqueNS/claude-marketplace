@@ -124,3 +124,27 @@ A recorded `history_file` also carries the recorder's environment (sandbox paths
 **Resolution:** the line was rewritten with the escape built from its character code (`chr(92) + 'u003c'`), and its bytes were checked. The browser test now builds its data by following the reference's own rule.
 
 **Apply:** after writing an escape sequence into a file, check its bytes. Test a security rule by following the written instruction, not only the code it describes.
+
+## 2026-11-30 — Copying browser rules made a checker hide real tags
+
+**Symptom:** `check_pages.py` skipped tags inside titles, textareas and SVG, as browsers do. On macOS's Python 3.9.6, a title such as `if a<b then` left the title open, so the checker reported "no noindex" on a page that had one. The tests passed on both Python versions, and only the second security review found it.
+
+**Resolution:** a simpler parser, plus a search of the HTML text. If the parser finds no tag but the search does, the result is `mentioned_but_not_parsed`. The first version searched for bare words and wrongly flagged 3 of 5 ordinary sites, so for everything except JSON-LD it now looks only inside `<meta>` and `<link>` tags. The last review also found that `http.client` treats an early end of the connection as the end of the headers, which could hide an `X-Robots-Tag`. Those replies are now refused.
+
+**Apply:** when "not found" matters, add a second, simpler check instead of copying more browser rules. Test on `/usr/bin/python3` too: CI's 3.9 is a newer patch. After changing a check, run it on real pages to catch false alarms.
+
+## 2026-11-30 — A reference can't find its plugin's scripts through a link or a variable
+
+**Symptom:** Claude Code replaces `${CLAUDE_PLUGIN_ROOT}` in a `SKILL.md`, but references are read as plain files. When a reference only linked to `calc.py`, Sonnet searched for the file with `find` instead of following the relative link, and the search was blocked.
+
+**Resolution:** references now give the full command, `python3 -I "<this file's folder>/../../../scripts/calc.py" …`. In a temporary install, Sonnet worked out the path and ran the script, after two blocked attempts. `tests/test_marketing_script_paths.py` checks that every such command points to a real script.
+
+**Apply:** give a command, not a link, and test it from an installed copy. Models may still do simple sums themselves, so the skill must also work without the script.
+
+## 2026-11-30 — A comma in a number can look like a list
+
+**Symptom:** `calc.py` used commas for ranges and lists, so `--annual-spend 2,400` silently became a range from 2 to 400, and `1,500,250` became three revenues.
+
+**Resolution:** ranges use `LOW:HIGH`, lists use spaces, and commas are always refused.
+
+**Apply:** don't use a character that people put inside numbers to separate values. Test inputs that someone could reasonably type, not only broken ones.

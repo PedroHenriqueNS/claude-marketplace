@@ -86,6 +86,7 @@ We'll know this is true when [metrics].
 Per variant, for 95% confidence (two-sided) and 80% power. Lift is relative (3% → 3.6% is a 20% lift).
 
 **Calculators:**
+- For exact sample and duration, run `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/calc.py" ab-test --baseline 5% --lift 20% --daily-traffic <total, all variants>` (`--variants 3` or more adds Bonferroni). If it can't run, use one below:
 - [Evan Miller's](https://www.evanmiller.org/ab-testing/sample-size.html)
 - [Optimizely's](https://www.optimizely.com/sample-size-calculator/)
 
