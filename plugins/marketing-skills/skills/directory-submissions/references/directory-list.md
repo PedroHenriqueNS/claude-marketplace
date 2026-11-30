@@ -6,7 +6,7 @@ Canonical list of directories organized by tier. DR values are approximate and d
 
 **Column legend:**
 - **DR** — Domain Rating (Ahrefs). Higher = more link equity passed.
-- **Dofollow** — Whether the backlink passes SEO value. Nofollow listings still matter for referral traffic and brand signals.
+- **Dofollow** — Whether the link is listed as dofollow; a planning note only. Don't create profiles, posts, or bookmarks just for a link: that can be [link spam](https://developers.google.com/search/docs/essentials/spam-policies). Nofollow listings still matter for referral traffic and brand signals.
 - **Cost** — Free unless noted.
 
 ---
@@ -235,7 +235,7 @@ Not directories per se — these are blog posts on high-DR domains that you get 
 - `"[category] tools review"`
 
 **Outreach template (short):**
-> Hey [name], saw your post on [best X tools]. We launched [product] recently — thought it might be worth a mention. Happy to give you a free account + credits for readers. Here's a 60s demo: [link]. No worries if not a fit.
+> Hey [name], saw your post on [best X tools]. We launched [product] recently — thought it might be worth a mention. Here's a 60s demo: [link]. No worries if not a fit.
 
 **Target:** 10 inclusions in 30 days. Each = dofollow backlink from DR 40–70 + referral traffic + AI citation fuel.
 
