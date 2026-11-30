@@ -324,21 +324,14 @@ v15: Added purchase conversion tracking
 
 ### Consent Mode Integration
 
-```javascript
-// Default state (before consent)
-gtag('consent', 'default', {
-  'analytics_storage': 'denied',
-  'ad_storage': 'denied'
-});
+Google's [ads and analytics consent fields](https://developers.google.com/tag-platform/security/concepts/consent-mode) are `ad_storage`, `ad_user_data`, `ad_personalization`, and `analytics_storage`. Set all four, as Google's example does. Each is `'granted'` or `'denied'`. Google's [consent policy](https://www.google.com/about/company/user-consent-policy/) covers the EEA, the UK, and Switzerland. In GTM:
 
-// Update on consent
-function grantConsent() {
-  gtag('consent', 'update', {
-    'analytics_storage': 'granted',
-    'ad_storage': 'granted'
-  });
-}
-```
+- **Use a consent template:** your consent platform's from the Community Template Gallery, or your own with `setDefaultConsentState` and `updateConsentState`.
+- **Set defaults on the [Consent Initialization - All Pages](https://developers.google.com/tag-platform/tag-manager/templates/consent-apis) trigger.** Update them as soon as the visitor chooses, with only what they accepted. Restore the saved choice on later pages, and update it if it changes.
+- **In a template, don't use `gtag('consent', 'update', ...)` in place of `updateConsentState`.** Google says it can run too late. Sites using gtag.js without GTM do use it.
+- **If you can't use a template,** follow the page-code option in Google's guide. Put the defaults above the GTM snippet. Its updates may run late.
+
+See [Google's consent mode guide](https://developers.google.com/tag-platform/security/guides/consent). Consent mode doesn't ask for consent or save the choice.
 
 ### GTM Consent Overview
 
