@@ -135,6 +135,8 @@ Brave Search was reported added to Anthropic's subprocessor list for web search 
 
 ## Allowing AI Bots in robots.txt
 
+To see which of these bots a page's robots.txt allows, run `python3 -I "<this file's folder>/../../../scripts/check_pages.py" '<url>'` (up to 10; `%XX`-encode any quotes). If it can't run, read the file by hand.
+
 Don't copy one blanket allowlist. Choose by documented purpose, then check WAF and CDN rules too. If nothing in robots.txt blocks a crawler, it needs no `Allow` group. **A group that names a bot replaces the `User-agent: *` rules for that bot**, so repeat in it every path you block for everyone, or those paths open up.
 
 Example for a site that allows AI search and opts out of training. `/admin/` stands for the paths already blocked under `*`:

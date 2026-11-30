@@ -47,7 +47,7 @@ Keep these files short. If a rule keeps getting ignored, the file is probably to
 
 ## Languages and code style
 
-This repo has no application code. The "source" is Markdown skill content and JSON manifests. (Skill-authoring rules live in [Claude Code best practices](#claude-code-best-practices-the-baseline-every-skill-follows) above.)
+This repo has no application to build or deploy. The "source" is Markdown skill content and JSON manifests, plus small helper scripts that some skills call ([Plugin scripts](#plugin-scripts)). (Skill-authoring rules live in [Claude Code best practices](#claude-code-best-practices-the-baseline-every-skill-follows) above.)
 
 - **JSON manifests** (`marketplace.json`, `plugin.json`, `evals.json`): 2-space indent, double-quoted keys, no trailing commas, no comments (JSON, not JSONC). Match the existing files exactly.
 - **`SKILL.md`**: YAML frontmatter with `name` and `description`, then the body. The `description` is what drives triggering — write it to say *when* to use the skill, with concrete trigger phrases, not just what it does.
@@ -90,17 +90,32 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/). Types in us
 
 ---
 
+## Plugin scripts
+
+A plugin may ship a small script when prose keeps getting a result wrong, such as a formula or a check of raw HTTP data. `marketing-skills` is the worked example. The rules:
+
+- **Python 3.9+, standard library only**, one self-contained file per tool in `plugins/<name>/scripts/`. Nothing to install, no keys, no files written, no changes to outside services. Prefer an official MCP server over a script that calls a service's API.
+- **Never use a plugin's `bin/` folder:** claude.ai and Cowork [don't install a plugin that has one](https://code.claude.com/docs/en/plugins/manifest-reference.md).
+- **Paths:** in a `SKILL.md`, write `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/<file>.py"`. References are read as plain files, where that variable isn't replaced, so write `python3 -I "<this file's folder>/../../../scripts/<file>.py"`. `-I` keeps environment variables and user packages out of the run.
+- **One short line per skill:** when to run it and what to do if it can't run. The skill must still work without the script. Don't add `allowed-tools` for a script that uses the network. Tell the agent to put URLs in single quotes and percent-encode any quotes, straight or curly. A script that takes URLs has no options, so no "URL" can act as one.
+- **Output:** JSON. Anything that came from outside goes under a key that says it is untrusted. Cut or unreadable data is "incomplete", never "absent". Calculators print the formula, the assumptions and the result, and refuse invalid input.
+- **Network scripts** check the resolved address before every connection, redirects included, and connect to that address. They cap redirects, time, download size and decompressed size, and have no option to turn these protections off.
+- **Tests** go in `tests/` at the repo root, so they don't ship with the plugin. They use `unittest` and no internet. A formula copied from a reference is tested against that reference's examples. For each protection, remove it in a scratch copy and confirm that a test fails. A script that uses the network also gets an independent security review before its PR.
+
+---
+
 ## Testing
 
-There is no test framework. Validation is the gate — run it locally exactly as CI does (`.github/workflows/validate.yml`):
+There is no test framework beyond Python's `unittest`, used for plugin scripts. Validation is the gate — run it locally exactly as CI does (`.github/workflows/validate.yml`):
 
 ```
+python3 -m unittest discover -s tests  # plugin scripts (CI uses Python 3.9 and the latest 3.x)
 python3 scripts/check_compliance.py       # version/description sync, frontmatter + spec limits, dead links, reserved names
 claude plugin validate .                  # the marketplace manifest
 claude plugin validate ./plugins/<name>   # a single plugin + its skills
 ```
 
-- Run the compliance script + the relevant `validate` after any manifest or skill change; both must pass before commit. The compliance script exits non-zero on a hard failure (size warnings don't fail).
+- Run the compliance script + the relevant `validate` after any manifest or skill change, and the unit tests after changing a plugin script, its tests, a line that calls it, or a reference whose formula it uses. All must pass before commit. The compliance script exits non-zero on a hard failure (size warnings don't fail).
 - The judgment-based best-practice rules a script can't measure (`description` quality, progressive disclosure) are audited by the `skill-auditor` plugin on demand — not part of the blocking gate.
 - Behavior evals live in `plugins/<name>/evals/<case>/` (`prompt.md` + `graders/*.md`) and run with `claude plugin eval ./plugins/<name> --trust-plugin --no-publish` (Claude Code ≥ 2.1.269), which scores each case with and without the plugin. Runs call the model on your plan, so they are manual, not a CI gate. An `--allow-tools` grant covers every case in a run; cases that need different grants carry tags and run separately. Grade long replies with `regex` graders and keep `llm` graders for short, concrete PASS/FAIL criteria — the default judge misreads long replies (see [PITFALLS.md](./PITFALLS.md)). Add or update cases when changing a skill's `description` or behavior.
 - `prompt-creator` is the pilot: run `--tag online --allow-tools "WebFetch(domain:code.claude.com)"`, then `--tag offline` with no grant. Without the grant its online cases take the fallback path and fail. `linear-flow` carries four negative cases (`--ablation none` is enough for them). Every per-skill `evals/evals.json` is legacy: no runner reads them, so convert them to cases rather than extending them.

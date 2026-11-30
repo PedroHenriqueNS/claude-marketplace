@@ -20,7 +20,7 @@ Gather this context (ask if not provided):
 ### 2. Current State
 - New site or restructuring an existing one?
 - If restructuring: what's broken? (high bounce, poor SEO, users can't find things)
-- Existing URLs that must be preserved (for redirects)?
+- Existing URLs that must be preserved (for redirects)? `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_pages.py" '<url>'` (up to 10; `%XX`-encode any quotes) shows their status, redirects, canonical, and sitemap listing. If it can't run, check them by hand.
 
 ### 3. Site Type
 - SaaS marketing site

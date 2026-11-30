@@ -10,6 +10,8 @@ Load this to decide whether a paid channel is affordable, set a CAC limit, or ch
 
 A 3:1 ratio can sit on top of a channel that runs out of cash. Use both measures, per plan or cohort.
 
+To calculate, run `python3 -I "<this file's folder>/../../../scripts/calc.py" cohort --help` (or `payback`, `break-even`) for the options, then run it. If it can't run, use the formulas below.
+
 ## The formula
 
 **Gross-margin payback (months) = CAC ÷ (monthly ARPU × gross margin)**, with margin as a fraction. Gross margin is what's left to [recover CAC](https://chartmogul.com/saas-metrics/cac-payback/) after the cost of serving the customer. CAC ÷ ARPU alone assumes a 100% margin.

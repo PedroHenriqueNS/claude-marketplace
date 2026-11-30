@@ -174,12 +174,16 @@ https://vwo.com/tools/ab-test-duration-calculator/
 
 With more than 2 variants (A/B/n tests), you need more sample:
 
-| Variants | Multiplier |
-|----------|------------|
-| 2 (A/B) | 1x |
-| 3 (A/B/C) | ~1.5x |
-| 4 (A/B/C/D) | ~2x |
-| 5+ | Consider reducing variants |
+Total sample compared with an A/B test, at α = 0.05 (two-sided) and 80% power:
+
+| Variants | No correction | Bonferroni, each variant vs. control |
+|----------|---------------|--------------------------------------|
+| 2 (A/B) | 1x | 1x |
+| 3 (A/B/C) | ~1.5x | ~1.8x |
+| 4 (A/B/C/D) | ~2x | ~2.7x |
+| 5+ | Consider reducing variants | Consider reducing variants |
+
+Without correction, the chance of at least one false positive rises. Comparing every pair (B vs C too) needs more than the Bonferroni column.
 
 **Why?** More comparisons increase chance of false positives. You're comparing:
 - A vs B

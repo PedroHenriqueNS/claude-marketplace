@@ -11,6 +11,28 @@ on:
     branches: [main]
 
 jobs:
+  tests:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false  # one version's failure must not hide the other's result
+      matrix:
+        include:
+          # 3.9 is the oldest version supported. macOS ships an older 3.9 build: test it with /usr/bin/python3
+          # setup-python has no 3.9 for Ubuntu 26.04, which ubuntu-latest now uses.
+          - python-version: "3.9"
+            os: ubuntu-24.04
+          - python-version: "3.x"
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Plugin script tests (stdlib only, no internet)
+        run: python3 -m unittest discover -s tests
+
   validate:
     runs-on: ubuntu-latest
     steps:
