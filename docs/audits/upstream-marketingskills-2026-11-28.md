@@ -142,9 +142,9 @@ Scope: section 3 only. The 12 skills in section 4 were decided later (section 7)
 
 **External text aimed at readers or agents:** two Peec research pages cited in `ai-seo` ask readers to fetch the site's `llms.txt` first. Nobody followed it. The writer reported that all the figures came from the pages themselves.
 
-## 7. New skills (`0.5.0`, 2026-11-30)
+## 7. New skills (`0.6.0`, 2026-11-30)
 
-Scope: the 12 skills in section 4, after the owner approved a proposal for each one. Upstream had no newer commits than `2bf95ed`.
+Scope: the 12 skills in section 4, after the owner approved a proposal for each one. Upstream had no newer commits than `2bf95ed`. This work was first numbered `0.5.0`. It became `0.6.0` because the read-only tools were merged first as `0.5.0`.
 
 | Decision | Skills |
 |---|---|
@@ -157,7 +157,7 @@ Scope: the 12 skills in section 4, after the owner approved a proposal for each 
 
 **Process.** The section 6 rules applied. Three writers took separate skills. One reviewer, who wasn't given their reports, read every line of our files and the matching upstream skill and reference files. Two text searches briefly showed the reviewer fragments of other agents' output. The reviewer didn't use them as evidence. Three rounds found 0 blockers, 5 majors and 31 smaller findings, then 4 majors and 8 smaller ones, then 4 smaller ones. All were fixed except one Meta menu path that couldn't be confirmed, so it stays out. Parts of some findings that concern current skills are listed below. The final verdict was "ready". The last four edits followed the reviewer's exact wording and weren't reviewed again. An automated check covered sizes, links, skill names, vendor names, hidden characters and commands.
 
-**Code.** The only executable code is two JavaScript blocks in `attribution/references/first-party-tracking.md`. They were rewritten, read in full, and tested with the network blocked, by us (32 tests) and by the reviewer (52). The example never merges profiles, because a link parameter can't prove whose ID it is. It sends nothing without consent, and the user's database must save each booking atomically. Real browsers, databases, consent tools, SavvyCal and PostHog weren't tested.
+**Code.** The only executable code in this port is two JavaScript blocks in `attribution/references/first-party-tracking.md`. They were rewritten, read in full, and tested with the network blocked, by us (32 tests) and by the reviewer (52). The example never merges profiles, because a link parameter can't prove whose ID it is. It sends nothing without consent, and the user's database must save each booking atomically. Real browsers, databases, consent tools, SavvyCal and PostHog weren't tested.
 
 **Found beyond section 2, and left out or fixed.** A UGC program with account-warming quotas. A vendor-written Telegram reference. A webhook block that used a link ID before validating it. A `jpegoptim` command that overwrites the original images. Steps for buying followed links. Three abandoned-cart texts, where the CTIA short code handbook allows one within 48 hours. Keyword density as an ASO target. Our own drafts also had errors that the reviews caught. They included Microsoft's consent default in the EEA, UK and Switzerland, effects of linking GA4 to Google Ads, unsafe queue advice, and consent wording that didn't name the autodialer.
 

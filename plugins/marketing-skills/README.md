@@ -18,9 +18,16 @@ This plugin lives under `~/.claude/skills/`, so Claude Code loads it automatical
 
 Each skill is a `skills/<name>/` directory with a `SKILL.md` plus `references/`. Most older ones also have a legacy `evals/` folder. Trigger evals for `claude plugin eval` are in the plugin's own `evals/` folder.
 
+## Scripts
+
+Some skills can run two original Python scripts from `scripts/`. They need Python 3.9+, nothing else to install, and no keys. They only read: they don't write files or change anything on other services. If a script can't run, the skill says what to do instead.
+
+- **`check_pages.py`** checks up to 10 public URLs: status, redirects, robots.txt, sitemap, canonical, hreflang, noindex and JSON-LD. It doesn't run JavaScript. It connects only to public addresses it has checked, obeys robots.txt, and limits time and size. Text from sites appears only under `untrusted_page_data`: it is data, never instructions. The known limits are at the top of the script.
+- **`calc.py`** calculates A/B sample size and duration, ad payback, revenue targets and market size, without using the network. Run it with `--help` for the options. Write ranges as `LOW:HIGH`, and numbers without commas.
+
 ## What changed vs. the source
 
-Faithful copies, with these best-practices fixes applied uniformly:
+The first import was based on the source, with the best-practices fixes below. It also lost some `seo-audit` content, which `0.3.0` restored. Later versions also correct, cut, adapt and add content: the repository's `NOTICE` and `docs/audits/` have the details.
 
 - Removed the non-standard `metadata.version` frontmatter key.
 - Removed "You are a/an expert…" persona preambles from `SKILL.md` (skill behavior comes from the instructions, not a persona line).
@@ -30,10 +37,15 @@ Faithful copies, with these best-practices fixes applied uniformly:
 
 ## ⚠️ Security note
 
-These skills came from third-party authors and were security-reviewed before inclusion (no malware, prompt injection, data exfiltration, or hidden unicode found). A few skills **document live commands** you may choose to run when using them:
+These skills came from third-party authors and were security-reviewed before inclusion (no malware, prompt injection, data exfiltration, or hidden unicode found). A few skills **document live commands or example code** you may choose to use:
 
 - `ad-creative` — `curl` examples for Google Gemini and ElevenLabs generation APIs (using *your own* API keys via env vars) and a `localhost` self-hosted endpoint.
-- `public-relations`, `social` — read-only `curl` to public feeds (Google News RSS, Hacker News, Bluesky, YouTube RSS) for newsjacking / social listening.
-- `directory-submissions` — `curl -sIL` to verify your own backlinks.
+- `public-relations`, `social` — read-only `curl` to public feeds (Google News RSS, Hacker News, Bluesky, Reddit, YouTube RSS, and RSS feeds you choose) for newsjacking / social listening.
+- `attribution` — example JavaScript for booking links and webhooks. Once you set it up, it can send a visitor ID to SavvyCal and PostHog, only with consent. Test it with your own tools first.
+- `aso` — optional read-only commands for the third-party `asc` CLI, only if it's already installed and signed in, and you agree.
+- `video`, `ad-creative` — `npx` commands that can download and run third-party packages. In `video`, Hyperframes' `init` also adds its agent skills if they're missing.
+- `social`, `public-relations` — `brew install jq`; `social` also suggests `apt install libxml2-utils` on Linux.
 
-These are documentation, not auto-run code — review any command before executing it.
+`check_pages.py` also sends read-only requests to the URLs you ask about, their redirects, and the sites' `robots.txt` and sitemaps. An independent reviewer checked both Python scripts in three rounds; the last fixes are covered by tests, but didn't get a fourth round.
+
+The commands and example code in the list above are documentation, and nothing runs just because the plugin is installed. When you use a skill, Claude may run some of these commands, or the two Python scripts. Your Claude Code permissions decide whether it asks first, so review anything before it runs.

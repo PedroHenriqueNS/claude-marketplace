@@ -14,8 +14,9 @@ from commit 2bf95ed.
 
 The skill content was recreated from that repository with Claude Code
 best-practices edits applied (removed non-standard frontmatter, persona
-preambles, dead repo-relative links; added tables of contents). All other
-plugins in this marketplace are original.
+preambles, dead repo-relative links; added tables of contents). The Python
+scripts in plugins/marketing-skills/scripts/ are original: they contain no
+code from that repository. All other plugins in this marketplace are original.
 
 Before distributing the marketing-skills plugin publicly, review the upstream
 repository's LICENSE and honor its terms (attribution / redistribution

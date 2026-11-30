@@ -186,6 +186,8 @@ Check that the platform can hold the page count, refresh the data, put the conte
 - [ ] Crawlable
 - [ ] No conflicting noindex
 
+Check a live sample of up to 10 pages with `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_pages.py" '<url>'` (`%XX`-encode any quotes). If it can't run, check each item by hand.
+
 ### Post-Launch Monitoring
 
 Track: Indexation rate, Rankings, Traffic, Engagement, Conversion

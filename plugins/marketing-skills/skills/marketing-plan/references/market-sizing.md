@@ -37,6 +37,8 @@ The mini-examples below use one made-up product (an AI note-taker for sales team
 
 No single method is reliable alone. Run at least two, then compare.
 
+To calculate, run `python3 -I "<this file's folder>/../../../scripts/calc.py" market bottom-up --help` (or `search`, `competitor`, `channel`) for the options, then run it with uncertain inputs as `LOW:HIGH`. If it can't run, use the math below.
+
 ### 1. Bottom-up
 
 `reachable buyers × expected annual spend × realistic capture rate`

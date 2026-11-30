@@ -125,6 +125,48 @@ A recorded `history_file` also carries the recorder's environment (sandbox paths
 
 **Apply:** after writing an escape sequence into a file, check its bytes. Test a security rule by following the written instruction, not only the code it describes.
 
+## 2026-11-30 — Copying browser rules made a checker hide real tags
+
+**Symptom:** `check_pages.py` skipped tags inside titles, textareas and SVG, as browsers do. On macOS's Python 3.9.6, a title such as `if a<b then` left the title open, so the checker reported "no noindex" on a page that had one. The tests passed on both Python versions, and only the second security review found it.
+
+**Resolution:** a simpler parser, plus a search of the HTML text. If the parser finds no tag but the search does, the result is `mentioned_but_not_parsed`. The first version searched for bare words and wrongly flagged 3 of 5 ordinary sites, so for everything except JSON-LD it now looks only inside `<meta>` and `<link>` tags. The last review also found that `http.client` treats an early end of the connection as the end of the headers, which could hide an `X-Robots-Tag`. Those replies are now refused.
+
+**Apply:** when "not found" matters, add a second, simpler check instead of copying more browser rules. Test on `/usr/bin/python3` too: CI's 3.9 is a newer patch. After changing a check, run it on real pages to catch false alarms.
+
+## 2026-11-30 — A reference can't find its plugin's scripts through a link or a variable
+
+**Symptom:** Claude Code replaces `${CLAUDE_PLUGIN_ROOT}` in a `SKILL.md`, but references are read as plain files. When a reference only linked to `calc.py`, Sonnet searched for the file with `find` instead of following the relative link, and the search was blocked.
+
+**Resolution:** references now give the full command, `python3 -I "<this file's folder>/../../../scripts/calc.py" …`. In a temporary install, Sonnet worked out the path and ran the script, after two blocked attempts. `tests/test_marketing_script_paths.py` checks that every such command points to a real script.
+
+**Apply:** give a command, not a link, and test it from an installed copy. Models may still do simple sums themselves, so the skill must also work without the script.
+
+## 2026-11-30 — A comma in a number can look like a list
+
+**Symptom:** `calc.py` used commas for ranges and lists, so `--annual-spend 2,400` silently became a range from 2 to 400, and `1,500,250` became three revenues.
+
+**Resolution:** ranges use `LOW:HIGH`, lists use spaces, and commas are always refused.
+
+**Apply:** don't use a character that people put inside numbers to separate values. Test inputs that someone could reasonably type, not only broken ones.
+
+## 2026-11-30 — `ubuntu-latest` moved to a release without Python 3.9
+
+**Symptom:** the new `tests (3.9)` CI job failed before running any tests: "The version '3.9' with architecture 'x64' was not found for Ubuntu 26.04". The matrix then cancelled the 3.x job, so nothing showed whether the tests passed on Linux. The Python versions list had been checked for 22.04 and 24.04, but not the release that `ubuntu-latest` uses.
+
+**Resolution:** the 3.9 job uses `ubuntu-24.04`, and the matrix sets `fail-fast: false`.
+
+**Apply:** pin the runner for an old language version, and check that version against the release the job really uses. Set `fail-fast: false` when each job's result matters.
+
+## 2026-11-30 — A TLS protection worked on every local Python, but not on 3.9 with OpenSSL 3
+
+**Symptom:** on Linux CI, Python 3.9.25 accepted a TLS connection cut without its closing message as a complete page, so a missing tag could be reported as "not found". Local tests and three security reviews, which used 3.14 (OpenSSL) and macOS's 3.9.6 (LibreSSL), missed it.
+
+**Cause:** Python 3.9 turns on `OP_IGNORE_UNEXPECTED_EOF` when built with OpenSSL 3, which makes `suppress_ragged_eofs=False` useless. The TLS tests also replaced `tls_context()` with their own context, so they couldn't have tested a fix in it.
+
+**Resolution:** `tls_context()` turns the option off. The tests use the real `tls_context()`, starting with the option on wherever the TLS library has it. Once the option was off, CI showed that 3.9 on OpenSSL 3 reports the cut as a plain `SSLError` with the reason `UNEXPECTED_EOF_WHILE_READING`, not as `SSLEOFError`. The checker now accepts both, and a test simulates each one on every version. Two other tests expected behavior that changed in Python 3.15 (`<!-->` comments and its limit on `100 Continue` replies). They now check the result that matters.
+
+**Apply:** a security default depends on both the Python version and its TLS library, so set it explicitly. Test the real settings, not a copy built in the test. If a result can vary between versions, test the guarantee, not one version's exact output.
+
 ## 2026-11-30 — context-mode reads the main checkout, not the worktree
 
 **Symptom:** in a worktree session, `ctx_execute` couldn't find files that were in the worktree. It runs in the main checkout, so a relative path can silently read another branch.

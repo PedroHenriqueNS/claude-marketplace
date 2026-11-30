@@ -4,11 +4,11 @@ Primary source of truth for any AI agent (or human) working on **claude-marketpl
 
 ## Project overview
 
-`claude-marketplace` is a personal [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugin-marketplaces) — a single-repo catalog that owns and distributes twelve Claude Code plugins. There is no application code, build step, or runtime: the project is Markdown skill content plus JSON manifests, made installable by `.claude-plugin/marketplace.json`. See [docs/SUMMARY.md](./docs/SUMMARY.md) for the 30-second version.
+`claude-marketplace` is a personal [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugin-marketplaces) — a single-repo catalog that owns and distributes twelve Claude Code plugins. There is no application, build step, or server: the project is Markdown skill content plus JSON manifests, with a few small Python scripts that skills call, made installable by `.claude-plugin/marketplace.json`. See [docs/SUMMARY.md](./docs/SUMMARY.md) for the 30-second version.
 
 ## Tech stack
 
-Markdown (skill content + docs), JSON (manifests), validated by the Claude Code CLI. No package manager, bundler, or test framework. Full detail: [docs/STACK.md](./docs/STACK.md).
+Markdown (skill content + docs), JSON (manifests), validated by the Claude Code CLI, plus standard-library Python scripts (`marketing-skills`). No package manager, bundler, or third-party packages. Full detail: [docs/STACK.md](./docs/STACK.md).
 
 ## Repository structure
 
@@ -16,7 +16,9 @@ Markdown (skill content + docs), JSON (manifests), validated by the Claude Code 
 .claude-plugin/marketplace.json   # catalog: name "pedrohenriquens", owner, 12 plugins
 plugins/<name>/.claude-plugin/plugin.json   # one plugin's identity + version
 plugins/<name>/skills/<skill>/SKILL.md      # the capability (+ optional references/ templates/; legacy evals/)
-plugins/<name>/evals/<case>/                # eval cases for `claude plugin eval` (prompt-creator, linear-flow, agent-operating-model, marketing-skills)
+plugins/<name>/evals/<case>/                # eval cases for `claude plugin eval` (prompt-creator, linear-flow, agent-operating-model, project-initializer, marketing-skills)
+plugins/<name>/scripts/                     # helper scripts that skills call (marketing-skills)
+tests/                            # unit tests for the plugin scripts; not shipped with any plugin
 docs/                             # living documentation (start at SUMMARY.md)
 README.md · NOTICE · .gitignore · .gitattributes
 ```
@@ -25,9 +27,10 @@ The three manifest layers (marketplace → plugin → skill) and the install-tim
 
 ## Development workflow
 
-There is nothing to install or run. The loop is: edit Markdown/JSON → validate → commit.
+There is nothing to install. The loop is: edit → test (plugin scripts) → validate → commit.
 
 ```
+python3 -m unittest discover -s tests   # plugin script tests (no internet)
 python3 scripts/check_compliance.py       # best-practices compliance gate (versions, descriptions, frontmatter, links)
 claude plugin validate .                  # validate the marketplace manifest
 claude plugin validate ./plugins/<name>   # validate one plugin + its skills
@@ -45,6 +48,7 @@ The single source of truth is [docs/CONVENTIONS.md](./docs/CONVENTIONS.md). High
 - **All skills must follow Claude Code best practices** — distilled in [docs/CONVENTIONS.md › Claude Code best practices](./docs/CONVENTIONS.md#claude-code-best-practices-the-baseline-every-skill-follows) (canonical source: <https://code.claude.com/docs/en/best-practices>). Lean `SKILL.md`, `description` written for triggering, progressive disclosure, don't restate what Claude already knows.
 - JSON manifests: 2-space indent, double quotes, no trailing commas/comments. Match existing files.
 - `SKILL.md`: YAML frontmatter (`name`, `description`); write `description` for *triggering*. Keep it lean; push depth into `references/`, output into `templates/`.
+- Plugin scripts: Python 3.9+, standard library only, read-only, called by path — [rules](./docs/CONVENTIONS.md#plugin-scripts).
 - Marketplace `name` must not start with `claude-`/`anthropic-` (reserved → we use `pedrohenriquens`).
 - `source` paths are relative to repo root and must track folder names.
 
@@ -54,7 +58,7 @@ The single source of truth is [docs/CONVENTIONS.md](./docs/CONVENTIONS.md). High
 
 ## Testing expectations
 
-No test framework. The gate is `python3 scripts/check_compliance.py` + `claude plugin validate` — run both after any manifest or skill change and ensure they pass before committing (CI runs the same in `.github/workflows/validate.yml`). Behavior evals live in `plugins/<name>/evals/` and run by hand with `claude plugin eval` ([CONVENTIONS.md › Testing](./docs/CONVENTIONS.md#testing)); update them when changing a skill's `description` or behavior. Per-skill `evals/evals.json` files are legacy and unrunnable: convert them, don't extend them. Deep best-practice review is the `skill-auditor` plugin, on demand.
+Plugin scripts have `unittest` tests in `tests/`; when to run them is in [CONVENTIONS.md › Testing](./docs/CONVENTIONS.md#testing). The gate for everything else is `python3 scripts/check_compliance.py` + `claude plugin validate` — run both after any manifest or skill change and ensure they pass before committing (CI runs the same in `.github/workflows/validate.yml`). Behavior evals live in `plugins/<name>/evals/` and run by hand with `claude plugin eval` ([CONVENTIONS.md › Testing](./docs/CONVENTIONS.md#testing)); update them when changing a skill's `description` or behavior. Per-skill `evals/evals.json` files are legacy and unrunnable: convert them, don't extend them. Deep best-practice review is the `skill-auditor` plugin, on demand.
 
 ## Known pitfalls
 

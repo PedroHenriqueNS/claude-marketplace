@@ -60,6 +60,8 @@ Once the foundations are sound, read [rankings-push.md](references/rankings-push
 
 ## Technical SEO Audit
 
+**First pass:** `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_pages.py" '<url>'` (up to 10; `%XX`-encode any quotes) checks status, robots.txt, sitemap, canonical, hreflang, noindex, and JSON-LD in the received HTML, without JavaScript. If it can't run, check each item by hand.
+
 ### Crawlability
 
 **Robots.txt**

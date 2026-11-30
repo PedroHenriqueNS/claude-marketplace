@@ -4,6 +4,8 @@ The problem with most SaaS marketing budgets is that they're pulled out of thin 
 
 Two scientific methods solve this. Use one (not both) in Section 8 (Revenue) and Section 10 (12-month outlook) of every plan.
 
+To calculate, run `python3 -I "<this file's folder>/../../../scripts/calc.py" revenue goal --help` (Method 2; `revenue percent` for Method 1) for the options, then run it. If it can't run, use the formulas below.
+
 Excerpted and adapted from *Founding Marketing* by Corey Haines.
 
 ## Method 1 — Revenue-Based (5–40% of annual revenue)
