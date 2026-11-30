@@ -172,7 +172,7 @@ Scope: the 12 skills in section 4, after the owner approved a proposal for each 
 - **Other pages that didn't open for the reviewer:** two FTC pages, five Apple developer pages, TikTok Support, Instagram Help, Twilio's throughput page and Infobip's details.
 - **Conflicting sources:** Microsoft's pages disagree on Clarity consent, so the text keeps the stricter step.
 - **Triggers:** the 17 evals haven't been run.
-- **Apple listings:** the skill doesn't fetch or capture App Store pages. That's a cautious reading of Apple's terms, not a legal conclusion. The owner still has to confirm it.
+- **Apple listings:** the skill doesn't fetch or capture App Store pages. That's a cautious reading of Apple's terms, not a legal conclusion. The owner decided on 2026-11-30 to keep this limit.
 
 **Problems in current skills, not changed (outside the approved scope):**
 - **`ads`:** says LinkedIn's Conversions API deduplicates automatically. [LinkedIn's documentation](https://learn.microsoft.com/en-us/linkedin/marketing/conversions/deduplication?view=li-lms-2026-10) requires a rule per source and the same `eventId`. Its thank-you page advice has no guard against page refreshes. Its spend threshold for server-side tracking also differs from `conversion-tracking`.
