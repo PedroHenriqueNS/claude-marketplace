@@ -234,8 +234,8 @@ Before rewriting titles or auditing them in bulk, read [title-tags.md](reference
 
 **Check for:**
 - Descriptive file names
-- Alt text on all images
-- Alt text describes image
+- Alt text on images that convey information or are the only content of a link or button; `alt=""` on decorative ones
+- Alt text describes the image, or what the link or button does
 - Compressed file sizes
 - Modern formats (WebP)
 - Lazy loading implemented

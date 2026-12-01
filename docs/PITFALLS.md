@@ -182,3 +182,11 @@ A recorded `history_file` also carries the recorder's environment (sandbox paths
 **Resolution:** the request used a made-up path and ID. Later browser tests replaced the site's address with a local server, and the code tests ran in Node with the network blocked.
 
 **Apply:** before testing link or tag code in a browser, replace every outside address with a local one. Don't count on canceling the click.
+
+## 2026-11-30 — One matching sentence is not a checked page
+
+**Symptom:** for the GTM Consent Mode fix, the source check confirmed the field names but missed the page's Tag Manager section. Two drafts had mistakes: the first only used `gtag` calls, and the second overstated an EEA rule and left out Google's page-code option. The alt text fix came from W3C's page on decorative images, but missed its page on functional images. It could have led to an icon-only link with no name.
+
+**Resolution:** a recheck before editing and an independent review caught these problems before commit. We then read the full relevant sections and the pages for nearby cases.
+
+**Apply:** before proposing a fix, read the whole section for the reader's setup, including its scope, exceptions and fallback. Then check the cases that the old rule covered and the new one might miss.

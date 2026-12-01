@@ -34,7 +34,7 @@ Run it in three passes: before the switch, at the switch, and in the first two w
 **Performance and access**
 - [ ] Core Web Vitals are acceptable on the key templates, on mobile
 - [ ] Pages work on mobile, in Safari, and inside in-app browsers (LinkedIn, Instagram, Facebook)
-- [ ] Images have alt text; forms have labels; keyboard navigation works
+- [ ] Images that convey information, or are the only content of a link or button, have alt text; decorative ones have `alt=""`; forms have labels; keyboard navigation works
 - [ ] Open Graph images and titles render correctly when the URL is shared
 
 **Rollback**
