@@ -2,7 +2,7 @@
 
 **Question:** which parts of [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) would make our skills better?
 
-**Decision:** don't integrate it. The study led to two small fixes to our own text, checked with Google and W3C and shipped in `0.6.1`. No claude-seo code, prompt, skill, agent, extension or dependency was added. The owner's rule: a feature goes in only if it is relevant and improves our skills.
+**Decision:** nothing from claude-seo was added. That doesn't mean none of it could help: most of it wasn't tested ([what was tested](#answer-tests)). The study led to two small fixes to our own text, checked with Google and W3C and shipped in `0.6.1`. No claude-seo code, prompt, skill, agent, extension or dependency was added. The owner's rule: a feature goes in only if it is relevant and improves our skills.
 
 ## What was checked
 
@@ -15,7 +15,7 @@
 
 Each feature needed all six: a realistic request; a gap that our skills and a capable model don't already cover; a better answer; correct facts and formulas; no regression and a worthwhile token cost; and safe, licensed, maintainable material. If in doubt, it stays out.
 
-**No feature came with evidence that it improves answers.** The study found no evals for claude-seo's prompts, and we didn't compare answers ourselves. The two fixes correct text that was incomplete or misleading.
+The decisions below were made before any answer test, so "no proven gain" there means **not tested**, not "doesn't help". The [second review](#second-review) replaces the reasons for the features left out. The study found no evals for claude-seo's prompts. The two fixes correct text that was incomplete or misleading. They aren't proven to improve answers.
 
 ## Decisions
 
@@ -45,9 +45,24 @@ Each feature needed all six: a realistic request; a gap that our skills and a ca
 | **E1** | Alt text for decorative images (prompted by [upstream issue #517](https://github.com/AgriciDaniel/claude-seo/issues/517)) | **Fixed** |
 | E2 | Untrusted-data rule in the `schema`, `programmatic-seo` and `site-architecture` bodies | Test first (T8) |
 
-In total, rows 1-62 hold 1 fix, 8 tests and 53 features left out. E1 is another fix, and E2 another test. **T1-T9 were not approved.** A future request must start by testing the current skills. Anything they already handle well stays out.
+In total, rows 1-62 hold 1 fix, 8 tests and 53 features left out. E1 is another fix, and E2 another test. T1-T9 were later tried on the current skills only ([results](#answer-tests)). No rule from them was added.
 
 Scripts, installers, hooks, CI, tests, templates, the update ledger, images and `seo-cockpit` were reviewed too. None was adopted.
+
+## Second review
+
+"No proven gain", "narrow" and "volatile" stopped being enough to leave a feature out. Of the 53 features left out:
+
+- **25 stay out**, because our text already covers them, they need new code, accounts, dependencies or paid data, they are unsafe or unsupported, they aren't marketing work, or they depend on a design we don't use: rows 1, 3, 5, 12, 16, 18, 19, 23-27, 29, 31, 33, 46-50 and 56-60.
+- **28 could be tested as rules in our own words, and none has been:** rows 6, 7, 10, 13, 15, 20-22, 28, 30, 32, 34-39, 42-45, 51-55, 61 and 62.
+
+## Answer tests
+
+All answers came from Claude Opus 5.5 without web access. The same model graded them in two blind passes, using criteria written before the answers. The main session also read every answer, but not always without knowing the version. No code was run in Google's tools.
+
+- **The two fixes (pilot, one answer per request and version, `0.6.0` and `0.6.1`):** in Tag Manager, `0.6.1` met 8 of 8 points and `0.6.0` met 6. The two extra points measure one choice, the consent template, and come from the new text. Every image answer met every point, even without the plugin, and the two natural image requests used no skill. **This doesn't show that the fixes improve answers.** Two `0.6.1` image answers had a possible problem: one put a file that didn't exist yet in its corrected HTML, and the other suggested empty alt text for product photos whose nearby text says the same thing. One answer each can't show the cause. A larger comparison was planned but not run.
+- **T1-T9 on `0.6.1` (20 natural answers, plus 5 that name the skill):** both passes marked 90 of 94 points as met. The expected skill was used in only 7 of the 20 natural answers, and we don't know why. Most requests were too easy to show a gap, so this is inconclusive. It doesn't show that these rules wouldn't help. With `schema` in use, one of the two T9 answers had the wrong `returnFees`, and neither said that Google needs `deliveryTime` to show shipping details.
+- **Our own shipping and returns rule for `schema` (two versions, same four requests):** with both versions, every answer said Google needs `deliveryTime` to show shipping details (6 of 6, against 0 of 3 without a rule). None made up terms in the review that names the skill (6 of 6, against 0 of 3). Neither version met the condition that nothing else gets worse. With the first, 2 of 3 answers assumed the return country, but so did 3 of 6 without a rule, so that may be chance. With the second, one of 3 answers had the wrong `returnFees` and left out `applicableCountry`. They add about 353 and 163 tokens each time the skill loads. **Neither was added.** A new test would need new requests and more answers.
 
 ## Fixes
 
@@ -78,7 +93,9 @@ This repository is public, so this record leaves out exploit details for problem
 ## Not checked
 
 - Live behavior, APIs, Windows, and the project's tests.
-- Answers with and without the two fixes.
+- Whether the two fixes improve answers, and what caused the two possible problems in the pilot.
+- The 28 features that could be tested, and T1-T9 with and without a rule (except shipping and returns, from T9).
 - Indirect dependencies, every closed issue and PR, every commit, and embedded fonts and images.
 - Facts needed only for features that were left out. Check them again if one comes back.
-- T6's Search Console privacy rule and T9's shipping and return fields still need a primary source.
+
+Before the T1-T9 test, Google's pages confirmed T6's [privacy rule](https://support.google.com/webmasters/answer/17010575?hl=en) and T9's [shipping and return fields](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing). `shippingDetails` is optional. `deliveryTime` is required only to show those details.
