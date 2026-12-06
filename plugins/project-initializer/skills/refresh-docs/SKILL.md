@@ -9,9 +9,9 @@ Review the living docs of a project that already has them, and propose the chang
 
 ## Before you start
 
-Find the living docs: `CLAUDE.md`, `AGENTS.md` and `docs/*.md` (plus any `<scope>/docs/CONVENTIONS.md`). If the project has none of `CLAUDE.md`, `AGENTS.md` or `docs/`, stop and point the user at the `project-initializer` skill.
+Find the living docs: `CLAUDE.md`, `AGENTS.md` and `docs/*.md` (plus any `<scope>/docs/CONVENTIONS.md`). Run `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/docs_inventory.py" .` to list them with their line counts, `CLAUDE.md`'s imports and the imported files over 200 lines, instead of reading files just to count them. If the project has none of `CLAUDE.md`, `AGENTS.md` or `docs/`, stop and point the user at the `project-initializer` skill.
 
-Review with read-only tools only (Read, Glob, Grep). Run no shell command and write nothing until the user approves the batch; to count a file's lines, read it.
+Review with read-only tools only (Read, Glob, Grep). That inventory script is the one shell command allowed; it writes nothing. Write nothing until the user approves the batch. If the script can't run, count a file's lines by reading it.
 
 Ask for the content report in your first message, then start the format and drift lenses at once, without waiting for an answer. Ask the user to run `/doctor prompt-audit` and `/doctor prompt-audit docs/` and paste the output, or to paste such a report if they already have one. When it arrives, fold it into the report under lens 3. If it never arrives, deliver the report with lens 3 marked pending.
 

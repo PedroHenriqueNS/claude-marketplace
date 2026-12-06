@@ -92,7 +92,7 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/). Types in us
 
 ## Plugin scripts
 
-A plugin may ship a small script when prose keeps getting a result wrong, such as a formula or a check of raw HTTP data. `marketing-skills` is the worked example. The rules:
+A plugin may ship a small script when prose keeps getting a result wrong, such as a formula or a check of raw HTTP data, or when a skill gathers many facts from the repo that one read-only run can print as JSON instead of dozens of reads and greps (`repo_signals.py`, `docs_inventory.py`, `check_skills.py`; from the Code Mode study, 2026-12-06). `marketing-skills` is the worked example. The rules:
 
 - **Python 3.9+, standard library only**, one self-contained file per tool in `plugins/<name>/scripts/`. Nothing to install, no keys, no files written, no changes to outside services. Prefer an official MCP server over a script that calls a service's API.
 - **Never use a plugin's `bin/` folder:** claude.ai and Cowork [don't install a plugin that has one](https://code.claude.com/docs/en/plugins/manifest-reference.md).

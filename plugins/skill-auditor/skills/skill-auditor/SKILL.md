@@ -21,6 +21,7 @@ Work through three phases in order. Show findings from Phase 1 to the user and w
 
 **Inventory existing skills:**
 - Check `.claude/skills/`, `~/.claude/skills/`, `CLAUDE.md`, `.cursorrules`, and similar locations
+- Run `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_skills.py"` (add folders as arguments; default `.claude/skills` and `~/.claude/skills`): it prints only the skills whose frontmatter, `name`, `description` length or SKILL.md size is broken, so the Frontmatter check below starts from its list. If it can't run, check by hand
 - For each skill found, summarize its purpose, trigger conditions, and instructions
 - Note dependencies or overlaps between skills
 - Measure instead of estimating: run `claude -p "/skill-doctor"` from the project directory (Claude Code v2.1.252+; it prints the report as text), or ask the user to run `/skill-doctor` and paste it. It lists each loaded skill's context cost, recent token use, use count, and last use

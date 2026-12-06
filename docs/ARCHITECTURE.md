@@ -23,7 +23,7 @@ claude-marketplace/
 │       ├── .claude-plugin/
 │       │   └── plugin.json           # plugin identity + version
 │       ├── evals/<case>/             # eval cases for `claude plugin eval` (prompt.md + graders/; optional case.yaml, scaffold.sh, history.jsonl)
-│       ├── scripts/                  # optional helper scripts that skills call (marketing-skills)
+│       ├── scripts/                  # optional helper scripts that skills call (marketing-skills, agent-operating-model, project-initializer, skill-auditor)
 │       ├── templates/                # optional, shared by two or more of the plugin's skills
 │       └── skills/
 │           └── <skill>/

@@ -20,11 +20,11 @@ Generate a project's agent operating model: a main session acting as CEO, leads 
 
 ## Step 1 — Read the project
 
-Collect signals and record the path each came from. The list and how to count areas are in [references/sizing-signals.md](references/sizing-signals.md). Count code volume with a command that prints totals (`find … | wc -l` style), never by reading files. Read, when present: `AGENTS.md`, `CLAUDE.md`, `docs/PRD.md`, `docs/ROADMAP.md`, `docs/CONVENTIONS.md`, `docs/ARCHITECTURE.md`, and the user's `CLAUDE.md` if it is reachable.
+Collect signals and record the path each came from. The list and how to count areas are in [references/sizing-signals.md](references/sizing-signals.md). First run `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/repo_signals.py" "<repo root>"`: one JSON with manifests, app dirs, code volume per area, docs, delivery, non-code dirs, existing agent setup and the 8-week commit count, each as a path to cite. Judge the risk signals by reading. If it can't run, count code volume with a command that prints totals (`find … | wc -l` style), never by reading files. Read, when present: `AGENTS.md`, `CLAUDE.md`, `docs/PRD.md`, `docs/ROADMAP.md`, `docs/CONVENTIONS.md`, `docs/ARCHITECTURE.md`, and the user's `CLAUDE.md` if it is reachable.
 
 If `.claude/agents/` or an `OPERATING-MODEL.md` already exists, switch to update mode: follow [references/update-mode.md](references/update-mode.md) for every later step.
 
-Count recent commits (for example `git log --since="8 weeks ago" --oneline`) to set the periodic review's frequency: weekly at 8 or more commits in that window, every two weeks at 3–7, monthly at 2 or fewer.
+Count recent commits (the script's `commits_last_8_weeks`, or `git log --since="8 weeks ago" --oneline`) to set the periodic review's frequency: weekly at 8 or more commits in that window, every two weeks at 3–7, monthly at 2 or fewer.
 
 From the `CLAUDE.md` files, note what the environment already decides and inherit it instead of inventing it:
 

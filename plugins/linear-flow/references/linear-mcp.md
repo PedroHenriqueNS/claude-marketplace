@@ -22,7 +22,7 @@ Search before you create. If an issue or project for this work plausibly already
 
 Show every mutating call before making it: the entity, the exact field values, and where it lands. Write only after the user approves. This covers creates, updates, status moves, comments, links, and attachments.
 
-Read-only calls need no confirmation — gather freely.
+Read-only calls need no confirmation, but keep each one small: every row a list call returns lands in the context. Narrow at the source with the tool's own filters (team, project, assignee, status, label, updated since), ask for the smallest page that answers the question, and page further only when that page didn't. Don't pull a whole team's issues to filter them yourself. When a bulk sweep (see bulk grooming) needs the full set, page through it; the dry run still shows every row.
 
 ## Report what changed
 
