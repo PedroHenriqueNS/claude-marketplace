@@ -8,7 +8,7 @@
     {
       "name": "project-initializer",
       "source": "./plugins/project-initializer",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "description": "Scaffold a project's living agent documentation — AGENTS.md, CLAUDE.md, and docs/* — with maintenance conventions baked in, refresh an existing set that has grown or drifted, and re-tune it for a specific Claude model.",
       "author": { "name": "PedroHenriqueNS" }
     },
@@ -29,7 +29,7 @@
     {
       "name": "skill-auditor",
       "source": "./plugins/skill-auditor",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "Audit and improve your Claude skills against Claude Code best practices — frontmatter, triggering, leanness, progressive disclosure.",
       "author": { "name": "PedroHenriqueNS" }
     },
@@ -78,14 +78,14 @@
     {
       "name": "linear-flow",
       "source": "./plugins/linear-flow",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "description": "Drive Linear through its MCP tools using your own workspace conventions — triage rough work into the right project or issue, decide what to work on next, bind branches and PRs to issues, and manage issue and project lifecycles.",
       "author": { "name": "PedroHenriqueNS" }
     },
     {
       "name": "agent-operating-model",
       "source": "./plugins/agent-operating-model",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "description": "Set up an agent operating model for any project — reads the repo, sizes a team of leads and specialists from concrete signals, proposes it in one message, and after one approval writes docs/OPERATING-MODEL.md, per-area practices in docs/practices/, a decision register in docs/decisions/, the .claude/agents/ files, and a CLAUDE.md pointer, with per-task model and effort rules and, by default, a floor in every agent file.",
       "author": { "name": "PedroHenriqueNS" }
     }

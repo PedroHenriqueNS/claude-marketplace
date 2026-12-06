@@ -64,7 +64,7 @@ When in doubt, prefer prose. Most architecture is adequately conveyed without a 
 
 ### Step 1: Survey the project
 
-Before writing anything, inspect the working directory:
+Before writing anything, inspect the working directory. Start with `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/docs_inventory.py" .`: one JSON with the manifests, the monorepo dirs, the event-broker dependencies of Step 1.5 and the existing docs with their line counts. If it can't run, do the checks below by hand.
 - Check which target files already exist (every file in the table above, and — if step 1.5 triggers — docs/EVENTS.md)
 - Read any existing README, source code, or config files (package.json, pyproject.toml, Cargo.toml, go.mod, etc.) to understand the stack and its pinned versions
 - Identify language/framework from file extensions and configs
@@ -73,7 +73,7 @@ Before writing anything, inspect the working directory:
 
 ### Step 1.5: Detect event-broker traffic (Kafka / RabbitMQ producers OR consumers)
 
-Run this grep against the manifest files of any detected language:
+The inventory's `event_broker_dependencies` already holds this grep's result. Without it, run this grep against the manifest files of any detected language:
 
 ```bash
 grep -rEl "kafkajs|@nestjs/microservices.*Kafka|node-rdkafka|confluent-kafka|@golevelup/nestjs-rabbitmq|amqplib|amqp-connection-manager|aio_pika|kombu|github.com/segmentio/kafka-go|github.com/streadway/amqp|github.com/rabbitmq/amqp091-go" \
@@ -120,7 +120,7 @@ Every doc references related docs using relative links. AGENTS.md and CLAUDE.md 
 
 ### Step 5: Check sizes
 
-Count the lines of every file you generated (`wc -l`, or read the file where the shell isn't available). Each file that CLAUDE.md imports (`AGENTS.md`, `docs/CONVENTIONS.md`, `docs/PITFALLS.md`) must be under 200 lines; if one is not, move detail into a linked file that nothing imports, then count again.
+Count the lines of every file you generated: run the inventory script again (its `living_docs` and `imported_over_200_lines`), or `wc -l`, or read the file where the shell isn't available. Each file that CLAUDE.md imports (`AGENTS.md`, `docs/CONVENTIONS.md`, `docs/PITFALLS.md`) must be under 200 lines; if one is not, move detail into a linked file that nothing imports, then count again.
 
 ### Step 6: Initialize git (if not already)
 

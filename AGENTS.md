@@ -17,7 +17,7 @@ Markdown (skill content + docs), JSON (manifests), validated by the Claude Code 
 plugins/<name>/.claude-plugin/plugin.json   # one plugin's identity + version
 plugins/<name>/skills/<skill>/SKILL.md      # the capability (+ optional references/ templates/; legacy evals/)
 plugins/<name>/evals/<case>/                # eval cases for `claude plugin eval` (prompt-creator, linear-flow, agent-operating-model, project-initializer, marketing-skills)
-plugins/<name>/scripts/                     # helper scripts that skills call (marketing-skills)
+plugins/<name>/scripts/                     # helper scripts that skills call (marketing-skills, agent-operating-model, project-initializer, skill-auditor)
 tests/                            # unit tests for the plugin scripts; not shipped with any plugin
 docs/                             # living documentation (start at SUMMARY.md)
 README.md · NOTICE · .gitignore · .gitattributes
