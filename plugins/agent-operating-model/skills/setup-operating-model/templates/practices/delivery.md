@@ -13,6 +13,7 @@ Read by every lead and specialist who touches CI, releases, deploys, infrastruct
 - A release reaches staging first. It reaches production only through a separate promotion, after it was tested in staging. No run deploys to both.
 - Every deploy, of whatever kind, runs only from the release workflow: no deploy by hand, and no deploy command in a list of owner steps.
 - Every production publish comes from a committed tree and records its commit.
+- Finished work is pushed when it finishes: the task branch at the end of the task; work in progress has no deadline.
 
 ## CI
 
