@@ -133,7 +133,7 @@ claude plugin validate ./plugins/<name>   # a single plugin + its skills
 
 ## Documentation maintenance
 
-These files are living documents. When you change the project, update the relevant doc in the same commit:
+These files are living documents. Every change updates, in the same commit, every piece of information in them that it makes stale; the map below says where each kind of change lands:
 
 - Architectural change (manifest layering, install flow) → `docs/ARCHITECTURE.md` (and any Mermaid diagram it depicts, in the SAME commit).
 - New/changed plugin or skill → `docs/FEATURES.md`.
@@ -144,7 +144,7 @@ These files are living documents. When you change the project, update the releva
 - Phase reached or priorities shifted → `docs/ROADMAP.md`.
 - An audit run (a tool's report plus this repo's triage of it) → `docs/audits/<tool>-<YYYY-MM-DD>.md`, linked from the ROADMAP item it serves.
 
-If you skip a doc update, note why in the commit message.
+A stale living doc is a failure, never a choice noted in the commit. No brief, scope or file list excludes the living docs, and an agent's report names the living docs it checked and the ones it changed.
 
 ---
 

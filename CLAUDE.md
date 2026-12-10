@@ -12,7 +12,7 @@ This file provides guidance to Claude Code when working with this repository.
 
 ## Living documentation
 
-Keep these files current as the project evolves:
+Keep these files current: a change that makes any of their information stale updates them in the same commit, and a stale one is a failure.
 - @AGENTS.md
 - @docs/ARCHITECTURE.md
 - @docs/CONVENTIONS.md
@@ -23,5 +23,3 @@ Keep these files current as the project evolves:
 - @docs/ROADMAP.md
 - @docs/STACK.md
 - @docs/SUMMARY.md
-
-Update relevant docs whenever making changes that affect architecture, features, stack, conventions, or reveal new pitfalls.
