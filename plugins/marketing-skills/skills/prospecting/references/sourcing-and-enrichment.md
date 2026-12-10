@@ -44,7 +44,7 @@ For acceptance rules, caching, and telling an error from a true no-match, see [e
 
 ## Verification
 
-Check every address when you enrich it, and **again within 7 days of sending** if the list has been sitting. Before using older CRM contacts, check them again. Verifying an address doesn't make it lawful to email.
+Check every address before it goes on the final list, again right before the user uploads it, and **again within 7 days of sending** if the list has been sitting. Cut competitors, wrong personas, do-not-contact entries and duplicates **before** you validate, so you don't pay for leads you'll drop. Before using older CRM contacts, check them again. Verifying an address doesn't make it lawful to email.
 
 | Result | Action |
 |--------|--------|
@@ -59,6 +59,17 @@ Check every address when you enrich it, and **again within 7 days of sending** i
 2. Send to resolved addresses in small batches, and watch bounces.
 3. Don't email unresolved ones. Use another permitted channel. Never use extra domains or mailboxes to absorb the bounces.
 
+Run the deeper catch-all check only on the catch-all results, not the whole list. Catch-alls can be most of a list. In one sender's 54-address list of founders and agencies, 36 came back catch-all; the deeper pass resolved 26 to valid and 7 to invalid, and left 3 unresolved. Estimate the cost before running it, from a small sample of the audience:
+
+```text
+credits = list size × standard check cost + catch-all count × deeper check cost
+credits per sendable lead = credits ÷ (valid + resolved valid)
+```
+
+With 1 credit per standard check and 3 per deeper check, that list cost 54 + 36 × 3 = 162 credits, of which the deeper pass took 108: about 4 for each of the 26 leads it recovered. Check your verifier's own prices. If the deeper pass costs more per resolved lead than sourcing a new one, source more instead.
+
+**After upload,** a validated list can still stall in a sending tool that runs its own verification: leads sit as "pending" and nothing goes out. Tell the user to upload already-validated lists with the tool's verification off and to check a sample of leads afterwards (active, not pending). See **cold-email**, `references/sending-ops.md`.
+
 Keep bounces under 2% per campaign, and pause if you go over. That's a practical limit, not a mailbox provider's rule. See **cold-email**, `references/deliverability.md`.
 
 ## Suppression list
@@ -70,7 +81,9 @@ Keep one list, sync it to every sending tool, and check it before each touch. In
 - competitors and partners, if the user chooses
 - anyone who said no. Keep them on the list: a cooldown doesn't cancel a "no"
 
-Match people by email, LinkedIn URL, and phone number, so an opt-out on one channel covers all of them. After a deletion request, keep only the minimum needed to avoid contacting that person again, and say so in the privacy notice.
+Match people by email, LinkedIn URL, and phone number, so an opt-out on one channel covers all of them. Check the list before every upload, not only before sends, and export unsubscribes from the sending tool into it at least before each upload.
+
+**Dedupe before every upload**, in this order: the sending workspace (everyone in any campaign there), the suppression list, earlier campaigns including finished ones, and any sister brand that shares the workspace or the audience. Then keep **one contact per company per campaign**. After a deletion request, keep only the minimum needed to avoid contacting that person again, and say so in the privacy notice.
 
 ## Records to keep
 

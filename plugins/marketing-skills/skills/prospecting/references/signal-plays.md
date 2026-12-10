@@ -39,7 +39,7 @@ These are starting points, not benchmarks. Adjust them to your sales cycle:
 | Tool added or dropped | 30 days | The decision may be over |
 | Priority mentioned in a talk or podcast | 90 days after the air date | Background only |
 
-Record the date of every signal. Without it, you can't prioritize the lead.
+Record the date of every signal, as a field rather than a note. Without it, you can't prioritize the lead. For the fields every signal lead carries, and how to test a signal against a control arm, see [signal-testing.md](signal-testing.md).
 
 ## From signal to play
 

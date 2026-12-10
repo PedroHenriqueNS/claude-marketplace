@@ -174,6 +174,8 @@ For each angle, generate multiple variations. Vary:
 
 Before delivering, check every piece of creative against the platform's character limits. Flag anything that's over and provide a trimmed alternative.
 
+When the brief or brand gives an approved CTA, every concept uses it character for character. Vary the message, visual, and audience; vary the CTA only when the request asks for CTA variants.
+
 ### Step 4: Organize for Upload
 
 Present creative in a structured format that maps to the ad platform's upload requirements.

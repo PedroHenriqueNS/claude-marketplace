@@ -44,7 +44,9 @@ The reader should see their own situation reflected back. "You/your" should domi
 
 ### One ask, low friction
 
-Interest-based CTAs ("Worth exploring?" / "Would this be useful?") beat meeting requests. One CTA per email. Make it easy to say yes with a one-line reply.
+Interest-based CTAs ("Worth exploring?" / "Would this be useful?") are the default. One CTA per email. Make it easy to say yes with a one-line reply.
+
+Other asks are worth testing next to the default: a small piece of the work sent without a call, a short call ask backed by one true proof point, or a 1/2/3 numbered menu. When to use each, and how to test them, is in [experiment-design.md](references/experiment-design.md#which-ask-goes-where).
 
 ---
 
@@ -136,6 +138,7 @@ If the facts give a segment no distinct problem or proof, say so in your notes. 
 - **Keep sister brands apart.** When brands share a workspace or a founder, one brand's copy (emails, LinkedIn messages and call scripts) never mentions the other (subjects, merge fields and signatures included), and each brand signs as its own owner, not as whoever runs the outreach.
 - **Check the list and suppression list** right before sending. Keep bounces under 2%.
 - **Keep cold email off your main domain**, set up SPF, DKIM, and DMARC, start slowly, and turn off open tracking. See [deliverability.md](references/deliverability.md) before launch.
+- **Gmail ends third-party "Send as" in January 2027** ([Google](https://support.google.com/mail/answer/17101213), checked 2026-12-10), and may block new setups before then. Find senders who use a personal Gmail account to send as a non-Google address; Workspace "Send as" and Gmail-to-Gmail aliases aren't affected. Move them to the provider's own interface, or to a tool connected directly to its SMTP or API. Before outreach resumes, test From, Reply-To, replies and SPF/DKIM/DMARC through the new path, and keep the suppression list, opt-outs and stop-on-reply. A reconnected mailbox isn't permission to send more.
 
 ## Beyond Email
 
@@ -144,6 +147,9 @@ Read the one you need:
 - [linkedin-outreach.md](references/linkedin-outreach.md) for manual LinkedIn outreach, with no automation
 - [outbound-plays.md](references/outbound-plays.md) for teardowns, product-led, problem-led, and founder-led outreach
 - [reply-handling.md](references/reply-handling.md) when someone replies. An agent alone may only suppress or pause someone who asked
+- [experiment-design.md](references/experiment-design.md) to structure campaigns so results compare: one source per campaign, four fixed step-1 slots, one ledger. Booked calls are the goal and positives the leading signal, never raw reply rate
+- [readout-and-sample-size.md](references/readout-and-sample-size.md) to read small campaigns: expected positives, what a test can detect, and keep, extend, or stop rules
+- [sending-ops.md](references/sending-ops.md) when a campaign shows leads but nothing goes out, and for the daily check
 
 ---
 
@@ -169,7 +175,7 @@ Before presenting, gut-check:
 - HTML, images, or multiple links
 - Fake "Re:" or "Fwd:" subject lines
 - Identical templates with only {{FirstName}} swapped
-- Asking for 30-minute calls in first touch
+- A 30-minute call ask in the first touch. A short call ask with two proposed times and a true proof point is a variant to test, not something to avoid
 - "Just checking in" follow-ups
 
 ---

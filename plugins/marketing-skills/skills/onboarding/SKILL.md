@@ -29,6 +29,8 @@ Focus first session on one successful outcome. Save advanced features for later.
 ### 3. Do, Don't Show
 Interactive > Tutorial. Doing the thing > Learning about the thing.
 
+**Start without a product tour.** Use an empty state that leads to action, one dismissible prompt in context for the next useful step, and a short checklist tied to the activation event. Add a tour when user evidence shows a specific step people can't get past with that help, and a test shows the tour gets them to value.
+
 ### 4. Progress Creates Motivation
 Show advancement. Celebrate completions. Make the path visible. Only mark a step done if it really is.
 
@@ -85,12 +87,13 @@ Amplitude's [Compass setup](https://amplitude.com/docs/analytics/charts/compass/
 
 **When to use:**
 - Multiple setup steps required
-- Product has several features to discover
+- Several actions are needed to reach the activation event
 - Self-serve B2B products
 
 **Best practices:**
 - 3-7 items (not overwhelming)
 - Order by value (most impactful first)
+- Mark progress from completed product actions; reading tour slides isn't activation
 - Start with quick wins
 - Progress bar/completion %
 - Celebration on completion
@@ -108,11 +111,14 @@ Empty states are onboarding opportunities, not dead ends.
 
 ### Tooltips and Guided Tours
 
-**When to use:** Complex UI, features that aren't self-evident, power features users might miss
+**Default:** no automatic modal tour. A complex UI alone isn't evidence that one is needed. Start with the empty state and one prompt at the point of action, and show the next prompt after that action, rather than stacking overlays.
+
+**When to use one:** usability sessions, support patterns, or funnel data show a concrete step users can't complete with contextual help (complex UI, features that aren't self-evident, power features users miss). Test a short, optional tour against the simpler flow, and keep it only if it improves activation or time to value without hurting later retention. Tour completion alone isn't a win; with small samples, call the result uncertain and keep watching.
 
 **Best practices:**
 - Max 3-5 steps per tour
 - Dismissable at any time
+- Started by the user or shown at the step where people get stuck; never blocking the first useful action
 - Don't repeat for returning users
 
 ---

@@ -30,6 +30,14 @@ Browser-based scanners can help create a checklist. Check any score or result yo
 
 **Optional discovery files:** `llms.txt` can list important public pages. `llms-full.txt` can combine them, but it may become large or out of date. An [AI Catalog](https://www.agentready.org/) at `/.well-known/ai-catalog.json` can list the public resources made for agents. AgentReady treats it as an emerging option. Never include private URLs, internal docs, or secrets. Google Search doesn't use `llms.txt` ([guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)).
 
+**Repeatable checks across agents:**
+
+- [ ] **Fetch the same key pages through each agent.** Start with the homepage, pricing, a core product page and the setup docs. In fresh ChatGPT, Claude, Perplexity and Gemini sessions where available, ask each to open the exact URLs and extract the same facts. Record the date, the assistant and model, its tool access, the final URL, the missing facts and any error. An answer from search snippets or memory doesn't prove the page was fetched; mark that as unverified.
+- [ ] **Compare responses by user agent.** Request the same URLs with a normal browser user agent and with the providers' documented search and user-fetch agents, at a low rate. Record the status, redirects, content type, challenge pages, and whether the same facts appear. A changed user-agent string is a simulation, not a real provider request: real traffic can come from other IPs, with signatures and caching. Confirm a failure in CDN logs or with a real assistant fetch before proposing a rule change, and keep training opt-outs separate.
+- [ ] **Plain HTML links:** load the initial HTML with JavaScript off. Important routes need real `<a href="/pricing">` links with useful text, not only click handlers, buttons, or links added after hydration. Follow them and confirm their pages return useful content.
+
+**Optional on Cloudflare:** [Search for Agents](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/) is in beta on all plans and is billed under AI Search pricing (ingestion, storage and queries). It indexes the site, advertises the endpoint on its pages, and returns Markdown from `/.well-known/search`. Turning it on is a change to the live site and needs the owner's approval, after reviewing the pricing and which public content it exposes. WAF and AI Crawl Control rules still apply. It helps retrieval; it doesn't guarantee citations or rankings.
+
 ## Read
 
 - [ ] **Initial HTML:** main facts and answers are visible without JavaScript (`AR-READ-01`).

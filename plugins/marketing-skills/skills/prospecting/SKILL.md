@@ -49,12 +49,14 @@ Output the ICP as a one-paragraph statement plus a checklist of pass/fail criter
 
 ### Phase 2 — Build the candidate list (discovery)
 
+**Segment first, then source.** Write the segment's pain in one line before pulling a lead, and build one list per segment or signal. For outbound run as experiments, cohorts of about 80 leads (about 100 for Local SMB) are the default; a list under about 25 can't be read alone, so merge it with one that shares its pain line or wait for the next wave. Cut obvious non-fits and duplicates before validating, since validation costs credits. Cohort sizing, the weekly refill and persona tagging are in [list-sizing-and-refill.md](references/list-sizing-and-refill.md).
+
 Source 2–3× more candidates than the user wants in the final list — qualification will cull aggressively.
 
 - **SaaS / B2B**: combine 2–3 sources for cross-verification. Apollo or ZoomInfo for firmographics; Clay or another enrichment provider to fill gaps; LinkedIn Sales Nav for decision-maker mapping.
 - **Local SMB**: browser-assisted research starting with Google Maps for the target category in the target area; cross-check with Yelp, the business website, social pages, and public directories.
 
-Read when needed: [signal-plays.md](references/signal-plays.md) to find accounts by recent events or visible gaps, [sourcing-and-enrichment.md](references/sourcing-and-enrichment.md) for sources beyond LinkedIn and provider tests, and [enrichment-playbook.md](references/enrichment-playbook.md) for multi-provider lookups, caching, and credit budgets.
+Read when needed: [signal-plays.md](references/signal-plays.md) to find accounts by recent events or visible gaps, [sourcing-and-enrichment.md](references/sourcing-and-enrichment.md) for sources beyond LinkedIn and provider tests, and [enrichment-playbook.md](references/enrichment-playbook.md) for multi-provider lookups, caching, and credit budgets. A signal is a hypothesis: to test one against a control arm, and for the fields every signal lead carries, see [signal-testing.md](references/signal-testing.md).
 
 If the user's list quality bar is high, smaller is better. 25 verified leads beats 250 mostly-junk ones.
 
@@ -67,7 +69,7 @@ Score every candidate against the ICP checklist. Add **evidence** (a source URL 
 - **Medium**: one credible source plus consistent search evidence
 - **Low**: incomplete or ambiguous evidence — flag what remains uncertain
 
-For email contacts (B2B / SaaS branches), **always verify deliverability before adding to the final list**, and again within 7 days of sending — see Email verifiers in [references/data-sources.md](references/data-sources.md), and sourcing-and-enrichment.md for catch-all and suppression rules. Don't ship leads with invalid or risky emails.
+For email contacts (B2B / SaaS branches), **always verify deliverability before adding to the final list**, again right before upload, and again within 7 days of sending — see Email verifiers in [references/data-sources.md](references/data-sources.md), and sourcing-and-enrichment.md for catch-all and suppression rules. Don't ship leads with invalid or risky emails.
 
 ### Phase 4 — Score and prioritize
 
@@ -79,6 +81,8 @@ Apply this rubric to SaaS, B2B, and Local SMB (Demand-signal has its own):
 | **Warm** | ICP fit + softer or older signal + contact verifiable |
 | **Cold** | Loose ICP fit OR no clear signal OR contact unverified |
 | **Skip** | Disqualifier hit (out of ICP, closed business, duplicate, irrelevant, low confidence) |
+
+A signal raises a score only if it ties to the pain the offer solves; a signal with no link to the problem is just a nicer first line.
 
 Branch-specific signals refine the scoring — see each reference file. Default ratio target: ~20% Hot, ~30% Warm, rest Cold/Skip.
 
@@ -92,6 +96,8 @@ After the table, always add **"Top outreach targets"** — the top 3–5 hot lea
 
 Columns vary by branch (see reference files), but every lead sheet includes:
 - score, business/company name, contact (where applicable), why-it's-a-prospect, source(s), confidence, last verified date
+
+For outbound run as experiments or refilled in waves, also include `persona`, `wave`, `source_tool`, `signal` and `signal_date`, so each segment and refill can be read on its own. A `signal_url` is an audit trail, never used in copy.
 
 ---
 
@@ -196,6 +202,8 @@ score,business,category,area,distance_km,website_status,website_url,social_urls,
 - [ ] Remove duplicates (by domain for SaaS/B2B, by business + address for Local SMB)
 - [ ] Every "Hot" lead has a verified contact + at least one source URL
 - [ ] No lead has an email that failed verification — move to a separate "invalid" bucket and flag for the user
+- [ ] Validated within 7 days of upload; unresolved catch-alls left out
+- [ ] Deduped against the sending workspace, the do-not-contact list, earlier campaigns and any sister brand; one contact per company per campaign
 - [ ] No lead labeled "Hot" lacks a clear buying signal
 - [ ] Confidence levels honest — "High" requires 2 independent sources, not just two of your own searches
 - [ ] No leads sourced from prohibited scraping (LinkedIn at scale, Google Maps bulk extract, etc.)
