@@ -25,7 +25,7 @@ Read the templates in this plugin's `templates/` folder — [claude-md.md](../..
 - a missing status line in `ARCHITECTURE.md` or `SUMMARY.md`, a feature block without PRD or fixed status, a phase without **Done when:**;
 - a maintenance map copied into `CONVENTIONS.md` instead of linked from `AGENTS.md`;
 - an `AGENTS.md` without a `## Decisions` section; propose one from the decisions the linked docs record;
-- living-docs wording that lets an update be skipped: "update the relevant docs", "note why in the commit message", a "Keep these files current" line without the stale-is-a-failure clause; propose the wording of the `agents-md.md` and `claude-md.md` templates;
+- living-docs wording that lets an update be skipped: "update the relevant docs", "note why in the commit message", a "Keep these files current" line without the stale-is-a-failure clause, "open the linked ones when a task needs them" without reading the whole file; propose the wording of the `agents-md.md` and `claude-md.md` templates;
 - a "Where conventions live" table that disagrees with the scoped `CONVENTIONS.md` files on disk.
 
 Leave alone any import that belongs to another plugin or tool, such as `@docs/OPERATING-MODEL.md`. Don't flag a structure the templates don't define as wrong just because it is extra.
