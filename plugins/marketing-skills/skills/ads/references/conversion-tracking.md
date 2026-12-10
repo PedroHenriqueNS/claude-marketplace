@@ -209,10 +209,10 @@ Add to every page, before `</body>`:
 
 ### Conversion tracking
 
-LinkedIn supports two methods:
+The Insight Tag supports two conversion types:
 
-**URL-based**: Fires when someone visits a specific URL (e.g., `/thank-you`).
-Set up in Campaign Manager > Analyze > Conversion Tracking > Create Conversion.
+**URL-based** (LinkedIn calls it "page load"): counts a visit to a page whose URL matches your rule (e.g., `/thank-you`). The tag fires on every load, which can include a refresh, the back button, or a direct visit. For most categories, LinkedIn [counts one conversion per member](https://www.linkedin.com/help/lms/answer/a420207) per conversion action within the same ad set and lookback window, so repeats don't add up for leads or sign-ups. Purchase and Add to Cart are not deduplicated. For those, use URL-based only on a page people reach once, after a confirmed order. Otherwise, use the event-based method below and call it once, after the order is confirmed.
+Set up in Campaign Manager > Measure > Conversion tracking > [Create conversion](https://www.linkedin.com/help/lms/answer/a9667156).
 
 **Event-based**: Fire manually on specific actions:
 
@@ -222,7 +222,7 @@ window.lintrk('track', { conversion_id: YOUR_CONVERSION_ID });
 
 ### LinkedIn CAPI
 
-For server-side tracking, LinkedIn offers a Conversions API. Set up via partner integrations (Segment, Tealium) or direct API calls. Deduplicates with the Insight Tag automatically when configured correctly.
+For server-side tracking, LinkedIn offers a Conversions API. Set up via partner integrations (Segment, Tealium) or direct API calls. Deduplication isn't automatic: create one conversion rule per source (browser and server), and send the same event ID from both: `eventId` in the API, and in the browser, `event_id` in `lintrk` or, for page loads, `_linkedin_event_id` set before the base tag. For the same account, LinkedIn then [counts only the Insight Tag event](https://learn.microsoft.com/en-us/linkedin/marketing/conversions/deduplication?view=li-lms-2026-10).
 
 ---
 
@@ -341,12 +341,12 @@ After installing any pixel, verify before going live:
 
 ## Common Mistakes
 
-- **Firing purchase events on button click instead of confirmed payment** — always fire on the success/thank-you page or after server confirmation
+- **Firing purchase events on button click instead of confirmed payment** — fire after server confirmation, or on a success page with a guard so refreshes and direct visits don't count. For Google Ads purchases, also send each order's unique [transaction ID](https://support.google.com/google-ads/answer/6386790), with no customer data
 - **Missing deduplication between pixel and server events** — without a shared `event_id`, you'll double-count conversions
 - **Not testing on mobile** — many pixels break on mobile browsers or in-app webviews
 - **Hardcoded test values** — remove test transaction amounts before going live
 - **Forgetting to exclude internal traffic** — your team's visits inflate conversion data
-- **Installing pixels without consent management** — GDPR/CCPA require user consent before firing tracking pixels in applicable regions
+- **Installing pixels without consent management** — consent or opt-out rules depend on the place and purpose (see **analytics**). If unsure, wait for opt-in
 - **Pixel installed but no conversion actions created** — the pixel collects data, but the ad platform won't optimize without defined conversion actions
 
 ---
@@ -362,9 +362,8 @@ Browser-only tracking is increasingly unreliable due to:
 - Running Meta or TikTok ads (strongly recommended)
 - Your audience is tech-savvy (higher ad blocker usage)
 - You need accurate purchase/revenue attribution
-- You're spending >$5K/month on any platform
+- Conversion volume or measured loss justifies it (there's no fixed spend threshold)
 
 **Server-side is optional when:**
 - Running Google Ads only (Enhanced Conversions covers most gaps)
-- Low ad spend / testing phase
-- B2B with LinkedIn only (Insight Tag is still reliable)
+- Short testing phase, while the setup still changes (low spend alone isn't a reason to skip it)

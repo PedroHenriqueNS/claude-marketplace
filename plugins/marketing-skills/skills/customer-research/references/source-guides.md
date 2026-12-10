@@ -230,6 +230,8 @@ B2C research requires different sources than B2B SaaS. Consumer buyers don't con
 
 One of the richest unfiltered sources for mobile/consumer products.
 
+**For Apple, use the limit in the aso skill.** [Apple's terms](https://www.apple.com/legal/internet-services/itunes/us/terms.html) restrict automated and similar manual copying, analysis, and monitoring. Don't fetch, scrape, or capture App Store pages. For the user's own app, use App Store Connect. For competitors, use material the user has the right to share. If they paste something once, mention the limit once, then help. Recommend legal review before they copy reviews, or track or analyze them systematically. For Apple, use the steps below only on App Store Connect reviews or reviews the user has the right to share. For Google Play, follow its limits in **aso**.
+
 **Read in this order:**
 1. **1-2 star reviews** — failure modes, unmet expectations, frustration peaks
 2. **3-star reviews** — honest tradeoffs and "it's good but…" feedback
@@ -241,7 +243,7 @@ One of the richest unfiltered sources for mobile/consumer products.
 - What they compared it to or switched from
 - Emotional language — "I love how…", "I'm so frustrated that…"
 
-**Search tip:** Sort by "Most Recent" to get fresh signal, then "Most Critical" for pain themes.
+**Search tip (Google Play, when a person reads the reviews):** Sort by "Most Recent" to get fresh signal, then "Most Critical" for pain themes.
 
 ### Amazon Reviews (for physical products or software with Amazon presence)
 

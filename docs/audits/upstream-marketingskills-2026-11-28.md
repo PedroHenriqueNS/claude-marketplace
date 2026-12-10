@@ -174,7 +174,7 @@ Scope: the 12 skills in section 4, after the owner approved a proposal for each 
 - **Triggers:** the 17 evals haven't been run.
 - **Apple listings:** the skill doesn't fetch or capture App Store pages. That's a cautious reading of Apple's terms, not a legal conclusion. The owner decided on 2026-11-30 to keep this limit.
 
-**Problems in current skills, not changed (outside the approved scope):**
+**Problems in current skills, not changed in `0.6.0` (outside the approved scope). `0.6.2` fixed all of them except the `analytics` description and `directory-submissions` (section 8):**
 - **`ads`:** says LinkedIn's Conversions API deduplicates automatically. [LinkedIn's documentation](https://learn.microsoft.com/en-us/linkedin/marketing/conversions/deduplication?view=li-lms-2026-10) requires a rule per source and the same `eventId`. Its thank-you page advice has no guard against page refreshes. Its spend threshold for server-side tracking also differs from `conversion-tracking`.
 - **`analytics`:** the description also lists "conversion tracking" and "attribution". Its GA4 reference still says "Mark as conversion", but GA4 marks key events. Its consent rule may be too broad.
 - **`directory-submissions`:** review its dofollow and domain-rating advice against Google's link spam policy.
@@ -183,3 +183,29 @@ Scope: the 12 skills in section 4, after the owner approved a proposal for each 
 - **`customer-research`:** check its App Store review steps against Apple's terms.
 
 **Process slips.** One writer's extra browser test sent one real request to savvycal.com, with a made-up path and ID. Two writers' scripts used a browser-like User-Agent. One of those writers then tried a blocked ICO page in a browser, stopping at the bot check. Another script requested a blocked Meta page again. The reports say no owner or project data was sent. See [PITFALLS](../PITFALLS.md) for what changed in the test process.
+
+## 8. Fixes to the current skills (`0.6.2`, 2026-12-10)
+
+Scope: the list of problems at the end of section 7. These fixes were first written on 2026-11-30 in PR 48, which was held until the claude-seo work ended and then closed. On 2026-12-10 the owner approved the exact list below. It was redone from the current `main`, without `directory-submissions`, with one new item: the guard for LinkedIn's URL-based conversions. Upstream had 65 newer commits than `2bf95ed` (up to `e3c5fbb`). None of them fixes these problems. No description changed. No evals were run, so the effect on answers wasn't measured.
+
+| Skill | What changed | Source |
+|---|---|---|
+| `ads` | LinkedIn needs one rule per source and the same event ID, whose name differs between the API and the browser. Success pages need a guard against refreshes and direct visits, and Google Ads purchases should send each order's unique transaction ID. The "LinkedIn only" exception is gone, because LinkedIn recommends sending browser and server events | [LinkedIn](https://learn.microsoft.com/en-us/linkedin/marketing/conversions/deduplication?view=li-lms-2026-10) (rechecked 2026-12-10), [Google Ads](https://support.google.com/google-ads/answer/6386790) |
+| `ads` | **New in `0.6.2`.** A URL-based ("page load") LinkedIn conversion fires on every load. LinkedIn counts one per member per action within an ad set, except Purchase and Add to Cart, which aren't deduplicated: for those, a page reached once after a confirmed order, or the event-based call. The menu is now Measure > Conversion tracking | [Create a conversion](https://www.linkedin.com/help/lms/answer/a9667156), [counting rules](https://www.linkedin.com/help/lms/answer/a420207) (page last updated about a year ago) |
+| `ads` | No fixed spend threshold for server-side tracking, as in `conversion-tracking` | Editorial, for consistency: no official source was checked for the US$5,000 figure |
+| `analytics` | GA4 marks key events, not conversions | [Google Analytics](https://support.google.com/analytics/answer/13128484?hl=en) |
+| `analytics`, `ads` | Consent rules vary by place and purpose. If unsure, wait for opt-in | [CNIL](https://www.cnil.fr/en/sheet-ndeg16-use-analytics-your-websites-and-applications), [GOV.UK](https://www.gov.uk/guidance/data-use-and-access-act-2025-data-protection-and-privacy-changes), [California](https://oag.ca.gov/privacy/ccpa), [Canada](https://www.priv.gc.ca/en/privacy-topics/technology/online-privacy-tracking-cookies/tracking-and-ads/gl_ba_1112/) |
+| `launch` | No single vendor for partner programs | Editorial |
+| `launch` | A free product may need disclosure even if no post is required | [FTC Guides, 255.5 Example 7](https://www.govinfo.gov/content/pkg/FR-2023-07-26/html/2023-14795.htm) |
+| `prospecting` | The published FCC order replaces the law-firm summaries, with its rules for exclusive opt-out methods | [91 FR, October 26, 2026](https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21821.htm) |
+| `customer-research` | Same cautious Apple limit as `aso`. This isn't a legal conclusion | [Apple's terms](https://www.apple.com/legal/internet-services/itunes/us/terms.html) |
+
+**Not changed or not confirmed:**
+- **`directory-submissions`:** left out. PR 48's new rule against creating profiles, posts or bookmarks just for a link conflicts with tiers 8, 11 and 12 of `directory-list.md`, and its description, DR and link-equity claims and DR targets remain. It needs its own review ([ROADMAP](../ROADMAP.md)).
+- **`analytics` description:** it still lists "conversion tracking" and "attribution". It needs the trigger evals and the owner's approval.
+- **Consent:** the sources don't cover the whole EU, and Canada's page is federal guidance that covers only behavioral advertising. California's opt-in rule for known under-16s was confirmed for selling data, not for sharing it. We didn't confirm whether the UK's new exception is in force. `legislation.gov.uk` returned no readable text.
+- **Sources not reopened on 2026-12-10:** apart from LinkedIn, the sources above were checked on 2026-11-30 and not reopened.
+- **`launch`:** the TRMNL figures weren't checked.
+- **FTC sources:** eCFR redirected to a block page, so it wasn't tried again. Two FTC pages returned 404, including the FAQ linked in `influencer-marketing/references/disclosure.md`. That link wasn't changed, because it may work elsewhere.
+
+**Reviews.** In PR 48, a reviewer who hadn't written the changes checked every added and removed line against its source and the related skills, then checked the follow-up edits. It found no blockers, and the owner approved seven of its wording suggestions. It checked most pages through extracted answers, not the full text, and this wasn't a legal review. The text carried over from PR 48 is byte for byte the same. Only the new LinkedIn item was reviewed again for `0.6.2`, by a reviewer who hadn't written it. It found that the first draft left out LinkedIn's one-per-member counting rule, so it would have moved lead forms off URL-based tracking for no reason. The text was rewritten from its proposal, and the counting rule was confirmed on LinkedIn's page. Whether the back button reloads the tag wasn't checked.
