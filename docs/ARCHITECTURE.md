@@ -32,6 +32,7 @@ claude-marketplace/
 │               ├── templates/        # optional output templates
 │               └── evals/evals.json  # legacy eval notes; no runner reads them
 ├── scripts/check_compliance.py       # the repo's own compliance gate
+├── scripts/marketplace-update/       # SessionStart hook that updates this marketplace's installs (copied to ~/.claude)
 ├── tests/                            # unit tests for the plugin scripts; not copied on install
 ├── docs/                             # this living documentation
 ├── README.md

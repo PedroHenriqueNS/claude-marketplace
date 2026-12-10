@@ -8,7 +8,7 @@ Primary source of truth for any AI agent (or human) working on **claude-marketpl
 
 ## Tech stack
 
-Markdown (skill content + docs), JSON (manifests), validated by the Claude Code CLI, plus standard-library Python scripts (`marketing-skills`). No package manager, bundler, or third-party packages. Full detail: [docs/STACK.md](./docs/STACK.md).
+Markdown (skill content + docs), JSON (manifests), validated by the Claude Code CLI, plus standard-library Python scripts (`marketing-skills`) and one macOS `sh` hook (`scripts/marketplace-update/`). No package manager, bundler, or third-party packages. Full detail: [docs/STACK.md](./docs/STACK.md).
 
 ## Repository structure
 
@@ -18,6 +18,7 @@ plugins/<name>/.claude-plugin/plugin.json   # one plugin's identity + version
 plugins/<name>/skills/<skill>/SKILL.md      # the capability (+ optional references/ templates/; legacy evals/)
 plugins/<name>/evals/<case>/                # eval cases for `claude plugin eval` (prompt-creator, linear-flow, agent-operating-model, project-initializer, marketing-skills)
 plugins/<name>/scripts/                     # helper scripts that skills call (marketing-skills, agent-operating-model, project-initializer, skill-auditor)
+scripts/                          # repo tools: check_compliance.py, and marketplace-update/ (the owner's SessionStart hook)
 tests/                            # unit tests for the plugin scripts; not shipped with any plugin
 docs/                             # living documentation (start at SUMMARY.md)
 README.md · NOTICE · .gitignore · .gitattributes
@@ -40,6 +41,7 @@ claude plugin eval ./plugins/<name> --trust-plugin --no-publish   # behavior eva
 - **Add a plugin:** create `plugins/<name>/.claude-plugin/plugin.json` + at least one `skills/<skill>/SKILL.md`, then add the matching entry to `marketplace.json` — in the **same** change.
 - **Bump a version or edit a plugin description:** change it in BOTH `plugin.json` and the `marketplace.json` entry (they must match).
 - **Install locally to test:** `/plugin marketplace add <path>` then `/plugin install <name>@pedrohenriquens`.
+- **After a plugin change lands on `main`:** install it on this machine right away, and check `claude plugin list` ([CONVENTIONS.md](./docs/CONVENTIONS.md#branching-and-pr-workflow)).
 
 ## Coding conventions
 
@@ -62,7 +64,7 @@ Plugin scripts have `unittest` tests in `tests/`; when to run them is in [CONVEN
 
 ## Known pitfalls
 
-Reserved name prefixes, version and description drift between the two manifests, relative `source` paths, derived-content licensing, line endings, the eval runner's defaults, and personal skills hiding bundled ones — all documented with fixes in [docs/PITFALLS.md](./docs/PITFALLS.md). Read it before your first manifest change.
+Reserved name prefixes, version and description drift between the two manifests, relative `source` paths, derived-content licensing, line endings, the eval runner's defaults, personal skills hiding bundled ones, and installs that fall behind the repo — all documented with fixes in [docs/PITFALLS.md](./docs/PITFALLS.md). Read it before your first manifest change.
 
 ## Documentation maintenance
 

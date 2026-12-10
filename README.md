@@ -30,6 +30,7 @@ claude-marketplace/
 │   ├── <plugin>/.claude-plugin/plugin.json
 │   ├── <plugin>/skills/<skill>/SKILL.md
 │   └── <plugin>/scripts/             # helper scripts (marketing-skills)
+├── scripts/marketplace-update/       # SessionStart hook that keeps installs current
 ├── tests/                            # tests for the plugin scripts; not installed
 └── README.md
 ```

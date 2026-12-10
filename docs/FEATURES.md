@@ -7,6 +7,7 @@ A "feature" in this repo is a **plugin**. Each ships a marketplace catalog entry
 - **Purpose:** make every plugin in this repo installable by name from one manifest.
 - **Behavior:** `/plugin marketplace add <path-or-owner/repo>` then `/plugin install <name>@pedrohenriquens`. See [ARCHITECTURE.md](./ARCHITECTURE.md#install-time-resolution).
 - **Implementation:** `.claude-plugin/marketplace.json`; each `source` is a relative path into `plugins/`.
+- **Keeping installs current:** on the owner's machine, a `SessionStart` hook ([scripts/marketplace-update/](../scripts/marketplace-update/README.md)) updates the installed `@pedrohenriquens` plugins when a new session starts. It leaves other marketplaces alone and skips `claude -p` and Agent SDK sessions. It only catches what the install step after each merge misses ([#47](https://github.com/PedroHenriqueNS/claude-marketplace/issues/47)).
 - **Status:** shipped (local install). Remote install pending push — see [ROADMAP.md](./ROADMAP.md).
 
 ## Best-practices compliance gate

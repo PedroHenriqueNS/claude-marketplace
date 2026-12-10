@@ -190,3 +190,13 @@ A recorded `history_file` also carries the recorder's environment (sandbox paths
 **Resolution:** a recheck before editing and an independent review caught these problems before commit. We then read the full relevant sections and the pages for nearby cases.
 
 **Apply:** before proposing a fix, read the whole section for the reader's setup, including its scope, exceptions and fallback. Then check the cases that the old rule covered and the new one might miss.
+
+## 2026-11-30 — Installed plugins fell behind the repo, and nothing updated them
+
+**Symptom:** a session ran `agent-operating-model` 0.1.0 while the repo was at 0.5.0, and 8 of the 11 installed plugins were behind. Nothing warned about it ([#47](https://github.com/PedroHenriqueNS/claude-marketplace/issues/47)).
+
+**Cause:** auto-update is off by default for a third-party marketplace, and Desktop sessions run with `DISABLE_AUTOUPDATER=1`, which turns off the whole pass. Its only override, `FORCE_AUTOUPDATE_PLUGINS=1`, also covers every other marketplace with auto-update on. The cache can still hold a newer version than the install record: after a marketplace refresh, loading the plugins (`claude plugin list`, `/reload-plugins`) downloads the new version, but leaves the installed one unchanged. Content pushed without a version bump never reaches an install (`already at the latest version`).
+
+**Resolution:** a `SessionStart` hook ([scripts/marketplace-update/](../scripts/marketplace-update/README.md)) runs `claude plugin marketplace update` and `claude plugin update` for this marketplace only. Those manual commands work under `DISABLE_AUTOUPDATER=1`. It skips `claude -p` and Agent SDK sessions: on 2026-12-02, batches of headless test runs fired it hundreds of times.
+
+**Apply:** after a plugin change lands on `main`, install it right away and compare `claude plugin list` with `plugin.json`. The hook only catches what that step misses. Bump the version in every change to a plugin.
