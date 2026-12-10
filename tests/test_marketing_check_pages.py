@@ -527,9 +527,17 @@ class Limits(NetworkCase):
         self.page(html, Content_Length="5000")
         page = self.check()[0]
         self.assert_incomplete(page, "truncated")
+        self.assertEqual((page["checks"]["visible_words"], page["checks"]["title"], page["checks"]["h1"]),
+                         ("incomplete",) * 3)
+        self.assertEqual(page["checks"]["same_title_and_canonical_as"], "not_compared")
         self.assertEqual(page["checks"]["hreflang_issues"], [])
         self.assertEqual(page["checks"]["json_ld_invalid_blocks"], 0)
         self.assertEqual(page["untrusted_page_data"]["canonical"]["total"], 1)
+
+    def test_a_cut_page_has_no_word_count(self):
+        self.page("<title>Acme</title><h1>Pricing</h1><p>one two three", Content_Length="5000")
+        checks = self.check()[0]["checks"]
+        self.assertEqual((checks["visible_words"], checks["title"], checks["h1"]), ("incomplete", "incomplete", "found"))
 
     def test_an_unexpected_error_affects_only_its_own_page(self):
         self.page("<p>ok")
@@ -902,6 +910,83 @@ class Html(NetworkCase):
         ):
             with self.subTest(html=html):
                 self.assertEqual(self.checks(html)["checks"]["json_ld"], expected)
+
+    def test_visible_words_title_and_h1_show_an_app_shell(self):
+        shell = ('<!doctype html><html><head><title>Acme</title><script src="/app.js"></script></head>'
+                 '<body><div id="root"></div><noscript>You need to enable JavaScript to run this app.</noscript>')
+        for html, expected in (
+            (shell, (0, "found", "not_found_in_received_html")),
+            ("<title>Pricing</title><h1>Pricing</h1><p>Three plans for teams", (5, "found", "found")),
+            ('<script>var a = "many words here"</script><style>p { color: red }</style>'
+             "<template><h1>hidden words</h1></template><p>one two", (2, "not_found_in_received_html",
+                                                                         "mentioned_but_not_parsed")),
+            ("text before<title>Late</title>", (2, "found", "not_found_in_received_html")),
+            ("<svg><title>Icon</title><text>Logo</text></svg>", (0, "mentioned_but_not_parsed",
+                                                                  "not_found_in_received_html")),
+            ("<template><title>X</title></template>", (0, "mentioned_but_not_parsed", "not_found_in_received_html")),
+            ("<!-- <title>X</title><h1>Y</h1> -->", (0, "mentioned_but_not_parsed", "mentioned_but_not_parsed")),
+            ("<title> </title><p>a", (1, "empty", "not_found_in_received_html")),
+            ("<title>A</title><p>text<script>var x = 1;", ("incomplete", "found", "not_found_in_received_html")),
+            ("<title>Open<p>the rest of the page", ("incomplete", "incomplete", "not_found_in_received_html")),
+            ("<noscript><h1>Enable JavaScript</h1></noscript>", (0, "not_found_in_received_html",
+                                                                  "mentioned_but_not_parsed")),
+            ("<title>A</title><svg><path></svg2><h1>Big heading</h1><p>words", ("incomplete", "found", "found")),
+            ("<title>A</title><noscript><p>Enable JavaScript<p>more", ("incomplete", "found",
+                                                                       "not_found_in_received_html")),
+            ("<title>A</title><template><p>a<p>b", ("incomplete", "found", "not_found_in_received_html")),
+        ):
+            with self.subTest(html=html):
+                checks = self.checks(html)["checks"]
+                self.assertEqual((checks["visible_words"], checks["title"], checks["h1"]), expected)
+
+    def test_title_is_the_first_one_in_the_head(self):
+        page = self.checks("<title> Real \n title &amp; more</title><body><svg><title>Icon</title></svg><h1>x")
+        self.assertEqual(page["untrusted_page_data"]["title"], "Real title & more")
+        self.assertNotIn("title", self.checks("<p>no title")["untrusted_page_data"])
+
+    def test_a_huge_title_is_capped(self):
+        parser = cp.PageParser()
+        parser.feed("<title>" + "word " * 200_000 + "</title>")
+        parser.close()
+        self.assertLess(len(parser.title), 2 * cp.MAX_TITLE)
+        page = self.checks("<title>" + "word " * 200_000 + "</title><p>x")
+        self.assertEqual(page["checks"]["title"], "found")
+        self.assertLessEqual(len(page["untrusted_page_data"]["title"]), cp.MAX_TEXT + 1)
+
+    def test_text_checks_survive_too_many_tags(self):
+        checks = self.checks("<title>A</title><h1>B</h1><p>one two" + "<link rel=x href=/>" * (cp.MAX_ITEMS + 1))["checks"]
+        self.assertEqual((checks["visible_words"], checks["title"], checks["h1"]), (3, "found", "found"))
+        self.assertEqual(checks["canonical"], "incomplete")
+
+    def test_text_checks_on_other_content_types(self):
+        checks = self.checks('{"title": "<title>x</title>"}', Content_Type="application/json")["checks"]
+        self.assertEqual((checks["visible_words"], checks["title"], checks["h1"]), ("not_html",) * 3)
+
+    def test_same_title_and_canonical_across_routes(self):
+        shell = '<title>Acme</title><div id="root"></div>'
+        for path in ("/", "/a", "/b"):
+            self.page(shell, path=path)
+        self.page(shell + '<link rel="canonical" href="/c">', path="/c")
+        self.page(shell, path="/", host="other.test")
+        self.page("<p>no title here", path="/untitled")
+        self.redirect("/d", "/")
+        urls = ["http://site.test/", "http://site.test/a", "http://site.test/b", "http://site.test/c",
+                "http://other.test/", "http://site.test/untitled", "http://site.test/d", "http://site.test/gone"]
+        early = []
+        report = cp.check(urls, lambda page: early.append(json.loads(json.dumps(page))))
+        same = {page["input"]: page["checks"].get("same_title_and_canonical_as") for page in report["pages"]}
+        # 7 redirects to 1's URL: the same page, so not a match for 1.
+        self.assertEqual(same, {1: [2, 3], 2: [1, 3, 7], 3: [1, 2, 7], 4: [], 5: [], 6: "not_compared",
+                                7: [2, 3], 8: None})
+        self.assertEqual(early[0]["checks"]["same_title_and_canonical_as"], "incomplete")
+
+    def test_pages_without_a_usable_title_or_canonical_are_not_matched(self):
+        for path in ("/e1", "/e2"):
+            self.page("<title> </title><p>x", path=path)
+        for path in ("/u1", "/u2"):
+            self.page('<title>Acme</title><link rel="canonical" href="/caf�">', path=path)
+        pages = self.check(*(f"http://site.test{p}" for p in ("/e1", "/e2", "/u1", "/u2")))
+        self.assertEqual([p["checks"]["same_title_and_canonical_as"] for p in pages], ["not_compared"] * 4)
 
     def test_markup_that_confuses_a_parser_never_gives_a_false_not_found(self):
         tags = ('<meta name="robots" content="noindex"/><link rel="canonical" href="/">'

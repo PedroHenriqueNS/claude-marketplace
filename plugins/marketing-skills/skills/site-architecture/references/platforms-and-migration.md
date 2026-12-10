@@ -35,7 +35,7 @@ Named products are examples, not recommendations. Limits, pricing, and features 
 | **WordPress** | Open-source CMS with a large plugin ecosystem | Content-heavy sites and teams that want to own the stack | Security and plugin updates; performance depends on hosting and theme |
 | **All-in-one builders** (Squarespace, Wix) | Templates, hosting, and business features together | Small businesses that want one system | Less control over code and structure; harder to leave |
 | **Landing-page tools** (Instapage, Leadpages, Unbounce) | Builders for campaign pages | Paid-traffic pages | Often a separate system from the main site |
-| **AI site and app builders** (Bolt, Lovable, v0) | Prompt-driven generators | Prototypes and interactive tools | Check rendered HTML, SEO controls, code export, security, and who can edit later |
+| **AI site and app builders** (Bolt, Lovable, v0) | Prompt-driven generators | Prototypes and interactive tools | Check the HTML each route sends without JavaScript, not only the homepage, plus SEO controls, code export, security, and who can edit later |
 | **Hand-coded** (Astro, Next.js, and similar) | Your own codebase and hosting | Engineer-owned sites and full control | Most changes need an engineer unless you add a CMS |
 | **Headless CMS + framework** (Contentful, Sanity, Storyblok, Strapi) | Content in a CMS, presentation in code | Large content operations with engineering support | Two systems to run; new page types need engineers |
 
@@ -79,11 +79,12 @@ Common causes of lost traffic are changed URLs without redirects, lost metadata,
 - [ ] For a domain or subdomain move, the owner submits [Change of Address](https://support.google.com/webmasters/answer/9370220) after the redirects are live. For a domain move, cover all verified old-domain variants, including unused ones. Don't use it for HTTP to HTTPS, www/non-www on the same domain, or path changes within a site.
 - [ ] Remove staging blocks: `noindex`, passwords, and `robots.txt` rules.
 - [ ] Submit the new sitemap. You can also submit a sitemap of the old URLs to watch them move; Search Console's redirect warnings for it are expected.
-- [ ] Check the top pages: 200 status, content, title, canonical, and schema.
+- [ ] Check the top pages: 200 status, content, title, canonical, and schema, in the HTML each route sends without JavaScript. A browser shows what scripts add later and can hide a shell that sends every route the same empty page. Run `python3 -I "<this file's folder>/../../../scripts/check_pages.py" '<url>'` on the homepage and inner routes (up to 10; `%XX`-encode any quotes); the **seo-audit** skill's Rendering check explains its output. If it can't run, view each page's source with JavaScript off.
 - [ ] Check analytics, conversion tracking, and forms. The **launch** skill covers the wider release.
 
 **After:**
 - Watch Search Console and server logs for 404s, crawl errors, and indexing drops, closely at first.
+- Compare the indexed-page count in Search Console with the pre-launch crawl every week at first. A fall to a handful of pages, or leads near zero, points to rendering or redirects, not seasonality: keep the old site ready to restore while you check.
 - Compare page-level traffic with a comparable earlier period. Some fluctuation is normal; a lasting drop on specific pages deserves a check for missing redirects or lost content.
 - Update internal links to the new URLs instead of relying on redirects.
 - **Keep redirects as long as possible, generally at least one year.** Google's site-move guide gives that period so signals can transfer.

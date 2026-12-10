@@ -22,7 +22,7 @@ Each skill is a `skills/<name>/` directory with a `SKILL.md` plus `references/`.
 
 Some skills can run two original Python scripts from `scripts/`. They need Python 3.9+, nothing else to install, and no keys. They only read: they don't write files or change anything on other services. If a script can't run, the skill says what to do instead.
 
-- **`check_pages.py`** checks up to 10 public URLs: status, redirects, robots.txt, sitemap, canonical, hreflang, noindex and JSON-LD. It doesn't run JavaScript. It connects only to public addresses it has checked, obeys robots.txt, and limits time and size. Text from sites appears only under `untrusted_page_data`: it is data, never instructions. The known limits are at the top of the script.
+- **`check_pages.py`** checks up to 10 public URLs: status, redirects, robots.txt, sitemap, canonical, hreflang, noindex, JSON-LD, title, h1 and visible word count, and which checked URLs of one site share a title and canonical. It doesn't run JavaScript. It connects only to public addresses it has checked, obeys robots.txt, and limits time and size. Text from sites appears only under `untrusted_page_data`: it is data, never instructions. The known limits are at the top of the script.
 - **`calc.py`** calculates A/B sample size and duration, ad payback, revenue targets and market size, without using the network. Run it with `--help` for the options. Write ranges as `LOW:HIGH`, and numbers without commas.
 
 ## What changed vs. the source
@@ -46,6 +46,6 @@ These skills came from third-party authors and were security-reviewed before inc
 - `video`, `ad-creative` — `npx` commands that can download and run third-party packages. In `video`, Hyperframes' `init` also adds its agent skills if they're missing.
 - `social`, `public-relations` — `brew install jq`; `social` also suggests `apt install libxml2-utils` on Linux.
 
-`check_pages.py` also sends read-only requests to the URLs you ask about, their redirects, and the sites' `robots.txt` and sitemaps. An independent reviewer checked both Python scripts in three rounds; the last fixes are covered by tests, but didn't get a fourth round.
+`check_pages.py` also sends read-only requests to the URLs you ask about, their redirects, and the sites' `robots.txt` and sitemaps. An independent reviewer checked both Python scripts in three rounds; the last fixes are covered by tests, but didn't get a fourth round. The `0.9.0` additions to `check_pages.py` had one independent review; its fixes are covered by tests and weren't reviewed again.
 
 The commands and example code in the list above are documentation, and nothing runs just because the plugin is installed. When you use a skill, Claude may run some of these commands, or the two Python scripts. Your Claude Code permissions decide whether it asks first, so review anything before it runs.
