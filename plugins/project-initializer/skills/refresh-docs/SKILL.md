@@ -24,6 +24,7 @@ Read the templates in this plugin's `templates/` folder — [claude-md.md](../..
 - a `PITFALLS.md` that was never split into rules plus `PITFALLS-HISTORY.md`;
 - a missing status line in `ARCHITECTURE.md` or `SUMMARY.md`, a feature block without PRD or fixed status, a phase without **Done when:**;
 - a maintenance map copied into `CONVENTIONS.md` instead of linked from `AGENTS.md`;
+- an `AGENTS.md` without a `## Decisions` section; propose one from the decisions the linked docs record;
 - living-docs wording that lets an update be skipped: "update the relevant docs", "note why in the commit message", a "Keep these files current" line without the stale-is-a-failure clause; propose the wording of the `agents-md.md` and `claude-md.md` templates;
 - a "Where conventions live" table that disagrees with the scoped `CONVENTIONS.md` files on disk.
 
@@ -37,7 +38,9 @@ Find claims the repo contradicts. Check at least:
 - each version in `STACK.md` matches the manifest or lockfile (`package.json`, `pyproject.toml`, `go.mod`, …) — quote both values;
 - a feature marked `planned` whose code exists, or `shipped` whose code doesn't;
 - a scope-table row with no file behind it, and a scoped file with no row;
-- commands in `AGENTS.md` that the manifests' scripts don't define.
+- commands in `AGENTS.md` that the manifests' scripts don't define;
+- a decision a linked doc records (a refused dependency, a phase's **Done when:**, a key design decision) that `AGENTS.md`'s Decisions section (or the `docs/decisions/INDEX.md` it links to) doesn't list, or a line there whose doc no longer holds it;
+- a file outside `docs/`, such as a plan or execution notes, that a doc says prevails over `docs/`; propose moving its decisions into the linked docs and the Decisions section.
 
 Quote the doc line and the repo fact side by side, so the user can judge without opening files.
 

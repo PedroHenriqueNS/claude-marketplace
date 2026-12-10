@@ -4,8 +4,9 @@ Primary source of truth for any AI agent working on the project. `CLAUDE.md` imp
 
 Format rules:
 
-- **Sections, in this order:** project overview (one paragraph); `## Hard constraints`; tech stack summary (link to `docs/STACK.md`); repository structure; development workflow (install, run, test, lint commands); coding conventions (link to `docs/CONVENTIONS.md`); commit and PR conventions; testing expectations; known pitfalls (link to `docs/PITFALLS.md`); `## Documentation maintenance`.
+- **Sections, in this order:** project overview (one paragraph); `## Hard constraints`; `## Decisions`; tech stack summary (link to `docs/STACK.md`); repository structure; development workflow (install, run, test, lint commands); coding conventions (link to `docs/CONVENTIONS.md`); commit and PR conventions; testing expectations; known pitfalls (link to `docs/PITFALLS.md`); `## Documentation maintenance`.
 - **Hard constraints** come right after the overview: a short numbered list of the rules that override every other consideration. Take the items from the survey or the user's answers, never invent them. There is no fixed count. When none are known, the section holds a TODO.
+- **Decisions** is the index of the decisions the linked docs record: a refused dependency in `STACK.md`, a phase's **Done when:** in `ROADMAP.md`, a key design decision in `ARCHITECTURE.md`. One line each: what was decided, in the words an agent would search for, and a link to the doc that holds the why and the details. Name the decision, never copy its values, so the linked doc stays the one source. Agents that plan search the linked docs with these words; without the index, a constraint written in terms of the current system never matches their search. Take the lines from the docs you generate or the user's answers, never invent them. When none are known, the section holds a TODO. When `docs/decisions/INDEX.md` exists, the section is one line linking to it.
 - **Repository tree:** an ASCII tree of the key directories. Mark paths that are planned but not yet on disk `(planned)`. The tree is not derivable from the code, so keep it even when a review such as `/doctor` proposes cutting directory layouts.
 - **Documentation maintenance** is written verbatim from the block below. It is the only copy of the map; `docs/CONVENTIONS.md` links to it. When the project is events-active, the events template appends its `docs/EVENTS.md` line to it.
 
@@ -25,6 +26,14 @@ These rules override every other consideration, including speed and convenience:
 1. <A rule from the survey or the user's answers — one numbered item per rule. When none are known, replace this list with the TODO below.>
 
 > TODO: List the rules that must never be broken (for example data that must never leave the region, or an API that must stay backward compatible).
+
+## Decisions
+
+One line per recorded decision; the linked doc holds the why and the details.
+
+- <What was decided, in the words an agent would search for — one line per decision. When none are known, replace this list with the TODO below.> — [docs/<DOC>.md](./docs/<DOC>.md)
+
+> TODO: List the decisions the linked docs record (a refused dependency, a phase's done-when criterion, a design choice), one line each with its doc.
 
 ## Tech stack
 
