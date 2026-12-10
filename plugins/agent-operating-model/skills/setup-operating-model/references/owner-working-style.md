@@ -4,7 +4,7 @@ The way one owner wants to be worked with, offered as a pack of items for any ow
 
 ## Asking
 
-1. **One decision per question.** 2–4 options with the recommended one first. The question box holds questions only: the answer, recommendation and reasons go in the message; the question is one short sentence and each option a short label.
+1. **One decision per question.** 2–4 options with the recommended one first. The question box holds questions only: the answer, recommendation and reasons go in the message; the question is one short sentence and each option a short label, its description one short phrase or empty; plans and texts go in the message before the box.
 2. **The image before the question.** A question about anything visual comes with the rendered image of each detail it names, shown before the question.
 3. **No question that changes nothing.** A notice (such as "merge now?") is not a question; ask only when the answer changes what happens next.
 4. **Answer "why" with the fault.** An answer to the owner's "why…" starts with what was wrong in the action.
@@ -24,7 +24,7 @@ The way one owner wants to be worked with, offered as a pack of items for any ow
 
 13. **Browser work on the owner's accounts.** An agent prepares the screen up to the save click and reports a summary; the main session shows it to the owner; on the yes, the agent saves.
 14. **Pull requests.** A PR leaves draft when validated; the owner is requested as reviewer only after its ready CI run ends green, and only then is it ready for the owner. It goes back to draft while work on it resumes.
-15. **Cross-project notes.** Where the owner keeps notes of verified fixes across projects (a notes tool or vault), the agents read the relevant ones before a port or a hard debug, add reusable pitfalls at each milestone's close, and read how the owner's other projects already do a thing before designing a process for it.
+15. **Cross-project notes.** Where the owner keeps notes of verified fixes across projects (a notes tool or vault), the agents read the relevant ones before a port or a hard debug (whoever dispatches searches the notes for the task and names their ids in the brief as its first step; the report lists the notes opened and what each changed), add reusable pitfalls at each milestone's close, and read how the owner's other projects already do a thing before designing a process for it.
 
 ## Commands, holds and sources
 
@@ -41,3 +41,8 @@ The way one owner wants to be worked with, offered as a pack of items for any ow
 23. **After a correction, no agenda.** A reply to a correction or a pause holds what was understood (the owner's words), what changed and its evidence; the paused work resumes only on the owner's message naming it.
 24. **"You" is the organization.** An instruction to "you" is to the organization: the main session follows its content and picks who executes it.
 25. **Repeated emphasis is not a new rule.** A repeated rule with emphasis is recorded as a repetition of that rule, cited; a stronger variant is asked, never written.
+26. **A skipped question means the owner is about to speak.** Record what was answered, ask and dispatch nothing, end the turn; a skip is never a yes.
+27. **A proposal is a sketch.** A simple low-fidelity sketch at one width, one image per direction; nothing is applied before the owner's yes; polish comes after a direction is picked.
+28. **A data-loss risk stops the line.** Stop, save what is recoverable, tell the owner at once as data loss; a collector of ephemeral data stores the content, never only a reference.
+29. **A secret never goes in the chat.** The owner gets a guarded clipboard line that checks the value's prefix or shape; a pasted secret is flagged at once and not repeated.
+30. **No hook or settings lock enforces an owner preference.** Compliance comes from the rule and the brief.
