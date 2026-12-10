@@ -25,6 +25,8 @@ Any reply stops the sequence. This guide covers how to sort replies, draft answe
 | **Legal or privacy request** | "Where did you get my data?" "Delete it" | Stop contacting them and tell the user now. Don't delete records that are needed to answer |
 | **Bounce** | Delivery failure | Suggest removing the address. A bounce doesn't prove they changed jobs |
 
+**Count positives, not replies.** A positive says they're interested, asks about price or details, accepts an offer (the sample, the teardown, the trial), or asks for a call. An information request usually counts; objections and referrals don't until they become one of those. A numbered-menu reply ("1") counts as the option it picks. Everything else, including "not now" and out of office, isn't a positive. An opt-out line that invites a reply ("reply 'no' and I won't follow up") raises the reply rate with no's, so report positives and booked calls. How they feed campaign decisions is in [readout-and-sample-size.md](readout-and-sample-size.md).
+
 Turn on stop-on-reply in every tool. Each channel must pause when someone replies on any of them. See [multichannel-cadence.md](multichannel-cadence.md).
 
 ## Reply quickly

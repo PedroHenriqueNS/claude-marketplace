@@ -115,6 +115,8 @@ Aim for **SLC: Simple, Lovable, Complete** ([Jason Cohen](https://longform.asmar
 
 If the first three fail, cut scope until one job passes. If Safe fails, fix it before anyone new gets access. Once all four pass, stop adding scope and launch publicly.
 
+For an announcement spread over several days, use the [launch-week format](references/launch-week.md#launch-week-format). Before each public release, run the [launch-day checklist](references/launch-week.md#launch-day-checklist): status page, support, recovery, and the approved social-proof queue.
+
 ---
 
 ## Five-Phase Launch Approach

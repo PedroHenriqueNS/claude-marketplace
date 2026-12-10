@@ -25,6 +25,7 @@ Ask the user for their own exports or pasted text. Don't scrape review sites or 
 - **Every concept names its source:** the review, ad, comment, or product fact behind it.
 - **Never invent a claim, number, quote, or testimonial.** A complaint proves that a problem exists. It doesn't prove how much the product improves it.
 - **Quote only with the right to quote.** A public review can guide the wording. Printing it as a testimonial needs permission where the platform or the law requires it, and the quote must stay accurate and typical of the result shown.
+- **The visual and the audience insight are claims too.** A physical feature, an included item, a size, or an audience preference ("the most common objection is price") comes from the product facts, reviews, or comments, or it's written as a hypothesis to test. Show the product only with what the sources say it has.
 - **Keep the qualifier.** If a number comes from a pilot, its size and period stay readable beside the claim. If they don't fit, drop the number.
 - **If there are no winning ads or reviews, say so and work from verified product facts.** Make no customer claims. Deliver only as many distinct concepts as the facts support, then ask for more sources. Headline variations of one sourced fact can share that source: a new brand can still get 15 RSA headlines from its verified features.
 - **Refresh the corpus:** add new winners as they scale, and reviews and comments about once a month.

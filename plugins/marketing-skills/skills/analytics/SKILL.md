@@ -222,6 +222,9 @@ dataLayer.push({
 ### Traffic From AI Assistants
 GA4's default channels include **AI Assistant**, based on a list of known referrers. It [leaves out Google's AI Overviews and AI Mode](https://support.google.com/analytics/answer/9756891) (checked 2026-11-30). Treat it as a minimum: visits without a referrer can show up as direct. For the wider effect, see **ai-seo**.
 
+### Comparing Sources by Revenue
+When conversion rate ranks acquisition sources one way and revenue another, show revenue per visitor (RPV) beside it, from matched cohorts with a fixed follow-up window. The formula, a worked example and the decision rule are in [revenue-per-visitor.md](references/revenue-per-visitor.md).
+
 ---
 
 ## Debugging and Validation

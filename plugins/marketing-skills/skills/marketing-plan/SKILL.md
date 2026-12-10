@@ -134,7 +134,7 @@ The anchors above are only a ballpark. To set a defensible number, use one of tw
 1. **Revenue-Based (5–40% of ARR)** — start from comfortable spend, forecast resulting revenue. Best when historical CAC data exists.
 2. **Goal-Based** — reverse-engineer the budget from the revenue target. Formula: `ceil(max(0, target ARR − retained starting ARR) / (ARPC × 12 × new-customer retention)) × CAC`. Best for fundraising or when the goal is fixed.
 
-Always add **10–20% experimental budget** on top — CAC is the main dependency, and the experimental layer is what funds the next-channel investment before the current one plateaus.
+Add **10–20% experimental budget** on top when the total is yours to set; when the request fixes the channels or the total, hold it inside a channel line and name it there, so the lines still sum to the total. CAC is the main dependency, and the experimental layer is what funds the next-channel investment before the current one plateaus.
 
 To size the market, use `references/market-sizing.md`. Only include cohorts in a rate once their window has closed (`references/measurement-framework.md`).
 

@@ -56,7 +56,7 @@ Four modes. Most teams over-index on one. Run at least three.
 
 **For finding an angle, data stories, reporter relationships, and repurposing** — see [references/story-angles.md](references/story-angles.md)
 
-**For writing a press release and choosing where to distribute it** — see [references/press-releases.md](references/press-releases.md). It's a record, not a pitch, and rarely earns coverage by itself.
+**For writing a press release and choosing where to distribute it** and for getting it past a wire's editorial review — see [references/press-releases.md](references/press-releases.md). It's a record, not a pitch, and rarely earns coverage by itself.
 
 **For preparing a podcast appearance** — see [references/podcast-guest-prep.md](references/podcast-guest-prep.md)
 

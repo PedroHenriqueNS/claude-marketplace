@@ -8,7 +8,7 @@ Sources cited: Princeton GEO study (KDD 2024), BrightEdge's AI Overviews trackin
 
 ## Contents
 - The Fundamentals
-- Google AI Overviews
+- Google AI Overviews (and EEA aggregator and supplier features)
 - ChatGPT
 - Perplexity
 - Microsoft Copilot
@@ -48,6 +48,14 @@ Google AI Overviews pull from Google's own index and lean heavily on E-E-A-T sig
 - Target "how to" and "what is" query patterns — these trigger AI Overviews most often
 
 **Watch for OKF.** In June 2026 Google introduced the [Open Knowledge Format](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) — a markdown spec for agent-readable site bundles. There is no confirmed signal that AI Overviews factor it in today, but the spec is published, the GitHub repo lives under `GoogleCloudPlatform`, and it ships inside Knowledge Catalog. For protocol-layer "register early" plays, it has the same shape as early schema.org adoption did a decade ago. See **Machine-Readable Files for AI Agents** in the main `SKILL.md` for how to generate and serve a bundle.
+
+### EEA aggregator and supplier features
+
+**Checked December 10, 2026.** Google's [aggregator](https://developers.google.com/search/docs/appearance/aggregator-feature) and [supplier](https://developers.google.com/search/docs/appearance/supplier-feature) features can also appear in AI Mode and AI Overviews **for users in the EEA**, where those AI features are available. To be eligible there, a site must be included in Search generative AI features in Search Console, and it still needs each feature's own requirements. Nothing guarantees placement. The standard aggregator feature also runs in South Africa for hotels and flights, but the documented AI extension is EEA-only.
+
+**The control and what it costs.** The [Search generative AI control](https://support.google.com/webmasters/answer/16908024) has covered all sites worldwide since August 31, 2026; there is no separate EEA opt-out. Under Settings > Search generative AI, excluding a property removes its links and content from AI Overviews, AI Mode and generative AI in Discover, and its content no longer grounds those answers. The site then gets no impressions or traffic from those features. Other Search results aren't affected, and the control doesn't govern training: that stays with `Google-Extended`.
+
+Before recommending a change, check whether a child property overrides its parent and which URLs are affected. Record the current setting and the baseline AI impressions, clicks and conversions. Explain the trade-off to the owner and agree on the scope; changing the setting needs the owner's approval.
 
 ---
 

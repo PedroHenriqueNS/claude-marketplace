@@ -49,6 +49,7 @@ Load the matching reference before you answer:
 | Audit or score a live account, quote a benchmark, or recommend changes to running campaigns | [audit-guardrails.md](references/audit-guardrails.md) |
 | Analyze Google Ads data, search-term waste, or pause/keep/scale with little data | [reading-google-ads-data.md](references/reading-google-ads-data.md) |
 | Decide if a channel is affordable, or work out payback and break-even CPL/CPC | [payback-period.md](references/payback-period.md) |
+| Plan or read ChatGPT Ads: fit, targeting, formats, business agents, reporting limits | [chatgpt-ads.md](references/chatgpt-ads.md) |
 
 **On live accounts, always:**
 - **Draft first.** Show current state → change → expected effect → rollback. Apply it only after the user explicitly approves that change, even a pause.
@@ -64,6 +65,7 @@ Load the matching reference before you answer:
 | Platform | Best For | Use When |
 |----------|----------|----------|
 | **Google Ads** | High-intent search traffic | People actively search for your solution |
+| **ChatGPT Ads** | Relevant offers while people research and compare | The account and market are eligible, with a concrete use case and a measurable test. Load chatgpt-ads.md first |
 | **Meta** | Demand generation, visual products | Creating demand, strong creative assets |
 | **LinkedIn** | B2B, decision-makers | Job title/company targeting matters, higher price points |
 | **Twitter/X** | Tech audiences, thought leadership | Audience is active on X, timely content |

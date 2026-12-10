@@ -242,7 +242,7 @@ Extract "content atoms" — self-contained moments from any long-form content th
 
 **Awareness:** Impressions, Reach, Follower growth rate
 
-**Engagement:** Engagement rate, Comments (higher value than likes), Shares/reposts, Saves
+**Engagement:** Engagement rate, relevant replies (worth more than likes), Shares/reposts, Saves per 1,000 impressions
 
 **Conversion:** Link clicks, Profile visits, DMs received, Leads attributed
 
@@ -252,7 +252,17 @@ Extract "content atoms" — self-contained moments from any long-form content th
 - Bottom 3 posts (what can you learn?)
 - Follower growth trend
 - Engagement rate trend
+- Reply quality and saves per 1,000 impressions (below)
 - Best posting times (from data)
+
+### Check Engagement Quality
+
+Keep the platform's raw numbers, and show your review separately. Spam, automation, your own replies and coordinated filler can inflate reply counts, which aren't automatically buyer interest.
+
+- **Reviewed replies** = raw replies − documented exclusions. Record each exclusion's count and reason. Exclude clear spam, your own replies and filler you have evidence is coordinated. Don't call an account a bot from a generic compliment, account age, or disagreement alone; mark unsure replies separately, and give the sample size if you checked only a sample.
+- **Reviewed replies per 1,000 impressions** = reviewed replies ÷ impressions × 1,000. With 80 replies, 40 documented exclusions and 10,000 impressions, the reviewed rate is 4 per 1,000, and the raw count stays 80. This is your analysis, not the platform's engagement rate or a verified count of people.
+- **Saves per 1,000 impressions** = saves ÷ impressions × 1,000: 25 saves on 10,000 impressions is 2.5. Use saves only where the platform shows them; no access is "unavailable," not zero. With zero impressions, the rate is undefined.
+- Compare the same platform, format, paid or organic status, post age and window. Impressions include repeat views, so these aren't rates per person. For a group of posts, divide summed counts by summed impressions instead of averaging post rates. Saves signal useful content; check qualified visits or leads before changing the plan, since no save-rate target proves sales.
 
 ### Optimization Actions
 

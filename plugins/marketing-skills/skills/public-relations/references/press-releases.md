@@ -10,6 +10,7 @@ A press release is a dated public record that something happened. It rarely earn
 - Writing rules
 - Distribution
 - What paid distribution gets you
+- Passing a wire's editorial review
 - Timing
 - Checklist
 
@@ -97,6 +98,34 @@ Set expectations before anyone pays:
 
 ---
 
+## Passing a Wire's Editorial Review
+
+Paid wires have editors who read every release before it goes out. EIN Presswire, for example, requires a newsworthy angle stated in the headline, a clear news source, and no "advertising hype" or "direct address" ([editorial guidelines](https://www.einpresswire.com/legal/editorial-guidelines), checked 2026-12-10). A release that reads like an ad is held, and its date slips until it's fixed. In one sender's releases held in November 2026 (a reported case, not checked), these patterns caused it:
+
+| Held | Example | Rewrite that passed |
+|------|---------|---------------------|
+| **Question or "How to" headline** | "Can AI Manage LinkedIn Ads, X Ads and Reddit Ads? Acme Brings B2B Ad Platforms into Claude" | "Acme Adds LinkedIn Ads, X Ads and Reddit Ads Support for AI Assistants" |
+| **"You" or "we" outside a quote** | "...shows whether ChatGPT recommends your business" | "...measures whether ChatGPT recommends a business" |
+| **Selling with no news** | "Enter a website and get a scored audit. No credit card required." | "Acme today launched a free audit that scores a website's..." |
+| **Calls to act** | "Run it at example.com/audit." | "The audit is available at example.com/audit." |
+| **Setup steps and sample prompts** | "1. Add the connector. 2. Sign in. 3. Ask for the work." | "Teams add the connector, sign in, and connect their accounts." |
+
+Editors aren't consistent, so fix every pattern before submitting, not only the flagged ones.
+
+- **The headline is a neutral announcement:** "[Company] Launches / Adds / Announces [thing]." Check the wire's own length limit.
+- **Open with the company and the event:** "[Company] today announced...", not a reader's question.
+- **Quotes give the company's reasoning.** EIN allows direct address inside a spokesperson's quote, but in the reported case a quote addressed to the reader ("your buyers") still read as an ad.
+- **Describe availability instead of telling the reader to act:** "is available at," "pricing starts at," never "Try it" or "Sign up."
+- **Put setup steps and example prompts on your own site,** and link to that page.
+- **Add one sentence of context** that makes it news: a market shift or the problem the launch answers.
+- **Question phrasing belongs on pages you control** (an FAQ, a guide, the newsroom copy), even when the goal is to be cited for that question. Keep the wire headline neutral, still naming the product category and platforms.
+
+**Fixing a held or scheduled release:** edit the copy, answer each issue in the wire's review page, and resubmit. An approved, scheduled release can usually go back to draft; it then re-enters review, so leave a few business days. Check every link after an edit. A distributed release can't be edited, so get the first one right. Resubmitting and any payment are the user's steps.
+
+**Account checks:** wires verify new accounts before the first release. In the same reported case, the profile had to match a real person and company (the legal company name, and the account holder's own LinkedIn rather than the company page), and the website had to show a physical business address in the footer or contact page. The user handles verification.
+
+---
+
 ## Timing
 
 - Choose a time when the spokesperson and the media contact can answer.
@@ -108,8 +137,9 @@ Set expectations before anyone pays:
 ## Checklist
 
 - [ ] Is there a concrete event, with a date?
-- [ ] Does the headline name the company and the event?
+- [ ] Does the headline name the company and the event, with no question or "How to"?
 - [ ] Does the lead work alone?
+- [ ] Is it free of "you" and "we" outside quotes, and of calls to act like "Try it"?
 - [ ] Is every number sourced?
 - [ ] Have the people quoted, customers, and partners approved their parts?
 - [ ] Are links few, with plain anchor text?

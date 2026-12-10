@@ -319,6 +319,8 @@ What to measure and benchmarks
 
 ## Tool Integrations
 
+**Gmail "Send as" for third-party addresses ends in January 2027** ([Google](https://support.google.com/mail/answer/17101213), checked 2026-12-10), and Google may block new setups before then. Check whether any sequence relies on a personal Gmail account sending as a non-Google address. Workspace "Send as" and Gmail-to-Gmail aliases aren't affected, and neither is a sequence an ESP sends through its own authenticated domain. For affected senders, propose the provider's own interface, a tool connected directly to its SMTP or API, or a deliberate move of the domain to Google Workspace. Before switching all sends, test From, Reply-To, replies, authentication and bounces with a small end-to-end send, and carry over suppression lists and automation state so a reconnect doesn't re-enroll anyone or duplicate queued messages. The user makes the switch.
+
 Key email tools:
 
 | Tool | Best For | MCP |
