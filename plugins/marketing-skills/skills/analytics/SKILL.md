@@ -53,6 +53,11 @@ Before implementing tracking, understand:
 ### 7. Recommend From the Stated Goal
 - Base the recommendation on the user's goal, not on what's easiest. Say what each option gives up
 
+### 8. Findings Are Observed, Causes Are Hypotheses
+- A finding is something you can point at: the link, tag, trigger, setting, or row that breaks a documented standard. Report it with its location and the standard it breaks
+- The symptom a defect would explain (a dip, a gap between two tools, a count that looks wrong) is a hypothesis until the data shows the mechanism. Write "consistent with" or "would explain," and name what would confirm it: a date range to compare, a tag to fire in debug mode, a report to pull
+- Something is clean only when it meets every documented standard, including each list of allowed values. A `utm_source` that is well-formed but not on the allowed list fails. Check each item against each standard as a matrix, with a script when there are more than a handful, and move anything "fine, with a note" to the findings
+
 ---
 
 ## Tracking Plan Framework

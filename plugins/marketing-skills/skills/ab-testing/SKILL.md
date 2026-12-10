@@ -136,6 +136,7 @@ Some changes only affect visitors who use them, such as a video, calculator, or 
 - Single, meaningful change
 - Bold enough to make a difference
 - True to the hypothesis
+- In a factorial design (two headlines × two images), cells that share a level are identical on it. Write the shared element once and reuse it word for word. A cell that also changes structure or staging, or adds a claim, confounds the factor it was meant to isolate
 
 ---
 

@@ -185,6 +185,8 @@ Identifies which features customers value most:
 
 Prepare the plan and drafts. Changing live prices or messaging customers needs the user's explicit approval, shown first.
 
+For the emails to existing customers, use the **emails** skill's [price-change sequence](../emails/references/price-change-sequence.md): heads-up, reminder and effective-date templates, with permanent or temporary grandfathering. Follow each account's contract and billing dates when choosing the branch.
+
 ---
 
 ## Pricing Page Best Practices

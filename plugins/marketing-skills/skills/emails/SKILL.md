@@ -44,6 +44,7 @@ Read the one that fits before you draft or audit. Use more than one when you're 
 | Plan a welcome, nurture, re-engagement, or onboarding flow | [sequence-templates.md](references/sequence-templates.md) |
 | Find missing lifecycle emails or audit a program | [email-types.md](references/email-types.md) |
 | Write or edit emails, CTAs, or personalization, or plan tests | [copy-guidelines.md](references/copy-guidelines.md) |
+| Tell existing customers about a price change | [price-change-sequence.md](references/price-change-sequence.md) |
 
 If the context file has a **Learnings** section, use its active lessons, and don't present ideas already tested as new. It's fine if there isn't one.
 
@@ -67,6 +68,10 @@ This skill creates drafts. **An agent never sends, enrolls contacts, or launches
 - Fewer, better emails win
 - Segment for relevance
 - Quality > frequency
+
+When one flow runs for several segments, each segment's version differs in substance: the situation it opens on, the example or proof it uses, and the next step it asks for. A version that changes only the greeting or one noun is the same email sent twice. Test it by reading one segment's email under another segment's name. If it still fits, rewrite it.
+
+Within a sequence, each email brings something the one before didn't. A proof point or example that already appeared comes back only when the later email adds to it.
 
 ### 4. Clear Path Forward
 - Every email moves them somewhere
@@ -105,6 +110,7 @@ Consider:
 - Benefit or curiosity-driven
 - 40-60 characters ideal
 - Test emoji (they're polarizing)
+- A subject line is a claim read on its own. Keep a fact's condition in it ("Up to 40% off annual plans," not "Up to 40% off" with the condition in the body), and put nothing in it the source material doesn't support
 
 **Patterns that work:**
 - Question: "Still struggling with X?"
@@ -258,6 +264,18 @@ Key emails:
 - Button text: Action + outcome
 
 **For detailed copy, personalization, and testing guidelines**: See [references/copy-guidelines.md](references/copy-guidelines.md)
+
+---
+
+## Correcting an Existing Sequence
+
+When the job is to repair or correct a draft, change what is wrong and keep what is right.
+
+- Rewrite or remove only the lines the facts contradict or can't support, plus what the request names (a typo, the tone, the length)
+- Keep everything the facts support: what the product does and for whom, its specifics, the terms of the offer, the structure and timing
+- Add no claim, section or email the request didn't ask for
+
+A corrected sequence that is accurate but has lost the draft's accurate specifics is a rewrite. The reader lost content nobody asked to remove.
 
 ---
 

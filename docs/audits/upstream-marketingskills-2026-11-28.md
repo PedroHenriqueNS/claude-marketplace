@@ -213,7 +213,9 @@ Scope: the list of problems at the end of section 7. These fixes were first writ
 
 ## 9. Upstream changes after the baseline (`2bf95ed..e3c5fbb`, reviewed 2026-12-10)
 
-Scope: the 65 commits (41 without merges, 81 files) upstream made between `2bf95ed` and `e3c5fbb` (2026-12-09). Read-only: upstream was cloned and read, never run. **No skill file changed. Nothing here is ported until the owner approves the exact list.**
+Scope: the 65 commits (41 without merges, 81 files) upstream made between `2bf95ed` and `e3c5fbb` (2026-12-09). Read-only: upstream was cloned and read, never run. The review itself changed no skill file.
+
+**Status, 2026-12-10: the owner approved every row marked "Port", and `0.7.0` ports them.** Each was rewritten into our text, since upstream's diff doesn't apply. `cold-email`'s "Writing for a List" also brought its two supporting edits (the "more steps than proof" section in `follow-up-sequences.md` and the Level 2 note in `personalization.md`). `demo-attribution.md` keeps our default of an optional question, with "required" only as a test, and our privacy note. `price-change-sequence.md` says an agent drafts and the user sends. `ai-seo` didn't grow. The other `SKILL.md` files grew by at most 2,094 bytes, and none crossed 20,000. A reviewer who hadn't written the port read every changed line against upstream and the sources and found no blockers. It found 8 smaller problems, and all were fixed. One of them: our `attribution` default (a channel list plus "Other") contradicted the new open-text advice for demo forms, so that line now points B2B demo forms to the reference. The fixes weren't reviewed again. The rows marked "Port with changes" are not ported: each waits for the owner's approval. No eval ran.
 
 **What changed.** 20 of our 47 skills, through `SKILL.md` text and 7 new references. No new skill. No `description` changed (the descriptions only appear as unchanged context). The rest is upstream's own tooling: partner guides (AXL, Manifold MCP, SpecStream, Converly and Ploy edits, the AISA rename), `tools/clis` fixes, CI checks for duplicate JSON keys and README badge tags, and version bumps. Our manifests have no duplicate keys (checked with `json` `object_pairs_hook`).
 
@@ -225,7 +227,7 @@ Scope: the 65 commits (41 without merges, 81 files) upstream made between `2bf95
 
 ### Changes to skills we ship
 
-PR #48's files (`ads`, `analytics`, `launch`, `prospecting`, `customer-research` references) wait for its replacement to merge. Rows for those skills are marked **after #48**.
+Rows marked **after #48** waited for PR 48's replacement, which merged as `0.6.2` (#55, section 8) before the port.
 
 | Skill | Upstream change | Verdict | Reason | Source checked |
 |---|---|---|---|---|

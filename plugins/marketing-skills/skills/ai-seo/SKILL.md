@@ -92,7 +92,7 @@ Google explicitly says:
 - **Don't chunk content for AI** — write for people, organize with normal headings and paragraphs
 - **Don't write separate content for AI** — that risks "scaled content abuse" spam policy
 - **Helpful, reliable, people-first content** wins — same E-E-A-T standards as regular Search
-- **Measure in Search Console's Generative AI performance report** — impressions in AI Overviews and AI Mode
+- **Measure in Search Console's Generative AI performance reports**
 
 **Other AI engines (ChatGPT, Claude, Perplexity, Copilot) behave differently:**
 - Clear passages, FAQs, tables, and definitions may be easier to use
@@ -248,10 +248,7 @@ AI systems prefer sources they can trust. Build citation-worthiness.
 - Author bios with relevant expertise
 
 **Freshness signals**
-- "Last updated: [date]" prominently displayed
-- Regular content refreshes (quarterly minimum for competitive topics)
-- Current year references and recent statistics
-- Remove or update outdated information
+- Change the "Last updated" date and `dateModified` only after updating facts or sources, never for a year swap, typo fix, or redeploy. Keep `datePublished`; visible and structured dates must match (sources in **seo-audit**)
 
 **E-E-A-T alignment**
 - First-hand experience demonstrated
@@ -421,7 +418,7 @@ Monthly manual check:
 
 ### Search Console expectations
 
-Google's guide points to the **Generative AI performance report** in Search Console (announced June 2026, live for all sites as of August 31, 2026). It shows **impressions only** for AI Overviews and AI Mode, by page, country, device, and date: no clicks or queries. Discover has a separate report. Check **Settings > Search generative AI**: [excluded sites can't appear](https://support.google.com/webmasters/answer/16908024); inclusion is the default, but check parent properties. These features still run on core Search ranking, so the standard reports remain the base. Bing Webmaster Tools reports Copilot and Bing AI citations. Third-party tools can compare engines, but check their methods.
+Search Console's **Generative AI performance reports** (all sites since August 31, 2026) show, since [December 1, 2026](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights), **clicks, impressions, and CTR** for AI Overviews, AI Mode, and Discover, by page, country, device, and date, with no individual queries. Check **Settings > Search generative AI**: [excluded sites can't appear](https://support.google.com/webmasters/answer/16908024); inclusion is the default, but check parent properties. These features still run on core Search ranking, so the standard reports remain the base. Bing Webmaster Tools reports Copilot and Bing AI citations. Third-party tools can compare engines, but check their methods.
 
 ---
 
@@ -450,7 +447,7 @@ For SaaS product, segment, blog, comparison/alternative, documentation, and loca
 - **Ignoring AI search entirely** — Check whether your key queries show AI answers
 - **Treating AI SEO as separate from SEO** — Good traditional SEO is the foundation; AI SEO adds structure and authority on top
 - **Writing for AI, not humans** — If content reads like it was written to game an algorithm, it won't get cited or convert
-- **No freshness signals** — Show when content was last updated, and change the date only after a real update
+- **Cosmetic freshness** — A new date with no real update misleads and lifts no citations
 - **Gating all content** — AI can't access gated content. Keep your most authoritative content open
 - **Ignoring third-party presence** — Check which independent sources shape answers for your prompts
 - **No structured data** — Schema markup gives AI systems structured context about your content

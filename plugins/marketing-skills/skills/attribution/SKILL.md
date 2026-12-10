@@ -85,9 +85,11 @@ When two channels claim the same conversions, the best tiebreaker is a well-desi
 Asking "How did you first hear about us?" can catch what tracking can't, such as podcasts, word of mouth, private groups, and "a friend told me". It's most useful for long cycles, for brands that grow through communities or referrals, and when much of the traffic shows as direct.
 
 - **Ask at conversion**, when people remember best: signup, first purchase, or demo request. Keep the question optional.
-- **Combine question types.** Open text picks up channels you didn't expect, while a list is easier to count but steers the answer. A good default is a list of your known channels, in random order where you can, plus an open "Other / tell us more". Tell people not to enter private information.
+- **Combine question types.** Open text picks up channels you didn't expect, while a list is easier to count but steers the answer. A good default is a list of your known channels, in random order where you can, plus an open "Other / tell us more". For B2B demo forms, start with open text instead (see [demo-attribution.md](references/demo-attribution.md)). Tell people not to enter private information.
 - **Treat answers as one input.** Memory is fuzzy, and people name the touch that stood out, not always the first. If 22% name YouTube, that's evidence of awareness; it doesn't mean YouTube earned 22% of conversions. Check the answers against tests before you write an allocation rule.
 - **Store answers** where you already keep the conversion record, with a notice and a legal basis. Send them to other tools only when needed. For fields that show how you know, see [first-party-tracking.md](references/first-party-tracking.md#put-the-source-on-the-record).
+
+**B2B demo forms:** use [demo-attribution.md](references/demo-attribution.md) for the optional-versus-required trade-off, the rep's "why now?" question on the first call, and comparing named answers with tracked sources.
 
 ## 5. Reconciling Sources That Disagree
 

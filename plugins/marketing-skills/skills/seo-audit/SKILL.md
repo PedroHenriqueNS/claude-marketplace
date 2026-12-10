@@ -146,6 +146,7 @@ Once the foundations are sound, read [rankings-push.md](references/rankings-push
 - Valid SSL certificate
 - No mixed content
 - HTTP → HTTPS redirects
+- **Back-button hijacking:** open key landing pages and ad destination URLs (with their campaign parameters) from a referring page you control, then press Back right away and again after using the page. Back should return to the previous page, with no added history entries, redirects or unexpected interstitials. Test desktop and mobile with third-party tags on, and check history and navigation handlers if it fails. Don't click paid ads to test this. Normal in-app route history is fine; trapping the visitor isn't. Google's [malicious practices policy](https://developers.google.com/search/docs/essentials/spam-policies#malicious-practices) covers it, including when an ad script causes it.
 - HSTS header (bonus)
 
 ### URL Structure
@@ -303,7 +304,7 @@ Before rewriting titles or auditing them in bulk, read [title-tags.md](reference
 - Comprehensive coverage of topic
 - Answers follow-up questions
 - Better than top-ranking competitors
-- Updated and current
+- Facts and examples current. Flag date-only freshness bumps: the visible update date and `dateModified` change only after a substantive edit (not a year swap, typo fix or redeploy), the original `datePublished` stays, and visible and structured dates match. See Google's [people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) and [byline date](https://developers.google.com/search/docs/appearance/publication-dates) guidance.
 
 ### User Engagement Signals
 
