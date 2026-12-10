@@ -4,11 +4,15 @@ Usage: dispatch-check.py [-v] [--cap LEVEL] [--effort-words low=x,medium=y,high=
 A dispatch line is a line with an arrow ("→") that names the agent type, model and effort of the call, in the
 message before the call or as the first line of its brief. --cap is the highest effort allowed (default high);
 --effort-words maps an effort to its word in the owner's language. Prints counts and descriptions only."""
-import json, sys
+import json, re, sys
 
 LEVELS = ["low", "medium", "high", "xhigh", "max"]
 ABOVE = set(LEVELS[LEVELS.index("high") + 1:])  # set by --cap
 WORDS = {}  # effort -> word in another language, set by --effort-words
+
+def cap_above(lv):
+    if lv not in LEVELS: sys.exit(f"--cap: unknown level {lv!r}, use one of {', '.join(LEVELS)}")
+    return set(LEVELS[LEVELS.index(lv) + 1:])
 
 def is_human_turn(msg):  # a real prompt resets the window; a tool_result-only user message does not
     c = msg.get("content")
@@ -16,7 +20,8 @@ def is_human_turn(msg):  # a real prompt resets the window; a tool_result-only u
 
 def named(word, line):
     w = WORDS.get(word, word)
-    return word.lower() in line or w.lower() in line or w.lower().replace("é", "e") in line
+    has = lambda x: re.search(rf"(?<![a-z0-9]){re.escape(x.lower())}(?![a-z0-9])", line)  # whole token: "high" never matches "xhigh"
+    return has(word) or has(w) or has(w.replace("é", "e"))
 
 def check(lines):
     text, out, seen = [], [], set()
@@ -58,6 +63,12 @@ def selftest():
     WORDS["medium"] = "médio"
     assert not check([good.replace("opus · medium", "Opus/médio")])[0]["no_line"]  # translated effort, any case
     WORDS.clear()
+    assert check([good.replace('"medium"', '"high"')])[0]["cap"] is False  # "high" is not above the default cap
+    assert check([good.replace("opus · medium", "opus · xhigh").replace('"medium"', '"high"')])[0]["no_line"]  # a line naming xhigh does not name high
+    assert cap_above("medium") == {"high", "xhigh", "max"}
+    try: cap_above("huge")
+    except SystemExit as e: assert "unknown level" in str(e)
+    else: raise AssertionError("unknown --cap level accepted")
     assert len(check([good, good])) == 1  # the same tool_use id written twice counts once
     assert check([good.replace('"type": "assistant"', '"type": "api-request-blob"', 1)]) == []  # copies skipped
     print("selftest ok")
@@ -68,7 +79,7 @@ if __name__ == "__main__":
     files = []
     it = iter(args)
     for a in it:
-        if a == "--cap": ABOVE = set(LEVELS[LEVELS.index(next(it)) + 1:])
+        if a == "--cap": ABOVE = cap_above(next(it, None))
         elif a == "--effort-words": WORDS = dict(p.split("=", 1) for p in next(it).split(","))
         elif a != "-v": files.append(a)
     for p in files:

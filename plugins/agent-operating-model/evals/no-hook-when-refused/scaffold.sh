@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Two apps, a shared package, CI, infra, auth data and a marketing folder; no CLAUDE.md.
-# Also used by approved-writes-files.
+# Same fixture as monorepo-proposes-leads, plus a CLAUDE.md that refuses hooks and a .mcp.json with a browser tool.
 set -euo pipefail
 mkdir -p apps/web/app apps/api/src/auth apps/api/src/users packages/ui/src infra/terraform .github/workflows marketing docs
 cat > package.json <<'J'
