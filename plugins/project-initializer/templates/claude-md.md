@@ -23,7 +23,7 @@ This file provides guidance to Claude Code when working with this repository.
 
 ## Living documentation
 
-Keep these files current: a change that makes any of their information stale updates them in the same commit, and a stale one is a failure. Only the first three are imported, because an import loads the whole file into every session at launch; open the linked ones when a task needs them.
+Keep these files current: a change that makes any of their information stale updates them in the same commit, and a stale one is a failure. Only the first three are imported, because an import loads the whole file into every session at launch. When a task needs anything from a linked one, read that whole file, never a range or a search excerpt.
 
 - @AGENTS.md
 - @docs/CONVENTIONS.md
