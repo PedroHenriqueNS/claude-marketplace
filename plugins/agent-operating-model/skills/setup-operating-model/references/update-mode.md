@@ -29,6 +29,7 @@ The proposal keeps the Step 4 shape, with the agent list grouped under the four 
 - **A protocol written by version 0.4.0 or earlier** also gets 0.5.0's additions as Adjust items, each with its diff: the brief's three opening lines (Owner's request, Scope, Review), the budget per task with `BLOCKED: budget`, no secondary problem and small stays small, agent files kept current by the main session, the rotation checklist S1–E5, the hand-back script that counts tokens, the report language as its own line, and each agent file's validated skills under **Skills and tools**. The same rule holds: a recorded owner decision (no floor, a report language) is kept.
 - **A protocol written by version 0.6.0 or earlier** gets 0.7.0's corrections as Adjust items, each with its diff:
   - one reviewer and one fix round per task (review cadence);
+  - the child wait capped at 170 s in a foreground shell loop (under the 180 s after which a foreground command may go to the background), never `Monitor` or a background command, in place of 4 min 30 s / 270 s;
   - a budget never below expected turns × the measured cost per turn, with a turn cap in every child's brief and `BLOCKED: turns`;
   - the feature branch pushed at each stop point, owner rules recorded in the scope the owner gave, and finished work pushed when it finishes;
   - rotation triggered by the last turn's context (about half the window) instead of megabytes, with the hand-back script counting the lead's whole tree;
