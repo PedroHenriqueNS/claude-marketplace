@@ -68,7 +68,7 @@ Reserved name prefixes, version and description drift between the two manifests,
 
 ## Documentation maintenance
 
-These files are living documents. When you make changes to this project, update the relevant docs in the same commit:
+These files are living documents. Every change updates, in the same commit, every piece of information in them that it makes stale; the map below says where each kind of change lands:
 
 - Architectural change → update `docs/ARCHITECTURE.md`
 - Architectural change that alters a flow depicted in a Mermaid diagram → update that diagram in the SAME commit (a stale diagram misleads agents because it looks authoritative). Diagram topology only; keep constraints in the prose beside it.
@@ -80,4 +80,4 @@ These files are living documents. When you make changes to this project, update 
 - Phase reached or priorities shifted → update `docs/ROADMAP.md`
 - Switching the target Claude model → re-run `update-for-model` to rewrite `docs/MODEL-NOTES.md` (currently tuned for Claude Opus 5.5); never hand-edit it into a second model's notes
 
-If you skip a doc update, note why in the commit message.
+A stale living doc is a failure, never a choice noted in the commit. No brief, scope or file list excludes the living docs, and an agent's report names the living docs it checked and the ones it changed.
