@@ -15,7 +15,7 @@ Phased plan. Update this whenever priorities shift, a milestone is reached, or n
 - Verify remote install: `/plugin marketplace add PedroHenriqueNS/claude-marketplace` → `/plugin install <name>@pedrohenriquens`.
 - Confirm `claude plugin validate .` passes in a clean clone.
 - Before making `marketing-skills` publicly installable, review the upstream license per [../NOTICE](../NOTICE).
-- ⏳ Close [#47](https://github.com/PedroHenriqueNS/claude-marketplace/issues/47) once the `SessionStart` hook ([scripts/marketplace-update/](../scripts/marketplace-update/README.md)) brings a new version to an install by itself. The hook runs in Desktop sessions, but so far every release was installed by hand first.
+- ⏳ Confirm that the `SessionStart` hook ([scripts/marketplace-update/](../scripts/marketplace-update/README.md)) brings a new version to an install by itself. [#47](https://github.com/PedroHenriqueNS/claude-marketplace/issues/47) was closed on 2026-12-10, after #54 merged. The hook runs in Desktop sessions, but so far every release was installed by hand first. If a release is still behind after a new session starts, reopen #47.
 
 ## Phase 2 — Validation automation (in-progress)
 
