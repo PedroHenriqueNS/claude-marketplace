@@ -23,7 +23,7 @@ This file provides guidance to Claude Code when working with this repository.
 
 ## Living documentation
 
-Keep these files current as the project evolves. Only the first three are imported, because an import loads the whole file into every session at launch; open the linked ones when a task needs them.
+Keep these files current: a change that makes any of their information stale updates them in the same commit, and a stale one is a failure. Only the first three are imported, because an import loads the whole file into every session at launch; open the linked ones when a task needs them.
 
 - @AGENTS.md
 - @docs/CONVENTIONS.md
@@ -35,6 +35,4 @@ Keep these files current as the project evolves. Only the first three are import
 - [docs/ROADMAP.md](docs/ROADMAP.md)
 - [docs/STACK.md](docs/STACK.md)
 - [docs/SUMMARY.md](docs/SUMMARY.md)
-
-Update relevant docs whenever making changes that affect architecture, features, stack, conventions, or reveal new pitfalls.
 ````
