@@ -114,6 +114,8 @@ Choose by peak volume, time to launch, total monthly cost, and two-way needs, no
 
 **Order:** brand, reason to read, specific value, one action and link, then the opt-out ("Reply STOP to opt out" in every marketing text).
 
+**State the action in words,** such as "Reply YES" or "Claim it:" before the link. The brand name, the price and the opt-out text aren't the ask, so a message with only those has no CTA. Transactional texts (a shipping update, a login code) don't need one. When the text is one part of a campaign, it carries the same single ask as the email and the ad.
+
 **Length:**
 
 | Encoding | One segment | Each segment in a longer message |

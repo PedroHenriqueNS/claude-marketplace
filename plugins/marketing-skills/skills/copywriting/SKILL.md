@@ -70,6 +70,15 @@ Use words your customers use. Mirror voice-of-customer from reviews, interviews,
 ### Claims Need Support, and a Declined Claim Names Its Unlock
 Write only claims the source material supports. Never drop an unsupported one silently: name it, say why it falls short, offer the closest supportable version, and say what evidence would unlock it (a review export, a written guarantee policy, a citable study).
 
+Four ways an unsupported claim gets back in:
+
+- **A condition dropped from a fact.** "Up to 40% off annual plans" can't become "Up to 40% off" in the headline with the condition in a footnote, because the headline is read alone. Cutting hedges ("almost," "very") never means cutting a fact's own condition.
+- **An implication stated as a fact.** "Syncs every hour" doesn't supply "always up to date," and "SOC 2 Type II" doesn't supply "bank-grade security." Write what the source states. Absolutes ("every," "always," "zero") need a source that states them.
+- **A softer version of a declined claim.** A review count you can't cite doesn't come back as "trusted by many," or a guarantee as "usually there fast." If a line only works because the reader infers the declined claim, it is the declined claim.
+- **A credential nobody supplied.** "Licensed," "certified," "expert" and "trained" are claims about people. With no credential in the source, describe what the service does and leave out who does it.
+
+An annotation or rationale is held to the same standard as the copy it explains.
+
 ### One Idea Per Section
 Each section should advance one argument. Build a logical flow down the page.
 
@@ -184,6 +193,18 @@ Examples:
 - "Start My Free Trial"
 - "Get the Complete Checklist"
 - "See Pricing for My Team"
+
+### On a Page You Build, the CTA Works
+
+When the deliverable is a built page (HTML, a component, a template), the primary CTA is a control a visitor can use: a link to the destination the brief or brand gives (a URL, or `tel:` or `mailto:` when that's what the brief gives), or a form's own submit button. A placeholder (`#`, `example.com`, "TBD") isn't a destination.
+
+With no destination given:
+
+- Link the CTA to a section the page already has, such as its closing "next step" section, and repeat the CTA there
+- Keep a form's fields, submit button and `method="post"`, and don't script a fake success state
+- Tell the owner which link or form `action` to replace, in a code comment or the hand-off note, where visitors won't read it
+
+Never ship the CTA disabled, or next to copy saying the action is unavailable, because you lack a URL. A limit the brief states (a date, a region, a waitlist) is a fact and stays next to the CTA. A missing URL is a note for the owner, never a reason to invent one.
 
 ---
 

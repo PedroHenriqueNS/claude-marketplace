@@ -4,6 +4,7 @@ Scope: everything upstream changed since our copy, and every upstream skill we d
 
 - **Our copy = upstream v2.5.1, commit `8bfcdff` (2026-06-16)** — found by diffing our 41 `SKILL.md` files against every upstream commit from mid-May to July; the remaining differences are our own edits.
 - **Upstream now = `2bf95ed` (2026-11-26, v2.14.29)**: 639 commits touch `skills/`; every one of our 41 skills changed.
+- **Next review: `2bf95ed..e3c5fbb` (2026-12-10)** is in [section 9](#9-upstream-changes-after-the-baseline-2bf95ede3c5fbb-reviewed-2026-12-10).
 - Method: six parallel read-only reviews (new skills with code; other new and never-copied skills; three bands of our 41 by churn; cross-cutting security, partners and descriptions), plus spot checks.
 
 ## 1. Problems in our current copy (independent of any port)
@@ -209,3 +210,86 @@ Scope: the list of problems at the end of section 7. These fixes were first writ
 - **FTC sources:** eCFR redirected to a block page, so it wasn't tried again. Two FTC pages returned 404, including the FAQ linked in `influencer-marketing/references/disclosure.md`. That link wasn't changed, because it may work elsewhere.
 
 **Reviews.** In PR 48, a reviewer who hadn't written the changes checked every added and removed line against its source and the related skills, then checked the follow-up edits. It found no blockers, and the owner approved seven of its wording suggestions. It checked most pages through extracted answers, not the full text, and this wasn't a legal review. The text carried over from PR 48 is byte for byte the same. Only the new LinkedIn item was reviewed again for `0.6.2`, by a reviewer who hadn't written it. It found that the first draft left out LinkedIn's one-per-member counting rule, so it would have moved lead forms off URL-based tracking for no reason. The text was rewritten from its proposal, and the counting rule was confirmed on LinkedIn's page. Whether the back button reloads the tag wasn't checked.
+
+## 9. Upstream changes after the baseline (`2bf95ed..e3c5fbb`, reviewed 2026-12-10)
+
+Scope: the 65 commits (41 without merges, 81 files) upstream made between `2bf95ed` and `e3c5fbb` (2026-12-09). Read-only: upstream was cloned and read, never run. The review itself changed no skill file.
+
+**Status, 2026-12-10: the owner approved every row marked "Port", and `0.7.0` ports them.** Each was rewritten into our text, since upstream's diff doesn't apply. `cold-email`'s "Writing for a List" also brought its two supporting edits (the "more steps than proof" section in `follow-up-sequences.md` and the Level 2 note in `personalization.md`). `demo-attribution.md` keeps our default of an optional question, with "required" only as a test, and our privacy note. `price-change-sequence.md` says an agent drafts and the user sends. `ai-seo` didn't grow. The other `SKILL.md` files grew by at most 2,094 bytes, and none crossed 20,000. A reviewer who hadn't written the port read every changed line against upstream and the sources and found no blockers. It found 8 smaller problems, and all were fixed. One of them: our `attribution` default (a channel list plus "Other") contradicted the new open-text advice for demo forms, so that line now points B2B demo forms to the reference. The fixes weren't reviewed again. The rows marked "Port with changes" are not ported: each waits for the owner's approval. No eval ran.
+
+**What changed.** 20 of our 47 skills, through `SKILL.md` text and 7 new references. No new skill. No `description` changed (the descriptions only appear as unchanged context). The rest is upstream's own tooling: partner guides (AXL, Manifold MCP, SpecStream, Converly and Ploy edits, the AISA rename), `tools/clis` fixes, CI checks for duplicate JSON keys and README badge tags, and version bumps. Our manifests have no duplicate keys (checked with `json` `object_pairs_hook`).
+
+**Fit with our copy.** A dry run of upstream's diff on our skills applies almost nothing cleanly: our text changed in `0.3.0`–`0.6.1`, and we dropped `metadata.version`. Every port is a rewrite into our text, not a patch.
+
+**Security and placements.** The added lines have no hidden characters, HTML comments, install or pipe-to-shell commands, or fetch-and-follow instructions. Paid placements only appear as AXL rows in `emails`, `revops` and `events` (AXL is in `partners.json`). `c649eb2` ("Port the general skill rules from Magister's fork") adds generic rules and doesn't name Magister. Truelist appears once, as "Truelist's Enhanced strategy" in a list of verifiers. EIN Presswire, Cloudflare and Supabase are not in `partners.json`. The cold-email, prospecting and press-release data come from the maintainer's own campaigns ("three projects", about 3,700 sends) and can't be checked.
+
+**Arithmetic re-run:** the Poisson table in `readout-and-sample-size.md` (P(0) = 92%, 73%, 30%, 2%, and 38% for a source 3× better), its power table (3× with about 7 control positives ≈ 82%, 2× with about 20 ≈ 80%), the Fisher thresholds in `signal-testing.md` (5 vs 0 of 19: p = 0.046; 8 vs 1 of 80: p = 0.034), the credit estimate (54 + 36 × 3 = 162) and the RPV and saves-rate examples are all right.
+
+### Changes to skills we ship
+
+Rows marked **after #48** waited for PR 48's replacement, which merged as `0.6.2` (#55, section 8) before the port.
+
+| Skill | Upstream change | Verdict | Reason | Source checked |
+|---|---|---|---|---|
+| ab-testing | Factorial cells share identical wording for a shared level | Port | Closes a real confound gap; one line | — (method) |
+| ad-creative | Visual and audience claims need a source or a "hypothesis" label; approved CTA used word for word | Port with changes | Our copy lacks upstream's `inputs/` workflow, so the rule goes in our own claims checklist | — |
+| ads (after #48) | New `chatgpt-ads.md` and a row in the platform table | Port with changes | A new platform we don't cover, and the text carries approval steps for writes and spend. Keep the "checked" date and "access varies"; markets outside the US weren't checked | OpenAI Help: [overview](https://help.openai.com/en/articles/20001207) (who sees ads, 50/100 characters, 4–6 images), [campaigns](https://help.openai.com/en/articles/20001210) (home-country limit), [measuring](https://help.openai.com/en/articles/20001214) (15 min / 7–8 h / 24–48 h, 7/14/30-day click and 0/1-day view windows, `order_created`), [plugin](https://help.openai.com/en/articles/20001558) (no conversion value, 50 events in 15 min), [business agent](https://help.openai.com/en/articles/20001651): all confirmed |
+| ads (after #48) | Audit check: PMax image extraction on by default from 2026-12-04 | Port with changes | We don't ship `google-ads-audit-checklist.md`; add the check to `platform-setup-checklists.md` | [Google Ads developer blog](https://developers.google.com/ads/blog/posts/2026/10/upcoming-changes-to-image-extraction-in): confirmed |
+| ads | Audit check: Italy Shopping ads removed from 2026-12-16 | Leave out | Temporary and tied to an injunction; it goes stale fast. The fact is right | [Google Ads Help 2454022](https://support.google.com/google-ads/answer/2454022): confirmed |
+| ai-seo | Search Console AI reports now have clicks and CTR, for Search and Discover | Port | Our text says "impressions only" (lines 95 and 424), which is now wrong. Swap text so the file doesn't grow | [Search Central blog, 2026-12-01](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights): confirmed |
+| ai-seo | EEA aggregator and supplier units in AI Mode and AI Overviews; the Search Console control (worldwide since 2026-08-31) and what excluding a site does | Port with changes | Our `Google-Extended` line is right, but doesn't name the Search Console control. Add it to `platform-ranking-factors.md`, with no growth in `SKILL.md` | [aggregator](https://developers.google.com/search/docs/appearance/aggregator-feature), [supplier](https://developers.google.com/search/docs/appearance/supplier-feature), [control](https://support.google.com/webmasters/answer/16908024): confirmed |
+| ai-seo | Freshness: change the date only after a substantive edit, keep `datePublished` | Port with changes | Line 453 already says it, but lines 250–251 still say "Last updated prominently displayed". Align them | [Google helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) ("changing the date of pages to make them seem fresh"), [byline dates](https://developers.google.com/search/docs/appearance/publication-dates): confirmed |
+| ai-seo | Fetch key pages through each agent; compare user agents; plain HTML links; Cloudflare Search for Agents | Port with changes | Useful checks for `agent-readiness.md`. A changed user agent is a simulation, which upstream says. Cloudflare is optional, beta and paid by usage | [Cloudflare docs](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/): beta, all plans, usage pricing confirmed |
+| ai-seo | Generative AI line "Measure in … reports" with Discover | Port | Same fact as above | as above |
+| analytics (after #48) | "Findings are observed, causes are hypotheses" principle | Port | A real gap: audits report a defect as a cause. Generic | — |
+| analytics (after #48) | Revenue per visitor by source, with a matched cohort window | Port with changes | The math is right and it fits rule 6 (matched windows). About 2.2 KB, so it may go in a new reference | Arithmetic re-run |
+| attribution | New `demo-attribution.md`: open-text form field, "why now?" on the first call, compare with tracked sources | Port | A gap for sales-assisted B2B; no vendor; it says the example isn't a benchmark | — |
+| attribution | Default wording changes to open text first | Leave out | Opinion; our line 85 is already neutral. The reference above covers B2B demos | — |
+| cold-email | Gmail third-party "Send as" ends in January 2027 | Port with changes | Confirmed and actionable. Add that Google may block new setups before then. Upstream cites two Google pages; both say the same | [Gmail Help 17101213](https://support.google.com/mail/answer/17101213), [22370](https://support.google.com/mail/answer/22370): confirmed |
+| cold-email | "Which ask goes where" (interest, done-for-you sample, call, numbered menu) and a softer "no 30-minute call" rule | Port with changes | Turns a fixed rule into a test, which is better. Our "Interest-based CTAs beat meeting requests" stays as the default; the maintainer's figures (0 of 1,102, and so on) are labeled as one sender's data | Not checkable |
+| cold-email | "Writing for a List": one sequence per segment, the swap test | Port | Closes a gap: our skill writes single emails. Generic | — |
+| cold-email | Footer address from the brand's published policy; sister brands kept apart | Port | Privacy and correctness; generic | — |
+| cold-email | `experiment-design.md` and `readout-and-sample-size.md`; positives instead of replies | Port with changes | A real gap (we have no readout method), and the math is right. Keep the decision rules as defaults, and keep the figures labeled as one sender's | Arithmetic re-run |
+| cold-email | `sending-ops.md`: capacity math, top-ups, inbox admission | Port with changes, mostly leave out | Conflicts with our `deliverability.md`: "the fix is more inboxes" is the volume spreading we forbid (snowshoe), the ungated top-up enrolls leads with no approval, and "re-add leads" is enrolling, which an agent never does. Keep only the read-only "leads that never send" diagnosis and the daily check, for the user to act on | [Spamhaus](https://www.spamhaus.org/faqs/domain-blocklist/) (already cited by us) |
+| cold-email | `reply-handling.md`: positive defined; "move to a call in the first answer" | Port with changes | Take the definition. The reply is still a draft the user sends (our rule at line 8) | — |
+| cold-email | `deliverability.md` stop-loss: warmup score under 90; no positives after step 2 | Leave out | "Warmup score" is one tool's metric; our "when to stop" table already has "few positive replies" | — |
+| conversion-tracking | Link text names files in `assets/` | Leave out | We shipped text only, with no `assets/` | — |
+| copywriting | Four ways an unsupported claim comes back (dropped condition, implication, softened claim, missing credential) | Port | Extends our "Claims need support" rule with concrete failure cases | — |
+| copywriting | A built page's CTA links to a real destination, never `#` or a disabled button | Port | Prevents broken deliverables; generic | — |
+| copywriting | Eyebrows only on the hero and feature sections (written by an AI coding tool, `211e93c`) | Leave out | Taste with no evidence | — |
+| copywriting, emails, marketing-plan | "When the request fixes the form, deliver only that form" | Leave out | Restates instruction following, which the model already does ([CONVENTIONS](../CONVENTIONS.md#authoring-skills-and-plugins)) | — |
+| emails | Segment versions differ in substance; no repeated proof; subject line keeps a fact's condition; "Correcting an existing sequence" | Port | Same claim rules as copywriting, plus a rule against losing accurate content in a fix | — |
+| emails | New `price-change-sequence.md` (3 emails, grandfathering branches, billing checks) | Port | A gap; it says the templates don't authorize sending or changing billing | — |
+| emails | Gmail "Send as" migration | Port with changes | As in cold-email; for most ESP flows it says the change doesn't apply | as above |
+| emails, revops, events | AXL ◆ rows | Never port | Paid partner (section 2) | `partners.json` |
+| launch (after #48) | New `launch-week.md`: one hub, daily drops, launch-day checklist | Port with changes | A gap, with approval for publishing and spend. Supabase is cited as an example, not copied | — |
+| marketing-plan | A fixed total holds the experimental budget inside a channel line | Port with changes | Resolves a conflict with our "10–20% on top" rule (line 137). `marketing-plan` may not grow (section 6), so the owner decides what to trim | — |
+| onboarding | No product tour by default; contextual help first; checklist tied to the activation event | Port with changes | Fits our own "Do, Don't Show"; reword "complexity alone" to keep the tour as an option when evidence shows the need | — |
+| pricing | Pointer to the price-change emails | Port | Comes with the `emails` reference | — |
+| prospecting (after #48) | Segment first; cohorts of about 80; default catch-all policy; dedupe order; do-not-contact list; stuck-pending check | Port with changes | Our catch-all text only says "decide your policy". Name verifiers neutrally (no "Truelist's Enhanced strategy"); uploading stays the user's step | — |
+| prospecting (after #48) | New `signal-testing.md` and `list-sizing-and-refill.md` | Port with changes | The control-arm method and the "verify the quote word for word" rule are good. Leave out the "work email from a LinkedIn profile URL" lookup table (it pulls toward LinkedIn data we don't allow), the ungated top-up, and the X API cost claim. Check X searches for personal data against `compliance.md` | Fisher re-run |
+| public-relations | Wire editorial review: neutral headline, third person, no calls to act, verification | Port with changes | Matches EIN's published rules ("free of advertising hype, direct address"). The 120/80-character headline limits and the November 2026 holds aren't in EIN's guidelines page, so drop or mark them | [EIN editorial guidelines](https://www.einpresswire.com/legal/editorial-guidelines) (last updated 2025-12-02): partly confirmed |
+| revops | Exclude internal and test accounts by flag and exact domain, not `LIKE '%test%'` | Port | Correct and generic | — |
+| seo-audit | Back-button hijacking check, with no paid clicks | Port | A real spam-policy risk, including from ad scripts | [Google spam policies](https://developers.google.com/search/docs/essentials/spam-policies): confirmed |
+| seo-audit | Freshness line, as in ai-seo | Port | Our line 306 says only "Updated and current" | as above |
+| seo-audit | Google "favorites" button for news and blog sites | Port with changes | The feature, its AI Mode and AI Overviews scope and the domain and subdomain limit are confirmed. Leave out "replaced Preferred Sources in December 2026", which the page doesn't say. Low priority | [Google favorites](https://developers.google.com/search/docs/appearance/favorites): partly confirmed |
+| sms | Every marketing text states its one action in words | Port | Small, generic | — |
+| social | Reviewed replies and saves per 1,000 impressions | Port with changes | Better than "comments are worth more than likes", and the math is right. About 1.4 KB | Arithmetic re-run |
+
+### Upstream material we don't ship
+
+| Item | Verdict | Reason |
+|---|---|---|
+| `events` (AXL row) | Leave out | `events` is deferred (section 7), and the row is a paid placement |
+| `marketing-council` (link text) | Leave out | Not shipped (section 7) |
+| `tools/integrations/axl.md`, `manifold-mcp.md`, `specstream.md`; Ploy, Converly, AISA edits | Never port | Partner guides (section 2) |
+| `tools/clis/exa.js`, `google-ads.js` fixes | Leave out | We don't ship upstream's CLIs |
+| CI: duplicate JSON keys, README badge UTM check | Leave out | Ours has no duplicate keys, and `check_compliance.py` already parses every manifest. A duplicate-key check could be added to it later, but it isn't needed |
+
+### Not checked
+
+- Markets other than the US for ChatGPT Ads; whether it runs in Brazil.
+- The maintainer's campaign figures, the November 2026 EIN holds and the EIN account verification steps.
+- Google's rename from Preferred Sources to favorites, and its date.
+- Whether these ports improve answers. No eval ran. Where a port changes a rule instead of filling a gap (the cold-email ask, onboarding tours, marketing-plan budget), a trigger or behavior eval would need the owner's OK, since it uses quota.
+- Licensing of the new text: it's upstream's own MIT text with no third-party attribution in the commits. Supabase is linked, not copied.

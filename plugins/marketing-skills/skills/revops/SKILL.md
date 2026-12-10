@@ -175,6 +175,13 @@ Build routing rules that prioritize speed. Alert reps immediately. Escalate if S
 
 ### Pipeline Metrics
 
+Exclude internal and test accounts before calculating pipeline metrics. Use a CRM test-account flag and exact matches against your known internal and sandbox domains. A substring filter such as `LIKE '%test%'` also hides customers like `latest.example`.
+
+```sql
+WHERE COALESCE(is_test_account, FALSE) = FALSE
+  AND LOWER(TRIM(COALESCE(account_domain, ''))) NOT IN ('acme.example', 'sandbox.acme.example')
+```
+
 | Metric | What It Tells You |
 |--------|-------------------|
 | Stage conversion rates | Where deals die |
