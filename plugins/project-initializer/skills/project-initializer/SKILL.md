@@ -25,7 +25,7 @@ Each file has a template in this plugin's `templates/` folder holding its skelet
 | File | Template | What it is |
 |---|---|---|
 | `CLAUDE.md` | [claude-md.md](../../templates/claude-md.md) | Claude Code's entry point; imports only the core docs, links the rest |
-| `AGENTS.md` | [agents-md.md](../../templates/agents-md.md) | Primary guide for any agent: hard constraints, structure, workflow, the Documentation maintenance map |
+| `AGENTS.md` | [agents-md.md](../../templates/agents-md.md) | Primary guide for any agent: hard constraints, the decision index, structure, workflow, the Documentation maintenance map |
 | `docs/CONVENTIONS.md` | [conventions.md](../../templates/conventions.md) | Canonical coding rules; the size rule; where conventions live |
 | `docs/PITFALLS.md` | [pitfalls.md](../../templates/pitfalls.md) | One short rule per gotcha |
 | `docs/PITFALLS-HISTORY.md` | [pitfalls-history.md](../../templates/pitfalls-history.md) | The full story behind each rule; nothing imports it |
@@ -116,7 +116,7 @@ Mark genuinely unknown sections with `> TODO: [specific question]` so the user k
 
 ### Step 4: Cross-link
 
-Every doc references related docs using relative links. AGENTS.md and CLAUDE.md both point to the `docs/` folder. When information belongs in multiple places, put the detail in one file and link from the others. No duplication: the Documentation maintenance map lives only in AGENTS.md, and CONVENTIONS.md links to it.
+Every doc references related docs using relative links. AGENTS.md and CLAUDE.md both point to the `docs/` folder. When information belongs in multiple places, put the detail in one file and link from the others. No duplication: the Documentation maintenance map lives only in AGENTS.md, and CONVENTIONS.md links to it. Write AGENTS.md's Decisions section last, from the decisions the other docs you just wrote record.
 
 ### Step 5: Check sizes
 

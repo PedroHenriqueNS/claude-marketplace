@@ -208,3 +208,11 @@ A recorded `history_file` also carries the recorder's environment (sandbox paths
 **Resolution:** the title is decoded with `html.unescape` after parsing, and a `<title>` inside `<svg>` or `<noscript>` is skipped. Tests cover both.
 
 **Apply:** text read from a raw-text element (`title`, `textarea`) still holds `&amp;` and similar references; decode it before comparing or showing it.
+
+## 2026-12-10 — A small fixture can't reproduce a failure that depends on reading cost
+
+**Symptom:** the first measurement of the decision index (#50) used six short docs. All 6 runs, with and without the index, read every doc and cited both constraints, so the run told us nothing.
+
+**Resolution:** the docs were grown to the real project's sizes (~98k tokens). Agents then searched instead of reading, and the index made the difference: 3 of 3 plans against 1 of 3 ([measurement](./audits/decision-index-2026-12-10.md)).
+
+**Apply:** when a failure depends on how much an agent chooses to read, build the fixture at the real sizes, and check that the arm without the fix fails before you trust the comparison.
