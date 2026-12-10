@@ -2,7 +2,8 @@
 """Read-only checks of public web pages. Python 3.9+, stdlib only, no keys, no files written.
 
 Run as `python3 -I check_pages.py URL [URL ...]`. Output is JSON. For each URL it reports status and
-redirects, robots.txt, sitemap, canonical, hreflang, noindex and JSON-LD, all from the HTML as received.
+redirects, robots.txt, sitemap, canonical, hreflang, noindex, JSON-LD, title, h1 and the number of visible
+words, all from the HTML as received, and which checked URLs of the same site share one title and canonical.
 
 Safety rules, with no option to turn them off:
 - every connection (first request, redirect, robots.txt, sitemap) resolves the host once, refuses it if
@@ -36,6 +37,7 @@ import threading
 import time
 import unicodedata
 import zlib
+from html import unescape
 from html.parser import HTMLParser
 from http.client import HTTPException, HTTPResponse, IncompleteRead
 from typing import NamedTuple
@@ -50,7 +52,10 @@ LIMITS = ("Plain HTTP fetch: JavaScript is not executed, so anything scripts add
           "it, but not as a normal tag (a script, comment, template or broken markup), so read the source. "
           "not_checked with time_limit: the page may never have been requested. JSON-LD: syntax and types only. "
           "hreflang: code format only; return links and sitemap hreflang are not checked. robots.txt: its rules only, not WAF or CDN "
-          "blocks, and some user-triggered agents may ignore it.")
+          "blocks, and some user-triggered agents may ignore it. visible_words counts the text outside scripts, styles, "
+          "templates and noscript, so declarative shadow DOM (<template shadowrootmode>) isn't counted: a low count on a "
+          "page that shows text in a browser means scripts or such templates add that text. "
+          "same_title_and_canonical_as compares only the URLs given in this run; a site may serve crawlers other HTML.")
 
 MAX_URLS = 10
 MAX_REDIRECTS = 5
@@ -64,6 +69,7 @@ MAX_JSON_LD = 1024 * 1024        # characters per page
 MAX_ITEMS = 2000                 # links, robots tags and JSON-LD blocks kept per page
 MAX_URL = 2048
 MAX_TEXT = 200
+MAX_TITLE = 1000                 # characters of the first <title> kept for comparing pages
 MAX_SHOWN = 20
 MAX_DATA = 20_000                # target for untrusted data in the whole report (request URLs are always kept)
 MAX_XML_DEPTH = 20
@@ -666,11 +672,14 @@ class PageParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.in_head = True
         self.raw = None  # the open RAW_TAGS element: its text doesn't close the head
-        self.depth = {"template": 0, "noscript": 0}
+        self.depth = {"template": 0, "noscript": 0, "svg": 0}  # an SVG <title> names the image, not the page
         self.base = None
         self.links, self.robots, self.blocks = [], [], []
         self.block = None  # text of the open JSON-LD script
         self.full = False
+        self.words, self.h1 = 0, 0  # outside scripts, styles, templates and noscript: what a no-JS client gets
+        self.title = None  # text of the first <title> in the head
+        self.in_title = False
 
     def handle_starttag(self, tag, attributes):
         if tag in self.depth:
@@ -681,6 +690,10 @@ class PageParser(HTMLParser):
             self.in_head = False  # like a browser: the first body element closes the head
         if tag in self.RAW_TAGS:
             self.raw = tag
+        if tag == "title" and self.title is None and not (self.depth["noscript"] or self.depth["svg"]):
+            self.title, self.in_title = "", True  # browsers use the first one, even outside the head
+        elif tag == "h1" and not self.depth["noscript"]:
+            self.h1 += 1
         if len(self.links) + len(self.robots) + len(self.blocks) >= MAX_ITEMS:
             self.full = True
             return
@@ -700,6 +713,7 @@ class PageParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag == self.raw:
             self.raw = None
+            self.in_title = False
         if tag in self.depth:
             self.depth[tag] = max(0, self.depth[tag] - 1)
         elif tag == "head":
@@ -709,10 +723,14 @@ class PageParser(HTMLParser):
             self.block = None
 
     def handle_data(self, data):
+        if self.in_title and len(self.title) < MAX_TITLE:
+            self.title += data[:MAX_TITLE]
         if self.block is not None:
             self.block.append(data)
-        elif self.in_head and not (self.raw or any(self.depth.values())) and data.strip():
-            self.in_head = False
+        elif not (self.raw or any(self.depth.values())):
+            self.words += len(data.split())
+            if self.in_head and data.strip():
+                self.in_head = False
 
 
 @contextlib.contextmanager
@@ -789,20 +807,21 @@ def header_robots(reply):
 
 
 def check_canonical(links, base, target, missing):
+    """Returns (state, untrusted data, the canonical URL when there is exactly one usable)."""
     found = [(href, source) for rel, href, _, source in links if "canonical" in rel]
     data = shown([{"url": clean(href), "source": source} for href, source in found])
     usable = {normalize(href, base) if href else None for href, source in found if source != "html_outside_head"}
     if not found or missing == "incomplete":  # in a cut page, a conflicting one could follow
-        return missing, data
+        return missing, data, None
     if any("\ufffd" in href for href, _ in found):  # characters lost in decoding
-        return "incomplete", data
+        return "incomplete", data, None
     if not usable:
-        return "only_outside_head", data
+        return "only_outside_head", data, None
     if None in usable:
-        return "invalid_url", data
+        return "invalid_url", data, None
     if len(usable) > 1:
-        return "conflicting", data
-    return "self" if usable == {target.url} else "other_url", data
+        return "conflicting", data, None
+    return ("self" if usable == {target.url} else "other_url"), data, next(iter(usable))
 
 
 def check_hreflang(links, base, target, missing):
@@ -861,6 +880,8 @@ NOINDEX_TAG = (r"<meta\b(?=[^<>]*\b(?:" + "|".join(sorted(PageParser.ROBOTS_NAME
 CANONICAL_TAG = r"<link\b[^<>]*\bcanonical\b"
 HREFLANG_TAG = r"<link\b[^<>]*\bhreflang\b"
 JSON_LD_TEXT = r"ld\+json"  # not only in tags: in a script, it usually means JSON-LD is added later
+TITLE_TAG = r"<title\b"
+H1_TAG = r"<h1\b"
 
 
 def check_response(reply, target):
@@ -909,7 +930,7 @@ def check_response(reply, target):
 
     links = parser.links + list(header_links(reply))
     base = normalize(parser.base or "", target.url) or target.url
-    canonical, canonical_data = check_canonical(links, base, target, missing(CANONICAL_TAG))
+    canonical, canonical_data, canonical_url = check_canonical(links, base, target, missing(CANONICAL_TAG))
     hreflang, issues, hreflang_data = check_hreflang(links, base, target, missing(HREFLANG_TAG))
 
     blocks, size = [], 0
@@ -918,18 +939,39 @@ def check_response(reply, target):
         blocks.append(read_json_ld(text) if size <= MAX_JSON_LD else {"problem": "too_large"})
     if parser.block is not None and not problem:
         blocks.append({"problem": "script_not_closed"})
+    # The page's own text, as a client without JavaScript gets it. An element left open (script, title, svg,
+    # noscript, template...) swallows the rest of the page, so the count would be too low. Past MAX_ITEMS the
+    # parser still reads all the text, so that cut doesn't affect these checks.
+    text_problem = None if problem == "too_many_items" else problem
+    if not html:
+        words = "not_html"
+    else:
+        words = "incomplete" if text_problem or parser.raw or any(parser.depth.values()) else parser.words
+    if parser.title is None:
+        title = missing(TITLE_TAG)
+    elif parser.in_title or text_problem:
+        title = "incomplete"
+    else:
+        title = "found" if parser.title.strip() else "empty"
     checks = {
         "noindex": noindex, "canonical": canonical, "hreflang": hreflang, "hreflang_issues": issues,
         "json_ld": "found" if blocks else missing(JSON_LD_TEXT),
         "json_ld_invalid_blocks": sum(block.get("problem") in ("invalid_json", "script_not_closed")
                                       for block in blocks),
+        "visible_words": words, "title": title, "h1": "found" if parser.h1 else missing(H1_TAG),
     }
     data = {
         "robots_directives": shown([{"source": source, "agent": clean(agent), "value": clean(text.strip())}
                                     for source, agent, text in directives]),
         "canonical": canonical_data, "hreflang": hreflang_data, "json_ld": shown(blocks),
     }
-    return checks, data, problem
+    page_title = " ".join(unescape(parser.title).split()) if title in ("found", "empty") else None  # RCDATA keeps &amp;
+    if page_title is not None:
+        data["title"] = clean(page_title)
+    # Compared across the checked URLs of one site: the same title and canonical on many routes is what an
+    # app shell sends when every route gets one index.html.
+    head = (page_title, canonical_url or canonical) if title == "found" and canonical != "incomplete" else None
+    return checks, data, problem, head
 
 
 # --- sitemaps ------------------------------------------------------------------------
@@ -1054,13 +1096,13 @@ def not_checked(number, url, reason):
 
 
 def check_page(run, number, url):
-    trail, data, checks = Trail(), {}, {}
+    trail, data, checks, head = Trail(), {}, {}, None
     page = {"input": number}
     try:
         reply = run.fetch(url, "page", trail)
         problem = reply.problem
         if 200 <= reply.status < 300:
-            checks, data, problem = check_response(reply, trail.target)
+            checks, data, problem, head = check_response(reply, trail.target)
         page.update(outcome="checked", status=reply.status, body_problem=problem)
     except CheckError as error:
         page.update(outcome="not_checked", reason=error.reason)
@@ -1069,9 +1111,25 @@ def check_page(run, number, url):
     checks["redirects"] = sum("location" in request for request in trail.requests)
     if trail.target:
         checks["sitemap"] = "incomplete"  # until check() finishes
+    if "title" in checks:
+        checks["same_title_and_canonical_as"] = "incomplete"  # until check() finishes
     page["checks"] = checks
     page["untrusted_page_data"] = {"requested_url": clean(url), "requests": trail.requests, **data}
-    return page, trail.target
+    return page, trail.target, head
+
+
+def same_heads(results):
+    """For each checked page with a title: the other inputs on its site, at another final URL, that have the
+    same title and canonical. Pages without a usable title get "not_compared"."""
+    for page, target, head in results:
+        if "same_title_and_canonical_as" not in page["checks"]:
+            continue
+        if head is None:
+            page["checks"]["same_title_and_canonical_as"] = "not_compared"
+            continue
+        page["checks"]["same_title_and_canonical_as"] = sorted(
+            {other["input"] for other, other_target, other_head in results
+             if other_head == head and other_target.origin == target.origin and other_target.url != target.url})
 
 
 def robots_summary(robots, target):
@@ -1101,17 +1159,18 @@ def check(urls, emit=lambda page: None):
         return page
 
     for number, url in enumerate(urls, 1):
-        page, target = check_page(run, number, url)
-        results.append((page, target))
+        page, target, head = check_page(run, number, url)
+        results.append((page, target, head))
         finish(dict(page))
         if target:
             sites.setdefault(target.origin, (target, set()))[1].add(target.url)
+    same_heads(results)
     for origin, (target, wanted) in sites.items():
         try:
             sitemaps[origin] = check_sitemaps(run, target, wanted)
         except Exception:  # as in check_page
             sitemaps[origin] = dict.fromkeys(wanted, "incomplete"), {}
-    for page, target in results:
+    for page, target, _ in results:
         if target:
             states, data = sitemaps[target.origin]
             page["checks"]["sitemap"] = states[target.url]

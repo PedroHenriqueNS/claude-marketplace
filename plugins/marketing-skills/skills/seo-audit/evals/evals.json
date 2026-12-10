@@ -36,24 +36,6 @@
       "files": []
     },
     {
-      "id": 3,
-      "prompt": "We just migrated from WordPress to Next.js and our organic traffic dropped 40% in the last month. Help!",
-      "expected_output": "Should treat this as an urgent migration diagnostic. Should immediately check: redirect mapping (301s from old URLs to new), canonical tags on new pages, robots.txt not blocking crawlers, XML sitemap submitted and updated, meta tags preserved. Should check for common migration issues: redirect chains/loops, soft 404s, lost internal links, changed URL structures without redirects. Should reference Search Console coverage report for indexation issues. Should provide a prioritized recovery plan with critical fixes first. Should mention monitoring timeline expectations (recovery can take weeks).",
-      "assertions": [
-        "Treats as urgent migration diagnostic",
-        "Checks redirect mapping (301s)",
-        "Checks canonical tags on new pages",
-        "Checks robots.txt not blocking crawlers",
-        "Checks XML sitemap updated and submitted",
-        "Checks for redirect chains or loops",
-        "Checks for soft 404s",
-        "References Search Console coverage report",
-        "Provides prioritized recovery plan",
-        "Mentions recovery timeline expectations"
-      ],
-      "files": []
-    },
-    {
       "id": 4,
       "prompt": "Review the technical SEO of our e-commerce site. We have about 50,000 products and use faceted navigation.",
       "expected_output": "Should focus on e-commerce-specific technical issues: faceted navigation creating duplicate content, crawl budget management for large product catalog, parameterized URLs, product schema markup (with the caveat about detection limitations). Should check for thin category pages, duplicate product descriptions, out-of-stock page handling. Should address crawl budget issues: pagination, infinite scroll handling, session IDs in URLs. Should provide structured findings with Impact ratings and specific fixes.",

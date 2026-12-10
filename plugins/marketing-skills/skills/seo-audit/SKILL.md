@@ -24,6 +24,7 @@ Before auditing, understand:
    - Any known issues or concerns?
    - Current organic traffic level?
    - Recent changes or migrations?
+   - If traffic or leads fell to near zero soon after a relaunch, redesign or platform change, look for a technical cause first (rendering, indexed-page count, redirects). Rule those out before blaming seasonality or content.
 
 3. **Scope**
    - Full site audit or specific pages?
@@ -60,9 +61,19 @@ Once the foundations are sound, read [rankings-push.md](references/rankings-push
 
 ## Technical SEO Audit
 
-**First pass:** `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_pages.py" '<url>'` (up to 10; `%XX`-encode any quotes) checks status, robots.txt, sitemap, canonical, hreflang, noindex, and JSON-LD in the received HTML, without JavaScript. If it can't run, check each item by hand.
+**First pass:** `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_pages.py" '<url>'` (up to 10; `%XX`-encode any quotes) checks status, robots.txt, sitemap, canonical, hreflang, noindex, JSON-LD, title, h1 and visible word count in the received HTML, without JavaScript. Give it the homepage, several inner routes and one made-up path. If it can't run, check each item by hand.
 
 ### Crawlability
+
+**Rendering** (check first: the other checks read this HTML)
+- Each indexable route should send its own text, title, description, canonical and links in the initial HTML. Google renders JavaScript later, but not always right away, and most other search and AI crawlers don't run it. Warning signs in the first pass:
+  - a low `visible_words` on a page that shows text in a browser, such as an app shell with an empty `<div id="root">`;
+  - distinct routes listed in `same_title_and_canonical_as` together with a low `visible_words` (URL variants that share one canonical, such as filter parameters, are normal);
+  - a made-up URL that answers 200 instead of 404 or 410 (a soft 404);
+  - a `noindex` in the initial HTML, which scripts can't reliably remove.
+- Confirm with Search Console: URL Inspection → View crawled page, and the indexed-page count against the number of routes. Some prerendering setups serve snapshots only to verified crawlers, so a shell seen by curl or a scanner is a lead to confirm, not proof.
+- For crawlable links and what AI agents receive, run the Plain HTML links, Initial HTML and user-agent checks in the **ai-seo** skill's [agent-readiness reference](../ai-seo/references/agent-readiness.md).
+- The fix is server-side rendering, static generation or prerendering, per Google's [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics). AI site builders and single-page apps often ship one shell for every route, so check their output before launch.
 
 **Robots.txt**
 - Check for unintentional blocks

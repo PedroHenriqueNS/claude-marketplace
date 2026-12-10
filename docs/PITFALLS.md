@@ -200,3 +200,11 @@ A recorded `history_file` also carries the recorder's environment (sandbox paths
 **Resolution:** a `SessionStart` hook ([scripts/marketplace-update/](../scripts/marketplace-update/README.md)) runs `claude plugin marketplace update` and `claude plugin update` for this marketplace only. Those manual commands work under `DISABLE_AUTOUPDATER=1`. It skips `claude -p` and Agent SDK sessions: on 2026-12-02, batches of headless test runs fired it hundreds of times.
 
 **Apply:** after a plugin change lands on `main`, install it right away and compare `claude plugin list` with `plugin.json`. The hook only catches what that step misses. Bump the version in every change to a plugin.
+
+## 2026-12-10 — A page's title needs its own decoding, and SVG has titles too
+
+**Symptom:** the page checker's first run on real pages showed python.org's title as `About Python&trade;`. `HTMLParser` doesn't decode character references inside `<title>`, because the checker reads it as raw text so that a stray `<` can't hide later tags. An `<svg><title>` in the body would also have been taken as the page's title.
+
+**Resolution:** the title is decoded with `html.unescape` after parsing, and a `<title>` inside `<svg>` or `<noscript>` is skipped. Tests cover both.
+
+**Apply:** text read from a raw-text element (`title`, `textarea`) still holds `&amp;` and similar references; decode it before comparing or showing it.
